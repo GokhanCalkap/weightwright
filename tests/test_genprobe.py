@@ -141,6 +141,7 @@ def test_report_and_slug():
 
 
 def test_genprobe_refuses_existing_output(tmp_path):
+    pytest.importorskip("torch")  # run_genprobe imports torch before it checks its arguments
     from weightwright.config.settings import Settings
 
     settings = Settings(data_dir=tmp_path, data_dir_source="flag", config_file=tmp_path / "c.toml")

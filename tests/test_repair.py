@@ -140,6 +140,7 @@ def test_side_effect_guard_and_report():
 
 
 def test_side_effect_run_has_fixed_tasks(tmp_path):
+    pytest.importorskip("torch")  # run_candidate imports torch before it checks its arguments
     from weightwright.config.settings import Settings
 
     settings = Settings(data_dir=tmp_path, data_dir_source="flag", config_file=tmp_path / "c.toml")
@@ -248,6 +249,7 @@ def test_add_tools_keeps_existing_files(tmp_path):
 
 
 def test_candidate_name_and_tasks_are_checked(tmp_path):
+    pytest.importorskip("torch")  # run_candidate imports torch before it checks its arguments
     from weightwright.config.settings import Settings
 
     settings = Settings(data_dir=tmp_path, data_dir_source="flag", config_file=tmp_path / "c.toml")
