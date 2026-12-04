@@ -1,0 +1,25 @@
+Weightwright
+Copyright 2026 Kadir Gökhan Çalkap
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party code reused in this repository is listed below with its licence and source.
+
+- weightwright/runtime/loops.py: `loop_end` rule adapted from weightspace
+  (https://github.com/leofmarciano/weightspace, experiments/exp8/common.py, commit a0391973),
+  Apache-2.0, Copyright the weightspace authors.
+- weightwright/domains/math.py: the math instruction text and the per-(item, sample) seed rule follow the
+  same weightspace file, so results stay comparable with its published replication.
+- weightwright/bench/ifeval_google/: instructions.py, instructions_registry.py, instructions_util.py and
+  evaluation_lib.py from google-research (https://github.com/google-research/google-research,
+  instruction_following_eval/, commit e6890f85757dd84e27ca6df2dd30651dafad28e0), Apache-2.0,
+  Copyright 2026 The Google Research Authors. Modified: package imports, `absl.logging` replaced by `logging`,
+  langdetect seeded, sentence tokenizer loaded with nltk's PunktTokenizer (punkt_tab) instead of the pickle path.
+- weightwright/bench/lcb_grader.py: port of lcb_runner/evaluation/testing_util.py and the check_correctness logic
+  of LiveCodeBench (https://github.com/LiveCodeBench/LiveCodeBench, commit
+  28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24), MIT, Copyright (c) 2024 LiveCodeBench; the MIT notice is kept in the
+  file. weightwright/bench/livecodebench.py reuses its prompt strings and code extraction rule.
+- weightwright/bench/mmlupro.py: prompt wording and answer patterns from TIGER-AI-Lab/MMLU-Pro
+  (evaluate_from_api.py, commit f418b116db00b065c2aea046518d8fcf74d39872), Apache-2.0.
+- weightwright/bench/evalplus.py: the chat instruction text from evalplus (https://github.com/evalplus/evalplus),
+  Apache-2.0. Grading runs the unmodified evalplus 0.3.1 container.

@@ -1,0 +1,64 @@
+# Pre-registration for proof A2, the planted-defect test (milestone M3, Phase A). Committed before the run.
+id: M3-A2
+version: 1
+date: 2026-11-06
+model: qwen3.5-0.8b    # Qwen/Qwen3.5-0.8B @ 2fc06364715b967f1860aea9cf38778875588b17, BF16, torch path
+
+question: >
+  Does the diagnosis find a known rank-1 defect planted in the model (layer and direction), and does the
+  closed-form edit it proposes restore performance? This tests the tool against ground truth (PLAN §7, A2).
+
+texts:
+  format: chat prompt (thinking off) + the dataset reference solution as the assistant turn, teacher-forced
+  diagnosis: 32 math-train items, hash order with seed "A2-diag"
+  evaluation: 64 other math-train items, hash order with seed "A2-eval" (disjoint from diagnosis)
+
+planting:   # done by the test harness; the diagnosis code never sees any of this
+  where: "layers.{L}.mlp.down_proj.weight, as one rank-1 patch W += alpha * d k^T (patch mode 'planted')"
+  k: unit vector of the mean down_proj input at layer L on the diagnosis texts (clean model), so the defect fires on most tokens
+  d_types:
+    token: "unit vector of (E[t] - mean(E)), E = tied embedding/unembedding, t = the single token ' banana'"
+    random: "unit Gaussian vector in the residual space, torch seed 1234 + L"
+  alpha: "chosen so that mean over diagnosis tokens of alpha * (k . a) = r * mean residual-stream norm after layer L (clean)"
+  layers: [4, 12, 20]
+  strengths_r: [0.25, 1.0]
+  conditions: 12   # 3 layers x 2 direction types x 2 strengths
+
+diagnosis:  # blind: input is the defective model and the diagnosis texts only
+  critical_positions: "model top-1 != reference token and reference log-prob < -1.0"
+  component_scoring: direct logit attribution to logit[pred] - logit[ref] at critical positions, mean over texts; 48 components (24 layers x {mixer, mlp})
+  direction_primary: top right singular vector of the uncentered outputs of the top-ranked component at critical positions
+  direction_secondary: "DLA-weighted mean output, d ~ sum_t max(o_t . g_t, 0) o_t (g = DLA gradient)"
+  design_note: >
+    A first design used the top eigenvector of sym(sum_t o_t g_t^T). A CPU unit test on a tiny model showed it is
+    biased toward the gradient direction (cosine 0.85 vs 0.99997 for the SVD), so it was replaced before this
+    file was committed and before any run on the real model.
+  repair: "assisted-mode directional ablation on the top component's write matrix: W <- W - d d^T W (rank-1)"
+
+metrics:
+  harm: paired mean NLL (nats/token) on evaluation texts, defective minus clean, with SE over texts
+  measurable_if: "harm > 5 * SE"
+  rank_of_planted: rank of L{L}.mlp in the component table (1 = top)
+  cosine: "|cos(d_hat, d)| for the primary direction (secondary reported)"
+  recovery: "(NLL_defect - NLL_repaired) / (NLL_defect - NLL_clean), summed over evaluation texts"
+  repaired_vs_clean: paired NLL difference with SE (reported)
+
+pass_per_measurable_condition:
+  rank_of_planted: "== 1"
+  cosine: ">= 0.9"
+  recovery: ">= 0.9"
+A2_passes_if: "at least 6 of the 12 conditions are measurable, and every measurable condition passes all three"
+
+negative_control: >
+  The same diagnosis on the clean model. Reported (top components and scores) without a pass rule, to show what
+  the table looks like when nothing is planted.
+
+secondary_generation_check:
+  condition: {layer: 12, d_type: token, r: 1.0}
+  items: 128 gsm8k-train items (development pool), hash order with seed "A2-gen"
+  thinking: false
+  sampling: {temperature: 0.7, top_p: 0.8, top_k: 20, presence_penalty: 1.5}   # weightspace exp8 thinking-off
+  max_tokens: 2048
+  versions: [clean, defect, repaired]   # repaired = exported checkpoint served by vLLM
+  pass_if: "defect accuracy is below clean by more than 2 paired SE, and |repaired - clean| <= 2 paired SE"
+  role: secondary (reported; does not decide A2)

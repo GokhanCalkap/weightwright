@@ -1,0 +1,145 @@
+# Pre-registration for M6 gate 2, block 1 on the Llama coding material (Phase A). Committed before the run (PLAN §3).
+# Changing this file after the run makes the run's recorded prereg hash differ from the file; that is flagged.
+id: M6-gate2-llama-coding
+version: 1
+date: 2026-11-11
+material: llama-coding
+
+owner_decisions: >
+  Made by the owner in the build session on 2026-11-11 (night, before any run of this material), answering the
+  build session's questions one by one. (1) Order of the second material: first the MergeBench coding expert of
+  Llama-3.2-3B-Instruct; if it does not pass the gate below, the MergeBench experts of gemma-2-2b-it (their own
+  prereg). This confirms docs/GATE2_PROPOSAL.md section 9, which the build session had only received through the
+  editor. (2) The gate: the editor's proposal, as written under `gate`. (3) Sixteen samples per item; the base and
+  the fine-tune are measured in the same run with the same settings. (4) If the gate passes: WiSE-FT 0.3 and 0.5
+  are measured on the same items, then the build session prepares the search arm and the editor's workspace and
+  stops; maps, candidates and a final need the editor and the owner. (5) The run may start without a further
+  question to the owner; no new GPU job is started after 12:00 local time on 2026-11-11. (6) A failed run is
+  diagnosed, fixed and continued, at most three attempts. (7) If a model has a format problem (answers without
+  code, answers cut at the length limit), prompts and graders are NOT adapted to it; the run goes on as written
+  here and the shares are reported.
+
+question: >
+  On our graders, does the MergeBench coding expert of Llama-3.2-3B-Instruct show a coding gain and an
+  instruction-following damage relative to its base that are both clearly above zero, with a damage worth
+  repairing? A coding answer is graded by running tests, so a gain here cannot be an answer format (the open point
+  of the first material, RESEARCH §20.11). If yes: where do two plain merges with the base sit (reported only)?
+
+published_claim: >
+  As recorded in RESEARCH §20.1 from FeatCal (arXiv 2605.13030, Appendix M, Table 14; third-party measurement, setup
+  not described): coding expert against the base HumanEval+ +5.5, MBPP+ +0.5, IFEval -17.8, GSM8K -17.1, MATH -20.4
+  points. Not our result; this run re-measures the first three.
+
+base: llama-3.2-3b-instruct           # unsloth/Llama-3.2-3B-Instruct @ 006f5dcd (weights identical to Meta's)
+experts:
+  - key: coding
+    model: mergebench-llama-3.2-3b-coding   # MergeBench/Llama-3.2-3B-Instruct_coding @ 37c0e79d: SFT, 2 epochs,
+                                            # Magicoder-Evol-Instruct-110K; vocabulary 128,256 (no padded rows)
+    gain_tasks: [humanevalplus, mbppplus]
+training_data_note: >
+  The expert was trained on Magicoder-Evol-Instruct-110K (config _name_or_path). Whether that set overlaps the
+  HumanEval or MBPP problems was not checked by us; if it does, a gain on these tasks is partly memorization. The
+  gain is therefore read as "the fine-tune's coding benefit on these benchmarks", as published, not as a claim
+  about unseen problems.
+
+engines:
+  generation: >
+    vllm 0.33.0 (uv.lock), suite engine (weightwright/bench/tasks.py SUITE_ENGINE; prefix caching off, 2 GiB KV,
+    max 32 sequences), gpu_memory_utilization from CUDA's free memory before each evaluation; one fresh engine
+    process per (model, task)
+  load_check: >
+    the dev smoke (ww exp m6-gate2-llama-coding-smoke) must load the base, the expert and one merge, build
+    identical prompts and grade their answers before this run starts; its run id is written into RESEARCH §21
+chat_template: >
+  the run refuses to start unless every model builds byte-identical prompts for every item (check_prompts); the
+  template's date is fixed (date_string "26 Jul 2024"); the BOS token the template writes is dropped because vLLM
+  adds one; merges copy the base's files
+
+guard: ifeval        # damage = base - expert (prompt-level strict accuracy)
+mode: llama32-instruct    # as in the first material: Meta's generation_config sampling, max_tokens 4096
+sampling: {temperature: 0.6, top_p: 0.9}
+prompts: >
+  HumanEval+ and MBPP+: EvalPlus' chat instruction as a plain user turn (weightwright/bench/evalplus.py, RESEARCH
+  §17); IFEval: the prompt as the user turn. No system prompt, no answer prefix. The same prompts as in the first
+  material's runs.
+item_seed: m6-gate2-v1
+half_a:
+  humanevalplus: 82    # first 82 of the 164 problems in hash order (seed m6-gate2-v1:humanevalplus)
+  mbppplus: 189        # first 189 of the 378 problems in hash order (seed m6-gate2-v1:mbppplus)
+item_rule: >
+  HumanEval+ and MBPP+ are cut in halves by hash order. This run answers half A only. Half B (82 and 189 problems)
+  is not read by this experiment; it is kept as the held-out set of a later final on this material. IFEval: the 270
+  dev prompts, as in the first material's pilot and editor round. (The IFEval sealed half was used once, in the
+  first material's final; nothing here touches it.) History of these items: all 164 HumanEval+ problems were
+  answered by the base, the math expert, its merges and the first material's candidate (reported side effects;
+  nothing was selected with them); no model derived from the coding expert has answered any of them. MBPP+ has not
+  been used in a pre-registered run before.
+item_ids_sha256:        # sha256_ids of the selected ids; the run refuses to start if any differs
+  ifeval: 19c6cf29f23d58079d739ebfe17c63e2e4b5f84c79e99095e16d4d4e4296842a
+  humanevalplus: 9eb6490a604401a799783100456628dedf36bf20699231d8d6dabbd8183759c2
+  mbppplus: b936d321a1c3ae8d71de92b5ee76e0d1acf53a4efee78a3bd65dccc62fa47662
+half_b_ids_sha256:      # for the record: the held-out halves this run does not read
+  humanevalplus: f9e0be8c9ea02d575dd6dad7f5715793e1fb393691dbb390be60f4bf97e5e7d8
+  mbppplus: fd4c1c94a6b93aa9fa9528f13c1439fa87ea3063556405deaaebd4c8cdf7e28d
+seed_indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]   # sixteen samples per item; seed_of(item_id, i)
+graders: >
+  suite graders as of this commit (HumanEval+ and MBPP+: EvalPlus v0.3.1 sanitize + evaluate in its pinned
+  container, an answer is correct when it passes the base and the plus tests; IFEval prompt-level strict, vendored
+  Google grader), RESEARCH §17.
+
+metrics:
+  item_score: mean correctness over the item's sixteen samples
+  task_accuracy: mean item score over the task's items
+  gain: >
+    pooled coding accuracy of the expert minus the base's, where pooled = the mean item score over the 271 items
+    of HumanEval+ half A and MBPP+ half A together (each task weighted by its number of items)
+  loss: IFEval accuracy of the base minus the expert's
+bootstrap: {draws: 10000, seed: 20261111}   # paired: the same resampled items for every model, drawn per task
+
+gate:
+  ci: 0.95
+  loss_min: 0.03
+  rule: >
+    The expert qualifies if (a) the lower end of the 95 % paired bootstrap interval of the gain is > 0, (b) the
+    lower end of the 95 % interval of the loss is > 0, and (c) the observed loss is at least 3 points (0.03). There
+    is no minimum size for the gain beyond (a). If the expert qualifies the outcome is `measurable` and stage 2
+    runs; otherwise the outcome is `not_measurable` and the run ends after stage 1. The report names which of
+    gain_not_clear, damage_not_clear, damage_below_min applied. The gain per task is reported and decides nothing.
+  expectation: >
+    Written before the run. The published gain is small: weighted by our item counts it is about +2 points pooled
+    ((5.5 x 82 + 0.5 x 189) / 271). A rough estimate [est, not measured: paired item-score differences with a
+    standard deviation of 0.25 to 0.3 over 271 items] puts the half-width of the gain's interval at about 3 to 3.5
+    points, so a true pooled gain of 2 points would usually NOT pass (a); a gain of 4 points or more usually would.
+    The published damage (-17.8) would pass (b) and (c) easily. The editor put the chance that the gain is
+    measurable at about one in two; this estimate is not more optimistic. A `not_measurable` outcome is therefore
+    an expected, valid result of this run, and the owner has fixed what follows it.
+
+merges:                  # stage 2, only if the expert qualifies; weightwright/merge, base layout
+  - {key: wise-ft-0.3, method: wise-ft, params: {alpha: 0.3}}
+  - {key: wise-ft-0.5, method: wise-ft, params: {alpha: 0.5}}
+merges_note: >
+  Reported only: each merge's distance to the base and to the expert on the pooled coding accuracy and on IFEval,
+  and the shares kept = (M - base) / (expert - base) and recovered = (M - expert) / (base - expert) with paired
+  intervals. No outcome depends on stage 2; these two merges are the plain baselines of the later comparison.
+diagnostics: >
+  Reported for every model and task, used in no decision: share of answers cut at max_tokens, share where the loop
+  detector (shadow mode) fired, mean answer length; for the coding tasks the share of answers without a code fence
+  and the accuracy on the base tests only.
+not_measured_here: >
+  LiveCodeBench, GSM8K and MMLU-Pro are left out (GATE2_PROPOSAL section 3: fewer tests than on the first
+  material).
+
+outcomes:                # meaning and pre-committed next step; the run report quotes the line it reached
+  measurable: >
+    On our graders the coding expert has a coding gain and an IFEval damage clearly above zero, and the damage is
+    at least 3 points: there is something to repair, and the gain is a skill graded by tests. Next (owner's
+    decision of 2026-11-11): the two WiSE-FT merges of this run are the plain baselines; the build session prepares
+    the search arm over probe read-outs and a new editor workspace for this material and stops. The editor's maps
+    and candidates and the pre-registered final on the held-out halves are started by the owner.
+  not_measurable: >
+    The gate did not pass: the coding gain, the IFEval damage, or both are not clearly above zero on our graders,
+    or the damage is below 3 points (the report says which). This material cannot test whether the repair keeps a
+    real skill. Next (owner's decision of 2026-11-11): the build session prepares the MergeBench experts of
+    gemma-2-2b-it (math and coding; base from a mirror only if its weight hashes equal Google's) and runs their
+    block 1 under their own pre-registration with this same gate, if every check passes and it can start before
+    12:00 local time; otherwise it stops and reports.

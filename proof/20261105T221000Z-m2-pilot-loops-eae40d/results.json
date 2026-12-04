@@ -1,0 +1,120 @@
+{
+  "early_stop_calibration": {
+    "answers": 30,
+    "false_stop": 0,
+    "false_stop_correct": 0,
+    "false_stop_ids": [],
+    "false_stop_per_answer": 0.0,
+    "false_stop_per_finished": 0.0,
+    "finished_answers": 4,
+    "fire_position_tokens": [
+      2849,
+      2977,
+      3169,
+      3265,
+      4209,
+      4497,
+      4673,
+      4801,
+      4865,
+      5057,
+      5185,
+      5681,
+      5921,
+      6241,
+      6929,
+      7089,
+      7489,
+      7905,
+      8065,
+      9089,
+      9121,
+      12161,
+      12193,
+      12289,
+      12817,
+      16785
+    ],
+    "fired": 26,
+    "fired_other": 0,
+    "missed_loops": 0,
+    "saved_share_of_generated": 0.7698355233908303,
+    "saved_tokens": 666646,
+    "true_stop": 26
+  },
+  "experiment": "M2.pilot_loops",
+  "item_ids": [
+    "math/train/precalculus/00311",
+    "math/train/number_theory/00224",
+    "math/train/precalculus/00237",
+    "math/train/prealgebra/01096",
+    "math/train/algebra/01127",
+    "math/train/geometry/00490",
+    "math/train/algebra/00912",
+    "math/train/intermediate_algebra/00591",
+    "math/train/algebra/01039",
+    "math/train/precalculus/00080",
+    "math/train/algebra/00964",
+    "math/train/prealgebra/00568",
+    "math/train/prealgebra/01198",
+    "math/train/intermediate_algebra/01039",
+    "math/train/counting_and_probability/00438",
+    "math/train/counting_and_probability/00197",
+    "math/train/counting_and_probability/00299",
+    "math/train/algebra/01155",
+    "math/train/intermediate_algebra/00362",
+    "math/train/algebra/00801",
+    "math/train/geometry/00213",
+    "math/train/algebra/00966",
+    "math/train/geometry/00135",
+    "math/train/number_theory/00662",
+    "math/train/prealgebra/00430",
+    "math/train/geometry/00759",
+    "math/train/prealgebra/00390",
+    "math/train/algebra/01249",
+    "math/train/counting_and_probability/00622",
+    "math/train/intermediate_algebra/01122"
+  ],
+  "metrics": {
+    "accuracy": {
+      "mean": 0.13333333333333333,
+      "n": 30,
+      "se": 0.06312427686319991
+    },
+    "answers": 30,
+    "cut_share": {
+      "mean": 0.8666666666666667,
+      "n": 30,
+      "se": 0.06312427686319991
+    },
+    "failures": {
+      "cut_at_max_tokens": 26,
+      "no_answer_finished": 0,
+      "wrong_answer": 0
+    },
+    "loop_end_share": {
+      "mean": 0.8666666666666667,
+      "n": 30,
+      "se": 0.06312427686319991
+    },
+    "max_tokens": 32768,
+    "mean_tokens": {
+      "mean": 28865.3,
+      "n": 30,
+      "se": 1851.278589633873
+    }
+  },
+  "reproduced_if": "cut_share >= 0.5",
+  "symptom_reproduced": true,
+  "throughput": {
+    "answers": 30,
+    "engine_init_s": 43.76,
+    "generated_tokens": 865959,
+    "generated_tokens_per_s": 1110.9,
+    "generation_s": 779.52,
+    "loop_mode": "shadow",
+    "prompt_tokens": 3655,
+    "requests": 30,
+    "skipped_already_done": 0
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "accuracy": {
+    "aztec-coder-4b": {
+      "coding_mean": 0.594920419839119,
+      "general_mean": 0.7964691358024693,
+      "gsm8k": 0.942,
+      "humanevalplus": 0.7621951219512195,
+      "ifeval": 0.7407407407407407,
+      "lcb": 0.385,
+      "mbppplus": 0.6375661375661376,
+      "mmlu-pro": 0.7066666666666667
+    },
+    "qwen3.5-4b": {
+      "coding_mean": 0.6617279648986966,
+      "general_mean": 0.8314074074074074,
+      "gsm8k": 0.942,
+      "humanevalplus": 0.774390243902439,
+      "ifeval": 0.8222222222222222,
+      "lcb": 0.56,
+      "mbppplus": 0.6507936507936508,
+      "mmlu-pro": 0.73
+    },
+    "smirki-terminal-v1": {
+      "coding_mean": 0.6680726545360692,
+      "general_mean": 0.8271358024691358,
+      "gsm8k": 0.954,
+      "humanevalplus": 0.7804878048780488,
+      "ifeval": 0.8074074074074075,
+      "lcb": 0.565,
+      "mbppplus": 0.6587301587301587,
+      "mmlu-pro": 0.72
+    }
+  },
+  "conclusion": "stop_no_clear_tradeoff",
+  "diagnostics": {
+    "aztec-coder-4b": {
+      "gsm8k": {
+        "cut_share": 0.0,
+        "loop_share": 0.0,
+        "mean_tokens": 385.086
+      },
+      "humanevalplus": {
+        "cut_share": 0.0,
+        "loop_share": 0.0,
+        "mean_tokens": 278.4878048780488
+      },
+      "ifeval": {
+        "cut_share": 0.0,
+        "loop_share": 0.0,
+        "mean_tokens": 303.02592592592595
+      },
+      "lcb": {
+        "cut_share": 0.2,
+        "loop_share": 0.01,
+        "mean_tokens": 2579.58
+      },
+      "mbppplus": {
+        "cut_share": 0.005291005291005291,
+        "loop_share": 0.0,
+        "mean_tokens": 372.6137566137566
+      },
+      "mmlu-pro": {
+        "cut_share": 0.02666666666666667,
+        "loop_share": 0.0,
+        "mean_tokens": 1409.0066666666667
+      }
+    },
+    "qwen3.5-4b": {
+      "gsm8k": {
+        "cut_share": 0.0,
+        "loop_share": 0.0,
+        "mean_tokens": 453.896
+      },
+      "humanevalplus": {
+        "cut_share": 0.0,
+        "loop_share": 0.0,
+        "mean_tokens": 300.5731707317073
+      },
+      "ifeval": {
+        "cut_share": 0.0,
+        "loop_share": 0.0,
+        "mean_tokens": 276.1740740740741
+      },
+      "lcb": {
+        "cut_share": 0.235,
+        "loop_share": 0.0,
+        "mean_tokens": 3543.455
+      },
+      "mbppplus": {
+        "cut_share": 0.005291005291005291,
+        "loop_share": 0.0026455026455026454,
+        "mean_tokens": 394.9391534391534
+      },
+      "mmlu-pro": {
+        "cut_share": 0.02666666666666667,
+        "loop_share": 0.0033333333333333335,
+        "mean_tokens": 1386.9133333333334
+      }
+    },
+    "smirki-terminal-v1": {
+      "gsm8k": {
+        "cut_share": 0.0,
+        "loop_share": 0.0,
+        "mean_tokens": 477.904
+      },
+      "humanevalplus": {
+        "cut_share": 0.0,
+        "loop_share": 0.0,
+        "mean_tokens": 391.0731707317073
+      },
+      "ifeval": {
+        "cut_share": 0.0,
+        "loop_share": 0.0,
+        "mean_tokens": 312.0777777777778
+      },
+      "lcb": {
+        "cut_share": 0.21,
+        "loop_share": 0.0,
+        "mean_tokens": 3262.52
+      },
+      "mbppplus": {
+        "cut_share": 0.007936507936507936,
+        "loop_share": 0.0,
+        "mean_tokens": 396.44179894179894
+      },
+      "mmlu-pro": {
+        "cut_share": 0.03666666666666667,
+        "loop_share": 0.0033333333333333335,
+        "mean_tokens": 1444.91
+      }
+    }
+  },
+  "experiment": "M6 pilot v2 (Phase A, dev items)",
+  "outcome_meaning": "No fine-tune shows both a coding gain and a general loss clearly above zero on this suite (thinking off, single turn; at these sizes a domain difference of about 4 points is the smallest clear one). An answer about this material in this mode, not about repair methods. Next: decide with the owner between measuring the trade-off with thinking on (rented GPU), other material, or our own controlled fine-tune (PLAN §11).\n",
+  "stage1": {
+    "chosen": null,
+    "outcome": "stop_no_clear_tradeoff",
+    "per_fine_tune": {
+      "aztec-coder-4b": {
+        "class": "no_clear_tradeoff",
+        "gain": {
+          "clear": false,
+          "domain": {
+            "ci": [
+              -0.10036932184798045,
+              -0.03335475545231642
+            ],
+            "value": -0.06680754505957753
+          },
+          "metric_tasks": [],
+          "passed_via": null,
+          "tasks": {
+            "humanevalplus": {
+              "ci": [
+                -0.09146341463414642,
+                0.06707317073170738
+              ],
+              "value": -0.012195121951219523
+            },
+            "lcb": {
+              "ci": [
+                -0.26999999999999996,
+                -0.08000000000000002
+              ],
+              "value": -0.17500000000000004
+            },
+            "mbppplus": {
+              "ci": [
+                -0.060846560846560815,
+                0.03439153439153442
+              ],
+              "value": -0.013227513227513255
+            }
+          },
+          "value": null
+        },
+        "loss": {
+          "clear": true,
+          "domain": {
+            "ci": [
+              0.012591975308641989,
+              0.057925925925925825
+            ],
+            "value": 0.03493827160493812
+          },
+          "metric_tasks": [],
+          "passed_via": null,
+          "tasks": {
+            "gsm8k": {
+              "ci": [
+                -0.027999999999999914,
+                0.027999999999999914
+              ],
+              "value": -0.0
+            },
+            "ifeval": {
+              "ci": [
+                0.022222222222222143,
+                0.1444444444444445
+              ],
+              "value": 0.08148148148148149
+            },
+            "mmlu-pro": {
+              "ci": [
+                -0.033333333333333326,
+                0.07999999999999996
+              ],
+              "value": 0.023333333333333317
+            }
+          },
+          "value": null
+        }
+      },
+      "smirki-terminal-v1": {
+        "class": "no_clear_tradeoff",
+        "gain": {
+          "clear": false,
+          "domain": {
+            "ci": [
+              -0.020649159031272686,
+              0.03439090527810049
+            ],
+            "value": 0.006344689637372669
+          },
+          "metric_tasks": [],
+          "passed_via": null,
+          "tasks": {
+            "humanevalplus": {
+              "ci": [
+                -0.04878048780487809,
+                0.060975609756097615
+              ],
+              "value": 0.0060975609756097615
+            },
+            "lcb": {
+              "ci": [
+                -0.07999999999999996,
+                0.08999999999999997
+              ],
+              "value": 0.004999999999999893
+            },
+            "mbppplus": {
+              "ci": [
+                -0.031746031746031744,
+                0.04761904761904767
+              ],
+              "value": 0.007936507936507908
+            }
+          },
+          "value": null
+        },
+        "loss": {
+          "clear": false,
+          "domain": {
+            "ci": [
+              -0.014691975308642063,
+              0.02323518518518518
+            ],
+            "value": 0.0042716049382716115
+          },
+          "metric_tasks": [],
+          "passed_via": null,
+          "tasks": {
+            "gsm8k": {
+              "ci": [
+                -0.03599999999999992,
+                0.010000000000000009
+              ],
+              "value": -0.01200000000000001
+            },
+            "ifeval": {
+              "ci": [
+                -0.033333333333333326,
+                0.062962962962963
+              ],
+              "value": 0.014814814814814725
+            },
+            "mmlu-pro": {
+              "ci": [
+                -0.043333333333333335,
+                0.06333333333333324
+              ],
+              "value": 0.010000000000000009
+            }
+          },
+          "value": null
+        }
+      }
+    },
+    "qualified": []
+  },
+  "stage2": null,
+  "telemetry": {
+    "all": {
+      "hw_thermal_slowdown_share": 0.0,
+      "power_w_max": 141.76,
+      "power_w_mean": 98.2,
+      "samples": 724,
+      "sw_power_cap_share": 0.0483,
+      "sw_thermal_slowdown_share": 0.8412,
+      "temp_c_max": 88.7,
+      "temp_c_mean": 84.6,
+      "temp_margin_c_min": -4.0
+    }
+  }
+}

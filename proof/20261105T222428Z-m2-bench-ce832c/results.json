@@ -1,0 +1,70 @@
+{
+  "experiment": "M2.bench",
+  "generation": [
+    {
+      "answers": 1,
+      "concurrency": 1,
+      "engine_init_s": 44.18,
+      "generated_tokens": 1024,
+      "generated_tokens_per_s": 107.9,
+      "generation_s": 9.49,
+      "loop_mode": "off",
+      "new_tokens": 1024,
+      "prompt_tokens": 92,
+      "requests": 1,
+      "skipped_already_done": 0
+    },
+    {
+      "answers": 16,
+      "concurrency": 16,
+      "engine_init_s": 42.99,
+      "generated_tokens": 16384,
+      "generated_tokens_per_s": 1279.4,
+      "generation_s": 12.81,
+      "loop_mode": "off",
+      "new_tokens": 1024,
+      "prompt_tokens": 1477,
+      "requests": 16,
+      "skipped_already_done": 0
+    },
+    {
+      "answers": 64,
+      "concurrency": 64,
+      "engine_init_s": 44.67,
+      "generated_tokens": 65536,
+      "generated_tokens_per_s": 3828.7,
+      "generation_s": 17.12,
+      "loop_mode": "off",
+      "new_tokens": 1024,
+      "prompt_tokens": 5753,
+      "requests": 64,
+      "skipped_already_done": 0
+    },
+    {
+      "answers": 32,
+      "concurrency": 32,
+      "engine_init_s": 42.91,
+      "generated_tokens": 262144,
+      "generated_tokens_per_s": 2887.4,
+      "generation_s": 90.79,
+      "loop_mode": "off",
+      "new_tokens": 8192,
+      "prompt_tokens": 2965,
+      "requests": 32,
+      "skipped_already_done": 0
+    }
+  ],
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "prefill_torch": [
+    {
+      "seconds_per_pass": 0.0363,
+      "tokens": 512,
+      "tokens_per_s": 14091.3
+    },
+    {
+      "seconds_per_pass": 0.2278,
+      "tokens": 4096,
+      "tokens_per_s": 17981.0
+    }
+  ]
+}

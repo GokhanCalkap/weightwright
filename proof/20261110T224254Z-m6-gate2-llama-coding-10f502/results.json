@@ -1,0 +1,141 @@
+{
+  "accuracy": {
+    "llama-3.2-3b-instruct": {
+      "humanevalplus": 0.5442073170731707,
+      "ifeval": 0.6840277777777778,
+      "mbppplus": 0.5304232804232805
+    },
+    "mergebench-llama-3.2-3b-coding": {
+      "humanevalplus": 0.5358231707317073,
+      "ifeval": 0.5053240740740741,
+      "mbppplus": 0.5552248677248677
+    }
+  },
+  "attempts": 1,
+  "diagnostics": {
+    "llama-3.2-3b-instruct": {
+      "humanevalplus": {
+        "base_tests_accuracy": 0.5823170731707317,
+        "cut_share": 0.0,
+        "loop_share": 0.0,
+        "mean_tokens": 382.936737804878,
+        "no_code_fence_share": 0.0
+      },
+      "ifeval": {
+        "cut_share": 0.004398148148148148,
+        "loop_share": 0.0030092592592592593,
+        "mean_tokens": 367.3449074074074
+      },
+      "mbppplus": {
+        "base_tests_accuracy": 0.6514550264550265,
+        "cut_share": 0.0013227513227513227,
+        "loop_share": 0.0006613756613756613,
+        "mean_tokens": 244.2797619047619,
+        "no_code_fence_share": 0.0
+      }
+    },
+    "mergebench-llama-3.2-3b-coding": {
+      "humanevalplus": {
+        "base_tests_accuracy": 0.5800304878048781,
+        "cut_share": 0.0,
+        "loop_share": 0.0,
+        "mean_tokens": 229.30564024390245,
+        "no_code_fence_share": 0.0007621951219512195
+      },
+      "ifeval": {
+        "cut_share": 0.0030092592592592593,
+        "loop_share": 0.003703703703703704,
+        "mean_tokens": 258.8986111111111
+      },
+      "mbppplus": {
+        "base_tests_accuracy": 0.6511243386243386,
+        "cut_share": 0.004298941798941799,
+        "loop_share": 0.00033068783068783067,
+        "mean_tokens": 175.45833333333334,
+        "no_code_fence_share": 0.0023148148148148147
+      }
+    }
+  },
+  "evaluation_seconds": {
+    "llama-3.2-3b-instruct__humanevalplus": 806.9,
+    "llama-3.2-3b-instruct__ifeval": 1402.8,
+    "llama-3.2-3b-instruct__mbppplus": 1103.3,
+    "mergebench-llama-3.2-3b-coding__humanevalplus": 640.1,
+    "mergebench-llama-3.2-3b-coding__ifeval": 943.1,
+    "mergebench-llama-3.2-3b-coding__mbppplus": 1040.6
+  },
+  "experiment": "M6 gate 2, block 1: llama-coding (Phase A)",
+  "material": "llama-coding",
+  "n_items": {
+    "humanevalplus": 82,
+    "ifeval": 270,
+    "mbppplus": 189
+  },
+  "outcome": "not_measurable",
+  "outcome_meaning": "The gate did not pass: the coding gain, the IFEval damage, or both are not clearly above zero on our graders, or the damage is below 3 points (the report says which). This material cannot test whether the repair keeps a real skill. Next (owner's decision of 2026-11-11): the build session prepares the MergeBench experts of gemma-2-2b-it (math and coding; base from a mirror only if its weight hashes equal Google's) and runs their block 1 under their own pre-registration with this same gate, if every check passes and it can start before 12:00 local time; otherwise it stops and reports.\n",
+  "stage1": {
+    "gates": [
+      {
+        "expert": "coding",
+        "gain": {
+          "ci95": [
+            -0.01821955719557189,
+            0.048201107011070166
+          ],
+          "clear": false,
+          "tasks": [
+            "humanevalplus",
+            "mbppplus"
+          ],
+          "value": 0.014760147601476037
+        },
+        "gain_per_task": {
+          "humanevalplus": {
+            "ci95": [
+              -0.06173780487804881,
+              0.044207317073170715
+            ],
+            "value": -0.00838414634146345
+          },
+          "mbppplus": {
+            "ci95": [
+              -0.016542658730158633,
+              0.06581514550264544
+            ],
+            "value": 0.024801587301587213
+          }
+        },
+        "loss": {
+          "at_least_min": true,
+          "ci95": [
+            0.14050925925925928,
+            0.21759259259259256
+          ],
+          "clear": true,
+          "task": "ifeval",
+          "value": 0.1787037037037037
+        },
+        "model": "mergebench-llama-3.2-3b-coding",
+        "qualifies": false,
+        "reasons": [
+          "gain_not_clear"
+        ]
+      }
+    ],
+    "selected": null
+  },
+  "stage2": null,
+  "telemetry": {
+    "all": {
+      "hw_thermal_slowdown_share": 0.0,
+      "power_w_max": 139.68,
+      "power_w_mean": 70.9,
+      "samples": 396,
+      "sw_power_cap_share": 0.0227,
+      "sw_thermal_slowdown_share": 0.6263,
+      "temp_c_max": 89.4,
+      "temp_c_mean": 77.4,
+      "temp_margin_c_min": -4.0
+    }
+  }
+}

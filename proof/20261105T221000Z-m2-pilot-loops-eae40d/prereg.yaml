@@ -1,0 +1,66 @@
+# Pre-registration for milestone M2 (Phase A). Committed before any of these runs (PLAN §13).
+# Changing this file after a run makes the run's recorded prereg hash differ from the file; that is flagged.
+id: M2
+version: 1
+date: 2026-11-06
+model: qwen3.5-0.8b            # Qwen/Qwen3.5-0.8B @ 2fc06364715b967f1860aea9cf38778875588b17, BF16
+engines:
+  generation: vllm 0.33.0 (uv.lock), language_model_only, CUDA graphs on
+  analysis: transformers 5.20.2 + flash-linear-attention 0.6.0, causal-conv1d torch fallback, no hub kernels
+
+experiments:
+  parity:
+    question: Do vLLM and the torch analysis path give the same teacher-forced log-probabilities?
+    items: 16 items from math-train, chosen by hash order with seed "M2-parity"
+    text: chat prompt (thinking off) + the dataset reference solution as the assistant turn
+    measured_on: every reference-solution token
+    metrics:
+      - mean_abs_dlogprob: mean over tokens of |logprob_vllm - logprob_torch| (nats)
+      - p99_abs_dlogprob
+      - top1_agreement: share of positions where both engines rank the same token first
+      - mean_signed_dlogprob: bias check
+      - kl_top20_approx: KL(vllm || torch) on vLLM's top-20 tokens, renormalized (secondary, no threshold)
+    pass_if:
+      mean_abs_dlogprob: "<= 0.05"
+      top1_agreement: ">= 0.97"
+      abs_mean_signed_dlogprob: "<= 0.02"
+    note: >
+      PLAN §6.2 names a KL threshold. vLLM returns only its own top-k, so a full KL is not available from one
+      engine; the actual-token log-probability is what the diagnosis uses, so its difference is the primary
+      metric. The approximate KL is reported.
+
+  pilot_loops:
+    question: Is the published loop symptom of Qwen3.5-0.8B (thinking on) reproduced in our harness?
+    items: 30 items from math-train (development pool, not a test set), hash order with seed "M2-pilot"
+    prompt: question + "\nPlease reason step by step, and put your final answer within \\boxed{}." (weightspace exp8)
+    chat_template: enable_thinking true
+    sampling: {temperature: 0.6, top_p: 0.95, top_k: 20, presence_penalty: 1.5}   # weightspace exp8
+    max_tokens: 32768
+    samples_per_item: 1
+    seed_rule: int(sha256(f"{item_id}:{sample}")[:8], 16)
+    loop_mode: shadow            # full generations; the detector only records where it would fire
+    metrics: [cut_share, loop_end_share, accuracy, mean_tokens]
+    reproduced_if: "cut_share >= 0.5"
+    reference: >
+      Paper: 93 % of answers hit the length cap on its benchmarks; weightspace replication: 85 of the first 96
+      practice answers ran to the cap (docs/RESEARCH.md §1.1, §1.2). Our items differ (MATH train), so only the
+      symptom is compared, not the exact share.
+
+  early_stop_calibration:
+    question: How often would the streaming loop detector stop an answer that would have finished?
+    data: the pilot_loops rows (shadow mode), pooled later with every BF16 shadow run of Phase A
+    definitions:
+      true_stop: detector fired and the answer was cut at max_tokens with loop_end true
+      false_stop: detector fired and the answer finished (finish reason "stop")
+      saved_tokens: max_tokens minus the firing position, summed over true stops
+    limit: "false_stop / all answers <= 0.01 and false_stop / finished answers <= 0.05"
+    decision_rule: >
+      Abort mode may be enabled by default only after the pooled data has at least 100 finished answers and
+      meets the limit. M2 reports the interim numbers only; it does not enable abort mode.
+    detector: {max_period: 200, min_repeats: 3, min_span: 40, check_every_chars: 512}
+
+  bench:
+    question: Generation and prefill throughput on this machine (for the cost menu).
+    generation: synthetic prompts, ignore_eos, concurrency 1 / 16 / 64 at 1,024 new tokens, and 32 at 8,192
+    prefill: torch teacher-forced passes on 512- and 4,096-token texts
+    no_pass_fail: measurement only; replaces the estimates in PLAN §6.3

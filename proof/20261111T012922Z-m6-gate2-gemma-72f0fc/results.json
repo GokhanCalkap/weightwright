@@ -1,0 +1,341 @@
+{
+  "accuracy": {
+    "gemma-2-2b-it": {
+      "gsm8k": 0.3934659090909091,
+      "gsm8k-lenient": 0.6642992424242424,
+      "humanevalplus": 0.40396341463414637,
+      "ifeval": 0.5469907407407407,
+      "mbppplus": 0.42857142857142855
+    },
+    "mergebench-gemma-2-2b-it-coding": {
+      "humanevalplus": 0.47103658536585363,
+      "ifeval": 0.4530092592592593,
+      "mbppplus": 0.39087301587301587
+    },
+    "mergebench-gemma-2-2b-it-math": {
+      "gsm8k": 0.6318181818181818,
+      "gsm8k-lenient": 0.7214015151515152,
+      "ifeval": 0.475
+    },
+    "wise-ft-0.3": {
+      "gsm8k": 0.5386363636363637,
+      "gsm8k-lenient": 0.6927083333333334,
+      "ifeval": 0.5351851851851852
+    },
+    "wise-ft-0.5": {
+      "gsm8k": 0.6704545454545454,
+      "gsm8k-lenient": 0.7019886363636364,
+      "ifeval": 0.5331018518518519
+    }
+  },
+  "attempts": 1,
+  "diagnostics": {
+    "gemma-2-2b-it": {
+      "gsm8k": {
+        "cut_share": 0.003787878787878788,
+        "loop_share": 9.46969696969697e-05,
+        "mean_tokens": 208.1379734848485,
+        "no_answer_share": 0.44507575757575757
+      },
+      "humanevalplus": {
+        "base_tests_accuracy": 0.4489329268292683,
+        "cut_share": 0.0007621951219512195,
+        "loop_share": 0.0,
+        "mean_tokens": 482.6783536585366,
+        "no_code_fence_share": 0.0
+      },
+      "ifeval": {
+        "cut_share": 0.013657407407407408,
+        "loop_share": 0.006712962962962963,
+        "mean_tokens": 358.5101851851852
+      },
+      "mbppplus": {
+        "base_tests_accuracy": 0.5277777777777778,
+        "cut_share": 0.0,
+        "loop_share": 0.0,
+        "mean_tokens": 454.3458994708995,
+        "no_code_fence_share": 0.0
+      }
+    },
+    "mergebench-gemma-2-2b-it-coding": {
+      "humanevalplus": {
+        "base_tests_accuracy": 0.5038109756097561,
+        "cut_share": 0.0,
+        "loop_share": 0.0,
+        "mean_tokens": 234.52896341463415,
+        "no_code_fence_share": 0.0007621951219512195
+      },
+      "ifeval": {
+        "cut_share": 0.01087962962962963,
+        "loop_share": 0.009259259259259259,
+        "mean_tokens": 312.5465277777778
+      },
+      "mbppplus": {
+        "base_tests_accuracy": 0.47023809523809523,
+        "cut_share": 0.0026455026455026454,
+        "loop_share": 0.001984126984126984,
+        "mean_tokens": 221.96593915343917,
+        "no_code_fence_share": 0.0013227513227513227
+      }
+    },
+    "mergebench-gemma-2-2b-it-math": {
+      "gsm8k": {
+        "cut_share": 0.025852272727272727,
+        "loop_share": 0.011931818181818182,
+        "mean_tokens": 339.0943181818182,
+        "no_answer_share": 0.1543560606060606
+      },
+      "ifeval": {
+        "cut_share": 0.14675925925925926,
+        "loop_share": 0.13333333333333333,
+        "mean_tokens": 912.3678240740741
+      }
+    },
+    "wise-ft-0.3": {
+      "gsm8k": {
+        "cut_share": 0.011363636363636364,
+        "loop_share": 0.0005681818181818182,
+        "mean_tokens": 261.53541666666666,
+        "no_answer_share": 0.25227272727272726
+      },
+      "ifeval": {
+        "cut_share": 0.017361111111111112,
+        "loop_share": 0.01273148148148148,
+        "mean_tokens": 382.6381944444444
+      }
+    },
+    "wise-ft-0.5": {
+      "gsm8k": {
+        "cut_share": 0.008428030303030304,
+        "loop_share": 0.0013257575757575758,
+        "mean_tokens": 267.8038825757576,
+        "no_answer_share": 0.06704545454545455
+      },
+      "ifeval": {
+        "cut_share": 0.01990740740740741,
+        "loop_share": 0.015046296296296295,
+        "mean_tokens": 399.94166666666666
+      }
+    }
+  },
+  "evaluation_seconds": {
+    "gemma-2-2b-it__gsm8k": 1566.2,
+    "gemma-2-2b-it__humanevalplus": 868.6,
+    "gemma-2-2b-it__ifeval": 1409.4,
+    "gemma-2-2b-it__mbppplus": 1393.7,
+    "mergebench-gemma-2-2b-it-coding__humanevalplus": 613.1,
+    "mergebench-gemma-2-2b-it-coding__ifeval": 1155.5,
+    "mergebench-gemma-2-2b-it-coding__mbppplus": 927.6,
+    "mergebench-gemma-2-2b-it-math__gsm8k": 4033.3,
+    "mergebench-gemma-2-2b-it-math__ifeval": 7187.4,
+    "wise-ft-0.3__gsm8k": 2474.8,
+    "wise-ft-0.3__ifeval": 1685.2,
+    "wise-ft-0.5__gsm8k": 2396.5,
+    "wise-ft-0.5__ifeval": 1804.8
+  },
+  "experiment": "M6 gate 2, block 1: gemma (Phase A)",
+  "material": "gemma",
+  "n_items": {
+    "gsm8k": 660,
+    "gsm8k-lenient": 660,
+    "humanevalplus": 82,
+    "ifeval": 270,
+    "mbppplus": 189
+  },
+  "outcome": "measurable",
+  "outcome_meaning": "An expert of gemma-2-2b-it has a gain and an IFEval damage clearly above zero on our graders, with a damage of at least 3 points (the report names the selected expert). Next (owner's decision of 2026-11-11): the two WiSE-FT merges of this run are the plain baselines; the build session stops and reports. If the selected expert is the math expert, the owner decides whether a gain that may be mostly answer format is material worth a repair round. Tools for the Gemma architecture (probe, search arm, workspace) are built only after the owner's go-ahead.\n",
+  "stage1": {
+    "gates": [
+      {
+        "expert": "coding",
+        "gain": {
+          "ci95": [
+            -0.04520295202952024,
+            0.03321033210332103
+          ],
+          "clear": false,
+          "tasks": [
+            "humanevalplus",
+            "mbppplus"
+          ],
+          "value": -0.0059963099630996886
+        },
+        "gain_per_task": {
+          "humanevalplus": {
+            "ci95": [
+              -0.0060975609756097615,
+              0.14329268292682928
+            ],
+            "value": 0.06707317073170727
+          },
+          "mbppplus": {
+            "ci95": [
+              -0.08333333333333331,
+              0.006944444444444475
+            ],
+            "value": -0.037698412698412676
+          }
+        },
+        "loss": {
+          "at_least_min": true,
+          "ci95": [
+            0.05972222222222223,
+            0.12916666666666665
+          ],
+          "clear": true,
+          "task": "ifeval",
+          "value": 0.09398148148148144
+        },
+        "model": "mergebench-gemma-2-2b-it-coding",
+        "qualifies": false,
+        "reasons": [
+          "gain_not_clear"
+        ]
+      },
+      {
+        "expert": "math",
+        "gain": {
+          "ci95": [
+            0.21231060606060603,
+            0.2634469696969697
+          ],
+          "clear": true,
+          "tasks": [
+            "gsm8k"
+          ],
+          "value": 0.23835227272727272
+        },
+        "gain_lenient": {
+          "ci95": [
+            0.03749999999999998,
+            0.07670454545454541
+          ],
+          "value": 0.05710227272727275
+        },
+        "gain_per_task": {
+          "gsm8k": {
+            "ci95": [
+              0.21231060606060603,
+              0.2634469696969697
+            ],
+            "value": 0.23835227272727272
+          }
+        },
+        "loss": {
+          "at_least_min": true,
+          "ci95": [
+            0.0405092592592593,
+            0.10439814814814818
+          ],
+          "clear": true,
+          "task": "ifeval",
+          "value": 0.07199074074074074
+        },
+        "model": "mergebench-gemma-2-2b-it-math",
+        "qualifies": true,
+        "reasons": []
+      }
+    ],
+    "selected": "math"
+  },
+  "stage2": {
+    "expert": "math",
+    "merges": {
+      "wise-ft-0.3": {
+        "draws_without_gap": 0,
+        "gain_kept": 0.6090584028605485,
+        "gain_kept_ci95": [
+          0.5457918354370622,
+          0.6726283759724806
+        ],
+        "gain_minus_base": {
+          "ci95": [
+            0.12537878787878792,
+            0.16496212121212117
+          ],
+          "value": 0.14517045454545457
+        },
+        "gain_minus_expert": {
+          "ci95": [
+            -0.11269176136363643,
+            -0.07414772727272734
+          ],
+          "value": -0.09318181818181814
+        },
+        "guard_minus_base": {
+          "ci95": [
+            -0.02477430555555556,
+            0.0011574074074073293
+          ],
+          "value": -0.011805555555555514
+        },
+        "guard_minus_expert": {
+          "ci95": [
+            0.031244212962963015,
+            0.09027777777777773
+          ],
+          "value": 0.06018518518518523
+        },
+        "loss_recovered": 0.836012861736335,
+        "loss_recovered_ci95": [
+          0.6538427561837461,
+          1.0187499999999998
+        ]
+      },
+      "wise-ft-0.5": {
+        "draws_without_gap": 0,
+        "gain_kept": 1.1620977353992847,
+        "gain_kept_ci95": [
+          1.09501722182596,
+          1.240072361748456
+        ],
+        "gain_minus_base": {
+          "ci95": [
+            0.25227035984848484,
+            0.30113636363636365
+          ],
+          "value": 0.2769886363636363
+        },
+        "gain_minus_expert": {
+          "ci95": [
+            0.023484848484848442,
+            0.0540719696969697
+          ],
+          "value": 0.03863636363636358
+        },
+        "guard_minus_base": {
+          "ci95": [
+            -0.03171296296296289,
+            0.002777777777777768
+          ],
+          "value": -0.01388888888888884
+        },
+        "guard_minus_expert": {
+          "ci95": [
+            0.03194444444444444,
+            0.08472222222222225
+          ],
+          "value": 0.058101851851851904
+        },
+        "loss_recovered": 0.8070739549839235,
+        "loss_recovered_ci95": [
+          0.6063437780772691,
+          1.0536626822358879
+        ]
+      }
+    }
+  },
+  "telemetry": {
+    "all": {
+      "hw_thermal_slowdown_share": 0.0,
+      "power_w_max": 139.36,
+      "power_w_mean": 91.0,
+      "samples": 1827,
+      "sw_power_cap_share": 0.0126,
+      "sw_thermal_slowdown_share": 0.8998,
+      "temp_c_max": 89.8,
+      "temp_c_mean": 84.5,
+      "temp_margin_c_min": -4.0
+    }
+  }
+}

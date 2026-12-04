@@ -1,0 +1,151 @@
+# Pre-registration for M6 gate 2, block 1 on the Gemma material (Phase A). Committed before the run (PLAN §3).
+# Changing this file after the run makes the run's recorded prereg hash differ from the file; that is flagged.
+id: M6-gate2-gemma
+version: 1
+date: 2026-11-11
+material: gemma
+
+owner_decisions: >
+  Made by the owner in the build session on 2026-11-11 (night), before any run of the second material, and
+  written first in prereg/M6-gate2-llama-coding.yaml. For this material: (1) it is measured only if the Llama
+  coding expert does not pass its block 1 (see `condition`). (2) The base comes from an ungated mirror only if its
+  weight files have the same SHA-256 as Google's; the owner accepted the Gemma Terms of Use for this research.
+  (3) The same gate as for the Llama coding expert. (4) Both MergeBench experts of gemma-2-2b-it are measured;
+  the coding expert is selected if it qualifies; if only the math expert qualifies the run goes on with it and
+  reports the share of its gain that is answer format, and the owner decides in the morning whether to use it.
+  (5) If neither qualifies the build session stops and reports. (6) Sixteen samples per item; no question to the
+  owner before the start; no new GPU job after 12:00 local time on 2026-11-11; a failed run is fixed and continued,
+  at most three attempts; prompts and graders are not adapted to a model with a format problem.
+condition: >
+  Met. The Llama coding block 1 (run 20261110T224254Z-m6-gate2-llama-coding-10f502, prereg M6-gate2-llama-coding
+  v1) ended with the outcome `not_measurable`: coding gain +1.5 points (95 % interval -1.8 … +4.8, includes zero),
+  IFEval damage 17.9 points (RESEARCH §21.4). This file was written while that run was in progress, with a
+  placeholder here, and no Gemma model had generated anything; this paragraph was filled in after that result and
+  before the Gemma dev smoke. Nothing else in the file was changed after the Llama result was known.
+
+question: >
+  On our graders, does a MergeBench expert of gemma-2-2b-it (coding, or else math) show a gain on its own tasks
+  and an instruction-following damage relative to its base that are both clearly above zero, with a damage worth
+  repairing? If yes: where do two plain merges with the base sit (reported only)?
+
+published_claim: >
+  None used. MergeBench (arXiv 2505.10833) publishes these experts; their per-task numbers were not read or
+  checked by us before this run, so this run is not a re-measurement of a stated trade-off (unlike the Llama
+  material, RESEARCH §20.1).
+
+base: gemma-2-2b-it     # Efficient-Large-Model/gemma-2-2b-it @ 569d9809: weight shards, tokenizer.json and
+                        # tokenizer.model have the SHA-256 of google/gemma-2-2b-it @ 299a8560 (gated)
+experts:                # in the order of preference
+  - key: coding
+    model: mergebench-gemma-2-2b-it-coding   # MergeBench/gemma-2-2b-it_coding @ 945af345: SFT, 2 epochs,
+                                             # Magicoder-Evol-Instruct-110K
+    gain_tasks: [humanevalplus, mbppplus]
+  - key: math
+    model: mergebench-gemma-2-2b-it-math     # MergeBench/gemma-2-2b-it_math @ 04efe296: SFT, 2 epochs, DART-Math
+    gain_tasks: [gsm8k]
+training_data_note: >
+  Coding expert: Magicoder-Evol-Instruct-110K; an overlap with HumanEval or MBPP was not checked by us. Math
+  expert: DART-Math, generated from the GSM8K and MATH TRAIN questions; GSM8K is therefore measured on the test
+  split (half A), as in the first material.
+
+engines:
+  generation: >
+    vllm 0.33.0 (uv.lock), suite engine (weightwright/bench/tasks.py SUITE_ENGINE; prefix caching off, 2 GiB KV,
+    max 32 sequences), gpu_memory_utilization from CUDA's free memory before each evaluation; one fresh engine
+    process per (model, task)
+  load_check: >
+    the dev smoke (ww exp m6-gate2-gemma-smoke) must load the base, both experts and one merge, build identical
+    prompts with identical token ids, and grade their answers before this run starts; its run id is written into
+    RESEARCH §21
+chat_template: >
+  the run refuses to start unless every model builds byte-identical prompts for every item and every model's
+  tokenizer encodes them to the same token ids (the experts ship a tokenizer.json serialized differently from
+  Google's); the BOS token the template writes is dropped because vLLM adds one; merges copy the base's files
+
+guard: ifeval        # damage = base - expert (prompt-level strict accuracy)
+mode: gemma2-it
+sampling: {temperature: 0.6, top_p: 0.9, stop_token_ids: [1, 107]}
+sampling_note: >
+  gemma-2-2b-it ships no sampling values (its generation_config.json has none; a plain transformers call would
+  decode greedily). Our choice, fixed here: the first material's values (temperature 0.6, top_p 0.9) with sixteen
+  samples per item, so both materials are measured alike and an item's score is a mean, not one greedy answer.
+  Every model stops at <eos> (id 1) and <end_of_turn> (id 107): the experts' generation_config files differ (the
+  coding expert lists only <eos>), and a per-model stop rule would make the coding expert run on to the length
+  limit after each answer. max_tokens 4096.
+prompts: >
+  HumanEval+ and MBPP+: EvalPlus' chat instruction as a plain user turn; IFEval: the prompt as the user turn; GSM8K:
+  the suite's math prompt (final answer in \boxed{}). No system prompt (the Gemma template has none), no answer
+  prefix. The same prompt texts as for the Llama material.
+item_seed: m6-gate2-v1
+half_a:
+  humanevalplus: 82    # the same halves as for the Llama coding material
+  mbppplus: 189
+item_rule: >
+  HumanEval+ and MBPP+: half A (hash order, seed m6-gate2-v1), the same items as in the Llama coding block 1; half
+  B is not read. IFEval: the 270 dev prompts. GSM8K: test half A (660 items, hash order m6-llama-v1:gsm8k), the
+  items the first material's pilot and editor round used; the run logs the opening of the test split. Half B of the
+  GSM8K test and the IFEval sealed half were answered once by Llama models in the first material's final; no
+  Gemma model has answered any item of any of these sets in our runs.
+item_ids_sha256:        # sha256_ids of the selected ids; the run refuses to start if any differs
+  ifeval: 19c6cf29f23d58079d739ebfe17c63e2e4b5f84c79e99095e16d4d4e4296842a
+  humanevalplus: 9eb6490a604401a799783100456628dedf36bf20699231d8d6dabbd8183759c2
+  mbppplus: b936d321a1c3ae8d71de92b5ee76e0d1acf53a4efee78a3bd65dccc62fa47662
+  gsm8k: fbe6acfe604a681a1a3bd2f33ed70c2030d7b973f36342cf07485d0308965c01
+seed_indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]   # sixteen samples per item; seed_of(item_id, i)
+graders: >
+  suite graders as of this commit (HumanEval+ and MBPP+: EvalPlus v0.3.1 in its pinned container, base and plus
+  tests; IFEval prompt-level strict, vendored Google grader; GSM8K: last \boxed{} + math-verify, an answer without
+  a box is wrong), RESEARCH §17.
+who_answers_what: >
+  The base answers all four tasks. The coding expert answers IFEval, HumanEval+ and MBPP+; the math expert answers
+  IFEval and GSM8K. The merges of the selected expert answer that expert's tasks.
+
+metrics:
+  item_score: mean correctness over the item's sixteen samples
+  task_accuracy: mean item score over the task's items
+  gain: >
+    coding expert: pooled coding accuracy of the expert minus the base's (mean item score over the 271 items of
+    HumanEval+ half A and MBPP+ half A together); math expert: GSM8K accuracy (strict) of the expert minus the
+    base's
+  loss: IFEval accuracy of the base minus the expert's
+bootstrap: {draws: 10000, seed: 20261111}   # paired: the same resampled items for every model, drawn per task
+
+gate:
+  ci: 0.95
+  loss_min: 0.03
+  rule: >
+    An expert qualifies if (a) the lower end of the 95 % paired bootstrap interval of its gain is > 0, (b) the
+    lower end of the 95 % interval of its loss is > 0, and (c) its observed loss is at least 3 points (0.03).
+    Selection: the coding expert if it qualifies; otherwise the math expert if it qualifies. With a selected
+    expert the outcome is `measurable` and stage 2 runs for that expert; with none the outcome is `not_measurable`
+    and the run ends after stage 1. The two experts are tested one after the other with the same thresholds and no
+    correction for two tries; the report shows both gates in full.
+  math_caveat: >
+    On the first material most of the strict GSM8K gain was the habit of writing the boxed answer (RESEARCH
+    §20.6, §20.11). For the math expert the report therefore also gives the gain with the lenient grader (the box
+    if present, else the last number) and the share of answers without a box per model. The lenient numbers decide
+    nothing here; they tell the owner how much of a math gain is format.
+
+merges:                  # stage 2, only for the selected expert; weightwright/merge, base layout
+  - {key: wise-ft-0.3, method: wise-ft, params: {alpha: 0.3}}
+  - {key: wise-ft-0.5, method: wise-ft, params: {alpha: 0.5}}
+merges_note: >
+  Reported only: each merge's distance to the base and to the expert on the expert's gain and on IFEval, and the
+  shares kept and recovered with paired intervals. No outcome depends on stage 2.
+diagnostics: >
+  Reported for every model and task, used in no decision: share of answers cut at max_tokens, share where the loop
+  detector (shadow mode) fired, mean answer length; coding tasks: share of answers without a code fence and
+  accuracy on the base tests only; GSM8K: share of answers without a boxed answer.
+
+outcomes:                # meaning and pre-committed next step; the run report quotes the line it reached
+  measurable: >
+    An expert of gemma-2-2b-it has a gain and an IFEval damage clearly above zero on our graders, with a damage of
+    at least 3 points (the report names the selected expert). Next (owner's decision of 2026-11-11): the two
+    WiSE-FT merges of this run are the plain baselines; the build session stops and reports. If the selected
+    expert is the math expert, the owner decides whether a gain that may be mostly answer format is material worth
+    a repair round. Tools for the Gemma architecture (probe, search arm, workspace) are built only after the
+    owner's go-ahead.
+  not_measurable: >
+    Neither expert passes the gate on our graders (the report says which conditions failed for each). Together
+    with the Llama coding result, the second material is not found among the MergeBench experts measured. Next
+    (owner's decision of 2026-11-11): the build session stops and reports; the owner decides how to continue.

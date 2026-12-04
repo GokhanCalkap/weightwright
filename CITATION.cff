@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use Weightwright or its results, please cite it as below."
+title: "Weightwright: a weight-space programming toolkit with a pre-registered evidence trail"
+type: software
+authors:
+  - family-names: "Çalkap"
+    given-names: "Kadir Gökhan"
+    email: "gokhan@calkaplabs.com"
+abstract: >-
+  Weightwright is a toolkit for changing the weights of a language model after training, without training: it
+  compares a fine-tune with its base, recombines their weights, and lets an LLM editor choose where to edit by
+  reasoning over measurements, with pre-registered evaluations and a verifiable evidence trail. In a pre-registered
+  final on held-out items of one material (Llama-3.2-3B-Instruct and its MergeBench math fine-tune), an edit chosen
+  by the editor kept the fine-tune's GSM8K gain and recovered 94 % of its instruction-following damage.
+license: Apache-2.0
+repository-code: "https://github.com/GokhanCalkap/weightwright"
+version: "0.0.1.dev0"
+keywords:
+  - weight-space programming
+  - model editing
+  - fine-tune repair
+  - model merging
+  - pre-registration
+  - reproducibility
+references:
+  - type: article
+    title: "Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights"
+    authors:
+      - family-names: "Takehi"
+        given-names: "Rikiya"
+      - family-names: "Teoh"
+        given-names: "Jayden"
+      - family-names: "Zhang"
+        given-names: "Alex"
+      - family-names: "Khattab"
+        given-names: "Omar"
+    institution:
+      name: "MIT CSAIL"
+    year: 2026
+    url: "https://rikiyat.github.io/blog/weight-space-programming/"

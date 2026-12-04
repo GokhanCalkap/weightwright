@@ -1,0 +1,6 @@
+# Keep LF everywhere: hashed files (calibration.json, registry.json, uv.lock) must be byte-identical on
+# Windows and Linux checkouts.
+* text=auto eol=lf
+
+# Proof pack: copies of run files whose SHA-256 is recorded; git must not touch their bytes.
+proof/** -text

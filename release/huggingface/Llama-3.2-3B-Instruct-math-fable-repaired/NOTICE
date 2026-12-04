@@ -1,0 +1,5 @@
+Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
+
+This model is a modification of Llama-3.2-3B-Instruct. It combines the weights of
+meta-llama/Llama-3.2-3B-Instruct with those of MergeBench/Llama-3.2-3B-Instruct_math
+(a fine-tune of the same model), as described in README.md and recipe.json.

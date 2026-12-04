@@ -1,0 +1,151 @@
+# Pre-registration for the M6 pilot (Phase A, dev items). Committed before the run (PLAN §3).
+# Changing this file after the run makes the run's recorded prereg hash differ from the file; that is flagged.
+id: M6-pilot
+version: 2
+date: 2026-11-08
+changes_from_v1: >
+  v1 (commit 0e9a87b) was never run. A design review in session 11 (owner approved the changes) simulated the decision
+  rules with the pilot's own code (scripts/m6_pilot_oc.py, RESEARCH.md §19) and found: (1) the stage 1 stop said
+  "nothing to repair" although a true trade-off below about 8 points is never detected, so the stop now has two
+  outcomes (small but clear trade-off / no clear trade-off); (2) the stage 2 "no repair" verdict is almost never
+  reached at these sizes, so stage 2 is declared a one-sided screen and every outcome now names its next step;
+  (3) a bootstrap draw with a zero gap gave NaN shares, now counted conservatively; (4) diagnostics (cut share, loop
+  share, mean tokens) are reported, not used in decisions. Items, sizes, thresholds, merges and seeds are unchanged.
+owner_request: >
+  The owner asked for the cheapest test that gives a real answer (not "maybe") to one question: is there hope in
+  fine-tune repair? Run locally overnight, unattended; the stop rule below decides whether stage 2 runs.
+
+question: >
+  (1) Do the two candidate coding fine-tunes of Qwen3.5-4B show a clear coding gain AND a clear general loss on our
+  suite (thinking off)? If neither does, there is nothing to repair in this material. (2) If one does, does a simple
+  weight merge with the base (WiSE-FT, LiNeS) keep most of the gain and recover most of the loss, better than the
+  straight line between the two models?
+
+base: qwen3.5-4b               # Qwen/Qwen3.5-4B @ 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a, BF16
+fine_tunes:                    # registry pins with weight hashes (weightwright/models/registry.json)
+  - aztec-coder-4b             # jsbaicenter/Aztec-Coder-4B @ 782366132c15 (full SFT + GRPO)
+  - smirki-terminal-v1         # smirki/qwen3.5-4b-terminal-v1 @ 03e5ee9db3d4 (LoRA r=64, merged)
+engines:
+  generation: vllm 0.33.0 (uv.lock), suite engine (weightwright/bench/tasks.py SUITE_ENGINE; prefix caching off,
+    2 GiB KV, max 32 sequences), gpu_memory_utilization from free memory before each evaluation; one fresh engine
+    process per (model, task)
+  load_check: both fine-tunes loaded and answered in vLLM 0.33 with these settings on 2026-11-08 (session 10)
+chat_template: the three models ship byte-identical chat_template.jinja (md5 94f89e03…); merges copy the base's
+
+coding: [humanevalplus, mbppplus, lcb]
+general: [ifeval, mmlu-pro, gsm8k]
+mode: nothink                  # thinking off, Qwen3.5-4B card "instruct general" sampling, max_tokens 8192
+sampling: {temperature: 0.7, top_p: 0.8, top_k: 20, min_p: 0.0, presence_penalty: 1.5}
+item_seed: m6-pilot-v1
+n_items:                       # from the dev parts of weightwright/bench/splits/*.json; null = the whole dev part
+  humanevalplus: null          # 164
+  mbppplus: null               # 378
+  lcb: 200                     # first 200 of the 440 dev problems in hash order (seed m6-pilot-v1:lcb)
+  ifeval: null                 # 270 (the sealed 271 are not opened)
+  mmlu-pro: 300                # first 300 of the 1,000 dev items in hash order
+  gsm8k: null                  # 500 train items (the test split stays sealed)
+item_ids_sha256:               # sha256_ids of the selected ids; the run refuses to start if any differs
+  gsm8k: 5108498f87261ce20a2dbc1e185103d6a70f9c77368095c35aa38144de63b455
+  ifeval: 19c6cf29f23d58079d739ebfe17c63e2e4b5f84c79e99095e16d4d4e4296842a
+  mmlu-pro: a3bfaa3641de437d04764b78ddac6f6b6d53e725900d17b3d5c64d07378c8780
+  humanevalplus: acf071739dc13901bc4f3985150b0a2914aaf636d316c4dfc18af53e06d12dcb
+  mbppplus: 76f2bbbe5d363f1aa37e6267f674852f406a56d9fe768cbdbfbd1d3ef440b9d1
+  lcb: 1b5156a13a0aaf750c016e05f24b499a98ff71bac506ba9ccf85db138e6fa1fa
+seed_indices: [0]              # one sample per item; seed_of(item_id, 0)
+graders: suite graders as of this commit (LCB port = upstream lcb_runner on 93/93 answers; EvalPlus v0.3.1 in its
+  pinned container; IFEval prompt-level strict; MMLU-Pro zero-shot extraction; GSM8K math-verify), RESEARCH.md §17
+
+metrics:
+  task_accuracy: mean correctness over the task's items (one sample each)
+  domain_score: unweighted mean of the three task accuracies of a domain (coding or general)
+  gain: coding domain score of the fine-tune minus the base's
+  loss: general domain score of the base minus the fine-tune's
+bootstrap: {draws: 10000, seed: 20261108}   # paired: the same resampled items for every model, drawn per task
+
+gate:                          # stage 1 decision, per fine-tune
+  domain_min: 0.08
+  domain_ci: 0.95
+  task_min: 0.15
+  task_ci: 0.99
+  rule: >
+    A side (gain or loss) passes "via domain" if its domain value is >= 0.08 and the lower end of its 95 % paired
+    bootstrap interval is > 0; otherwise it passes "via tasks" for every task of that domain whose value is >= 0.15
+    with the lower end of its 99 % interval > 0. A fine-tune qualifies if both sides pass. Among qualified
+    fine-tunes the one with the larger min(gain value, loss value) is chosen (value = the domain value, or the mean
+    over the passing tasks). If none qualifies, the run stops after stage 1.
+  stop_rule: >
+    A side is "clearly above zero" if the lower end of its domain 95 % interval is > 0 or the lower end of some
+    task's 99 % interval is > 0 (the gate's levels without its size thresholds). A fine-tune that does not qualify is
+    "small_tradeoff" if both sides are clearly above zero, else "no_clear_tradeoff". The stop outcome is
+    stop_small_tradeoff if some fine-tune is small_tradeoff, else stop_no_clear_tradeoff.
+  why_these_numbers: >
+    Paired item-level noise at these sizes is about +-3.5 to 4 points (95 %) on a domain score [est, binomial
+    formula, not measured]. The owner was told the stage 2 test is decisive only for effects of about 8 points and
+    more; smaller effects stop the run. The task clause catches damage concentrated in one task (stricter level
+    for three comparisons per side).
+
+merges:                        # stage 2, only if a fine-tune qualifies; written by weightwright/merge (base layout)
+  - {key: wise-ft-0.5, method: wise-ft, params: {alpha: 0.5}}
+  - {key: wise-ft-0.7, method: wise-ft, params: {alpha: 0.7}}
+  - {key: lines-0.5, method: lines, params: {gamma: 0.5}}   # LiNeS single-task form: alpha 0.5, beta 0.5
+hope:
+  share_min: 0.5
+  sum_lower_level: 0.9833333333333333   # 1 - 0.05/3: one-sided lower bound, three merges
+  no_repair_upper_below: 1.25
+  rule: >
+    On the metric that passed the gate (domain, or the mean of the passing tasks), for each merge M:
+    kept = (M - base) / (FT - base) on the gain metric, recovered = (M - FT) / (base - FT) on the loss metric.
+    A straight line between base and FT gives kept + recovered = 1. Verdict "hope" if some merge has kept >= 0.5,
+    recovered >= 0.5 and the 1.67 % bootstrap quantile of kept + recovered > 1. Verdict
+    "no_repair_by_simple_merges" if every merge's 98.33 % quantile of kept + recovered is < 1.25. Otherwise
+    "undetermined". Bootstrap draws in which the fine-tune's gain or loss is <= 0 have no share; they count below
+    every value for the lower quantile and above every value for the upper one, and their number is reported.
+  screen_note: >
+    At these sizes stage 2 is a one-sided screen. Simulated with the pilot's code (scripts/m6_pilot_oc.py, 200
+    pilots per row, synthetic data, NOT measured; RESEARCH.md §19): with a true 10-point trade-off and merges exactly
+    on the line, the verdict is almost always undetermined (or the gate is not passed); "hope" needs merges well
+    above the line (sum of shares about 1.6 or more for a good chance). An undetermined verdict is therefore the
+    expected null result, not a failure of the run.
+
+outcomes:                      # meaning and pre-committed next step; the run report quotes the line it reached
+  stop_no_clear_tradeoff: >
+    No fine-tune shows both a coding gain and a general loss clearly above zero on this suite (thinking off, single
+    turn; at these sizes a domain difference of about 4 points is the smallest clear one). An answer about this
+    material in this mode, not about repair methods. Next: decide with the owner between measuring the trade-off
+    with thinking on (rented GPU), other material, or our own controlled fine-tune (PLAN §11).
+  stop_small_tradeoff: >
+    A trade-off exists but is smaller than the gate (8 points on a domain, or 15 on one task); this pilot cannot
+    judge repair at that size. Next: M6.3 with the full dev sizes and an A/A run before any repair test, or other
+    material if the owner judges the trade-off too small to matter.
+  hope: >
+    A simple merge clearly beats the straight line between base and fine-tune. Next: M6.3 (full dev sizes, A/A) and
+    M6.4 (DG-Hard and the other methods), then the E4 prereg.
+  no_repair_by_simple_merges: >
+    No simple merge beats the line by a meaningful margin. Next: DG-Hard (M6.4) before dropping this material: it
+    beat WiSE-FT on Qwen3.5-4B in its paper (2605.20296, a third-party claim), so this verdict says little about it.
+  undetermined: >
+    A clear trade-off exists but this size cannot separate the merges from the line (the expected null result of
+    this screen). Next: implement DG-Hard (M6.4) and measure the merges and DG-Hard on the full dev sizes (M6.3)
+    before the E4 prereg.
+
+limits:
+  - thinking off only; results may differ with thinking on (about 10x the cost, RESEARCH.md §18)
+  - one sample per item; generation randomness is part of the per-item noise
+  - dev items; the sealed parts stay closed for E4
+  - Aztec's own card reports IFEval and MMLU-Pro gains (third-party claim, not measured here), so a stop after
+    stage 1 is a plausible outcome
+  - both fine-tunes target agentic terminal tasks (Terminal-Bench), which this single-turn suite does not measure;
+    a missing coding gain here does not contradict their authors' claims
+  - GSM8K dev items come from the train split, which fine-tunes may have trained on (unknown)
+
+diagnostics: cut share, loop-detector share (shadow mode) and mean tokens per model and task are reported next to
+  the accuracies and are not used in any decision (merges can degenerate into repetition, arXiv 2510.17776)
+
+telemetry: GPU temperature, power, clocks and throttling flags every 15 s (telemetry/gpu.jsonl), summarized per
+  evaluation; owner request 2026-11-08 (RTX 5070 Ti Laptop GPU)
+
+estimated_time: >
+  about 1.7 GPU hours per model from the suite smoke per-item times (RESEARCH.md §18; gsm8k 3.0 s, ifeval 0.9 s,
+  mmlu-pro 5.8 s, humanevalplus 0.6 s, mbppplus 0.5 s, lcb 9.4 s per item at thinking off) plus engine starts and
+  grading: stage 1 about 5 h, stage 2 (three merges, about 25 s each on CPU as measured for one LiNeS merge in
+  session 10, 9.3 GB each on disk) about 5.5 h more

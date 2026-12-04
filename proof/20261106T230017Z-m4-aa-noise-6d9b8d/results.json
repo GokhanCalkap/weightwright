@@ -1,0 +1,1460 @@
+{
+  "calibration": {
+    "aa": {
+      "ci_includes_zero": false,
+      "flip": {
+        "p_d": 0.2735,
+        "pairs": 2000,
+        "right_to_wrong": 248,
+        "wrong_to_right": 299
+      },
+      "gain_breakdown": {
+        "both_cut": {
+          "diff": 0.0,
+          "se": 0.0
+        },
+        "both_finished": {
+          "diff": 0.027,
+          "se": 0.010898603539822726
+        },
+        "cut_changed": {
+          "diff": -0.0015,
+          "se": 0.0030436865896659305
+        },
+        "n_items": 500,
+        "pair_counts": {
+          "a_cut_b_finished": 52,
+          "a_finished_b_cut": 67,
+          "both_cut": 19,
+          "both_finished": 1862
+        },
+        "pairs": 2000,
+        "total": {
+          "diff": 0.0255,
+          "se": 0.011366965990609074
+        }
+      },
+      "measured_mde": {
+        "1319": 0.019606993384278067,
+        "300": 0.04111239456434488,
+        "500": 0.03184552389408321
+      },
+      "paired": {
+        "ci": [
+          0.003221156044914561,
+          0.047778843955085436
+        ],
+        "ci_level": 0.95,
+        "diff": 0.0255,
+        "items_changed": 248,
+        "mean_a": 0.575,
+        "mean_b": 0.6005,
+        "n_items": 500,
+        "sd_diff": 0.25417308652930126,
+        "se": 0.011366965990609074,
+        "z": 2.2433426845006017
+      },
+      "power_table": [
+        {
+          "k": 1,
+          "mde": 0.18078502639547608,
+          "n_items": 64
+        },
+        {
+          "k": 2,
+          "mde": 0.12783431810123014,
+          "n_items": 64
+        },
+        {
+          "k": 4,
+          "mde": 0.09039251319773804,
+          "n_items": 64
+        },
+        {
+          "k": 8,
+          "mde": 0.06391715905061507,
+          "n_items": 64
+        },
+        {
+          "k": 1,
+          "mde": 0.1278343181012301,
+          "n_items": 128
+        },
+        {
+          "k": 2,
+          "mde": 0.09039251319773804,
+          "n_items": 128
+        },
+        {
+          "k": 4,
+          "mde": 0.06391715905061505,
+          "n_items": 128
+        },
+        {
+          "k": 8,
+          "mde": 0.04519625659886902,
+          "n_items": 128
+        },
+        {
+          "k": 1,
+          "mde": 0.09039251319773804,
+          "n_items": 256
+        },
+        {
+          "k": 2,
+          "mde": 0.06391715905061507,
+          "n_items": 256
+        },
+        {
+          "k": 4,
+          "mde": 0.04519625659886902,
+          "n_items": 256
+        },
+        {
+          "k": 8,
+          "mde": 0.031958579525307534,
+          "n_items": 256
+        },
+        {
+          "k": 1,
+          "mde": 0.06391715905061505,
+          "n_items": 512
+        },
+        {
+          "k": 2,
+          "mde": 0.04519625659886902,
+          "n_items": 512
+        },
+        {
+          "k": 4,
+          "mde": 0.03195857952530753,
+          "n_items": 512
+        },
+        {
+          "k": 8,
+          "mde": 0.02259812829943451,
+          "n_items": 512
+        },
+        {
+          "k": 1,
+          "mde": 0.045735396021069186,
+          "n_items": 1000
+        },
+        {
+          "k": 2,
+          "mde": 0.03233980866675027,
+          "n_items": 1000
+        },
+        {
+          "k": 4,
+          "mde": 0.022867698010534593,
+          "n_items": 1000
+        },
+        {
+          "k": 8,
+          "mde": 0.016169904333375135,
+          "n_items": 1000
+        },
+        {
+          "k": 1,
+          "mde": 0.08350102692390536,
+          "n_items": 300
+        },
+        {
+          "k": 2,
+          "mde": 0.05904414237393397,
+          "n_items": 300
+        },
+        {
+          "k": 4,
+          "mde": 0.04175051346195268,
+          "n_items": 300
+        },
+        {
+          "k": 8,
+          "mde": 0.029522071186966984,
+          "n_items": 300
+        },
+        {
+          "k": 1,
+          "mde": 0.03982263985901026,
+          "n_items": 1319
+        },
+        {
+          "k": 2,
+          "mde": 0.028158858689055856,
+          "n_items": 1319
+        },
+        {
+          "k": 4,
+          "mde": 0.01991131992950513,
+          "n_items": 1319
+        },
+        {
+          "k": 8,
+          "mde": 0.014079429344527928,
+          "n_items": 1319
+        }
+      ],
+      "within_item_variance_pooled": {
+        "mean_pq": 0.13325,
+        "n_items": 500,
+        "se": 0.005018813272797859
+      }
+    },
+    "accuracy_pooled": {
+      "mean": 0.58775,
+      "n_items": 500,
+      "samples_per_item": [
+        8
+      ],
+      "se": 0.015871868428601266
+    },
+    "determinism": {
+      "flip": {
+        "p_d": 0.0,
+        "pairs": 2000,
+        "right_to_wrong": 0,
+        "wrong_to_right": 0
+      },
+      "identical_text_share": 1.0,
+      "paired": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_level": 0.95,
+        "diff": 0.0,
+        "items_changed": 0,
+        "mean_a": 0.575,
+        "mean_b": 0.575,
+        "n_items": 500,
+        "sd_diff": 0.0,
+        "se": 0.0,
+        "z": null
+      },
+      "pairs": 2000
+    },
+    "reference_check": {
+      "consistent": true,
+      "diff": 0.021750000000000047,
+      "ours": 0.58775,
+      "ours_se": 0.015871868428601266,
+      "reference": 0.566,
+      "reference_se": 0.0313,
+      "rule_abs_z_le": 2,
+      "z": 0.6197596914297103
+    },
+    "summary_a": {
+      "accuracy": {
+        "mean": 0.575,
+        "n_items": 500,
+        "samples_per_item": [
+          4
+        ],
+        "se": 0.016876600347183586
+      },
+      "accuracy_finished_answers": 0.5956454121306376,
+      "answers": 2000,
+      "cut_share": {
+        "mean": 0.0355,
+        "n_items": 500,
+        "samples_per_item": [
+          4
+        ],
+        "se": 0.005457937170425528
+      },
+      "finished_answers": 1929,
+      "format": {
+        "boxed_disagree": 0.0075,
+        "empty": 0.0,
+        "multi_boxed": 0.044,
+        "no_boxed_finished": 0.0,
+        "not_plain_number": 0.003,
+        "short_under_50_chars": 0.0,
+        "unparsed": 0.0
+      },
+      "loop_end_share": {
+        "mean": 0.0025,
+        "n_items": 500,
+        "samples_per_item": [
+          4
+        ],
+        "se": 0.0011135438742680235
+      },
+      "tokens": {
+        "max": 8192,
+        "mean": 1085.5485,
+        "median": 424,
+        "p90": 2704,
+        "p99": 8192,
+        "total": 2171097
+      }
+    },
+    "summary_b": {
+      "accuracy": {
+        "mean": 0.6005,
+        "n_items": 500,
+        "samples_per_item": [
+          4
+        ],
+        "se": 0.016840924364978718
+      },
+      "accuracy_finished_answers": 0.6269592476489029,
+      "answers": 2000,
+      "cut_share": {
+        "mean": 0.043,
+        "n_items": 500,
+        "samples_per_item": [
+          4
+        ],
+        "se": 0.005819771428411764
+      },
+      "finished_answers": 1914,
+      "format": {
+        "boxed_disagree": 0.007,
+        "empty": 0.0,
+        "multi_boxed": 0.0385,
+        "no_boxed_finished": 0.0005224660397074191,
+        "not_plain_number": 0.0015,
+        "short_under_50_chars": 0.0,
+        "unparsed": 0.0
+      },
+      "loop_end_share": {
+        "mean": 0.0055,
+        "n_items": 500,
+        "samples_per_item": [
+          4
+        ],
+        "se": 0.0019227308151624214
+      },
+      "tokens": {
+        "max": 8192,
+        "mean": 1128.954,
+        "median": 440,
+        "p90": 2741,
+        "p99": 8192,
+        "total": 2257908
+      }
+    },
+    "summary_replay": {
+      "accuracy": {
+        "mean": 0.575,
+        "n_items": 500,
+        "samples_per_item": [
+          4
+        ],
+        "se": 0.016876600347183586
+      },
+      "accuracy_finished_answers": 0.5956454121306376,
+      "answers": 2000,
+      "cut_share": {
+        "mean": 0.0355,
+        "n_items": 500,
+        "samples_per_item": [
+          4
+        ],
+        "se": 0.005457937170425528
+      },
+      "finished_answers": 1929,
+      "format": {
+        "boxed_disagree": 0.0075,
+        "empty": 0.0,
+        "multi_boxed": 0.044,
+        "no_boxed_finished": 0.0,
+        "not_plain_number": 0.003,
+        "short_under_50_chars": 0.0,
+        "unparsed": 0.0
+      },
+      "loop_end_share": {
+        "mean": 0.0025,
+        "n_items": 500,
+        "samples_per_item": [
+          4
+        ],
+        "se": 0.0011135438742680235
+      },
+      "tokens": {
+        "max": 8192,
+        "mean": 1085.5485,
+        "median": 424,
+        "p90": 2704,
+        "p99": 8192,
+        "total": 2171097
+      }
+    }
+  },
+  "early_stop_shadow": {
+    "answers": 6800,
+    "false_stop": 1,
+    "false_stop_correct": 0,
+    "false_stop_ids": [
+      "math/train/precalculus/00143#1"
+    ],
+    "false_stop_per_answer": 0.00014705882352941175,
+    "false_stop_per_finished": 0.0001584786053882726,
+    "finished_answers": 6310,
+    "fire_position_tokens": [
+      1377,
+      1793,
+      2385,
+      2641,
+      2641,
+      2833,
+      2961,
+      3217,
+      3905,
+      4209,
+      4225,
+      4241,
+      4273,
+      4577,
+      4769,
+      5089,
+      5105,
+      5217,
+      5377,
+      5473,
+      5473,
+      5569,
+      5569,
+      5745,
+      5937,
+      5985,
+      6417,
+      6513,
+      6945,
+      6961,
+      6961,
+      7201,
+      7201,
+      7281,
+      7297,
+      7345,
+      7345,
+      7521,
+      7777,
+      7857
+    ],
+    "fired": 43,
+    "fired_other": 2,
+    "missed_loops": 0,
+    "saved_share_of_generated": 0.011898769739211274,
+    "saved_tokens": 116472,
+    "true_stop": 40
+  },
+  "experiment": "M4.aa_noise",
+  "guard": {
+    "aa": {
+      "ci_includes_zero": true,
+      "flip": {
+        "p_d": 0.2575,
+        "pairs": 400,
+        "right_to_wrong": 49,
+        "wrong_to_right": 54
+      },
+      "gain_breakdown": {
+        "both_cut": {
+          "diff": 0.0,
+          "se": 0.0035444060250416796
+        },
+        "both_finished": {
+          "diff": 0.02,
+          "se": 0.019683424141384756
+        },
+        "cut_changed": {
+          "diff": -0.0075,
+          "se": 0.014817779284176588
+        },
+        "n_items": 200,
+        "pair_counts": {
+          "a_cut_b_finished": 46,
+          "a_finished_b_cut": 50,
+          "both_cut": 83,
+          "both_finished": 221
+        },
+        "pairs": 400,
+        "total": {
+          "diff": 0.0125,
+          "se": 0.024921358723051498
+        }
+      },
+      "measured_mde": {
+        "200": 0.06981931021379174
+      },
+      "paired": {
+        "ci": [
+          -0.03634496554298404,
+          0.061344965542984034
+        ],
+        "ci_level": 0.95,
+        "diff": 0.0125,
+        "items_changed": 66,
+        "mean_a": 0.4125,
+        "mean_b": 0.425,
+        "n_items": 200,
+        "sd_diff": 0.35244123498904467,
+        "se": 0.024921358723051498,
+        "z": 0.5015777887117319
+      },
+      "power_table": [
+        {
+          "k": 1,
+          "mde": 0.17770615368121093,
+          "n_items": 64
+        },
+        {
+          "k": 2,
+          "mde": 0.125657226326563,
+          "n_items": 64
+        },
+        {
+          "k": 4,
+          "mde": 0.08885307684060546,
+          "n_items": 64
+        },
+        {
+          "k": 8,
+          "mde": 0.0628286131632815,
+          "n_items": 64
+        },
+        {
+          "k": 1,
+          "mde": 0.12565722632656298,
+          "n_items": 128
+        },
+        {
+          "k": 2,
+          "mde": 0.08885307684060546,
+          "n_items": 128
+        },
+        {
+          "k": 4,
+          "mde": 0.06282861316328149,
+          "n_items": 128
+        },
+        {
+          "k": 8,
+          "mde": 0.04442653842030273,
+          "n_items": 128
+        },
+        {
+          "k": 1,
+          "mde": 0.08885307684060546,
+          "n_items": 256
+        },
+        {
+          "k": 2,
+          "mde": 0.0628286131632815,
+          "n_items": 256
+        },
+        {
+          "k": 4,
+          "mde": 0.04442653842030273,
+          "n_items": 256
+        },
+        {
+          "k": 8,
+          "mde": 0.03141430658164075,
+          "n_items": 256
+        },
+        {
+          "k": 1,
+          "mde": 0.06282861316328149,
+          "n_items": 512
+        },
+        {
+          "k": 2,
+          "mde": 0.04442653842030273,
+          "n_items": 512
+        },
+        {
+          "k": 4,
+          "mde": 0.031414306581640745,
+          "n_items": 512
+        },
+        {
+          "k": 8,
+          "mde": 0.022213269210151366,
+          "n_items": 512
+        },
+        {
+          "k": 1,
+          "mde": 0.04495649598884337,
+          "n_items": 1000
+        },
+        {
+          "k": 2,
+          "mde": 0.03178904317209697,
+          "n_items": 1000
+        },
+        {
+          "k": 4,
+          "mde": 0.022478247994421684,
+          "n_items": 1000
+        },
+        {
+          "k": 8,
+          "mde": 0.015894521586048486,
+          "n_items": 1000
+        },
+        {
+          "k": 1,
+          "mde": 0.0820789565316001,
+          "n_items": 300
+        },
+        {
+          "k": 2,
+          "mde": 0.0580385867562103,
+          "n_items": 300
+        },
+        {
+          "k": 4,
+          "mde": 0.04103947826580005,
+          "n_items": 300
+        },
+        {
+          "k": 8,
+          "mde": 0.02901929337810515,
+          "n_items": 300
+        },
+        {
+          "k": 1,
+          "mde": 0.039144437456319556,
+          "n_items": 1319
+        },
+        {
+          "k": 2,
+          "mde": 0.027679297171096247,
+          "n_items": 1319
+        },
+        {
+          "k": 4,
+          "mde": 0.019572218728159778,
+          "n_items": 1319
+        },
+        {
+          "k": 8,
+          "mde": 0.013839648585548123,
+          "n_items": 1319
+        }
+      ],
+      "within_item_variance_pooled": {
+        "mean_pq": 0.12875,
+        "n_items": 200,
+        "se": 0.010177060000376152
+      }
+    },
+    "accuracy_pooled": {
+      "mean": 0.41875,
+      "n_items": 200,
+      "samples_per_item": [
+        4
+      ],
+      "se": 0.027163744820317328
+    },
+    "summary_a": {
+      "accuracy": {
+        "mean": 0.4125,
+        "n_items": 200,
+        "samples_per_item": [
+          2
+        ],
+        "se": 0.029321793736736133
+      },
+      "accuracy_finished_answers": 0.5977859778597786,
+      "answers": 400,
+      "cut_share": {
+        "mean": 0.3225,
+        "n_items": 200,
+        "samples_per_item": [
+          2
+        ],
+        "se": 0.027659428227084632
+      },
+      "finished_answers": 271,
+      "format": {
+        "boxed_disagree": 0.01,
+        "empty": 0.0,
+        "multi_boxed": 0.1275,
+        "no_boxed_finished": 0.0,
+        "not_plain_number": 0.07,
+        "short_under_50_chars": 0.0,
+        "unparsed": 0.0
+      },
+      "loop_end_share": {
+        "mean": 0.0275,
+        "n_items": 200,
+        "samples_per_item": [
+          2
+        ],
+        "se": 0.008080546152993204
+      },
+      "tokens": {
+        "max": 8192,
+        "mean": 4026.265,
+        "median": 2671,
+        "p90": 8192,
+        "p99": 8192,
+        "total": 1610506
+      }
+    },
+    "summary_b": {
+      "accuracy": {
+        "mean": 0.425,
+        "n_items": 200,
+        "samples_per_item": [
+          2
+        ],
+        "se": 0.030438586328678966
+      },
+      "accuracy_finished_answers": 0.6292134831460674,
+      "answers": 400,
+      "cut_share": {
+        "mean": 0.3325,
+        "n_items": 200,
+        "samples_per_item": [
+          2
+        ],
+        "se": 0.02774559134702268
+      },
+      "finished_answers": 267,
+      "format": {
+        "boxed_disagree": 0.0125,
+        "empty": 0.0,
+        "multi_boxed": 0.085,
+        "no_boxed_finished": 0.0,
+        "not_plain_number": 0.0675,
+        "short_under_50_chars": 0.0,
+        "unparsed": 0.0
+      },
+      "loop_end_share": {
+        "mean": 0.02,
+        "n_items": 200,
+        "samples_per_item": [
+          2
+        ],
+        "se": 0.006945588962078792
+      },
+      "tokens": {
+        "max": 8192,
+        "mean": 3944.9175,
+        "median": 2561,
+        "p90": 8192,
+        "p99": 8192,
+        "total": 1577967
+      }
+    }
+  },
+  "harness_checks": {
+    "calibration_aa_ci_includes_zero": false,
+    "consistent_with_weightspace": true,
+    "guard_aa_ci_includes_zero": true
+  },
+  "item_ids": {
+    "calibration": [
+      "gsm8k/train/01402",
+      "gsm8k/train/00253",
+      "gsm8k/train/07203",
+      "gsm8k/train/04176",
+      "gsm8k/train/06536",
+      "gsm8k/train/04755",
+      "gsm8k/train/03805",
+      "gsm8k/train/00240",
+      "gsm8k/train/05609",
+      "gsm8k/train/00818",
+      "gsm8k/train/00125",
+      "gsm8k/train/05740",
+      "gsm8k/train/03100",
+      "gsm8k/train/05186",
+      "gsm8k/train/06565",
+      "gsm8k/train/03870",
+      "gsm8k/train/06340",
+      "gsm8k/train/06174",
+      "gsm8k/train/05379",
+      "gsm8k/train/06104",
+      "gsm8k/train/01219",
+      "gsm8k/train/04666",
+      "gsm8k/train/06383",
+      "gsm8k/train/00182",
+      "gsm8k/train/00138",
+      "gsm8k/train/02497",
+      "gsm8k/train/03748",
+      "gsm8k/train/02556",
+      "gsm8k/train/01431",
+      "gsm8k/train/00660",
+      "gsm8k/train/04140",
+      "gsm8k/train/02685",
+      "gsm8k/train/01721",
+      "gsm8k/train/06722",
+      "gsm8k/train/02493",
+      "gsm8k/train/07265",
+      "gsm8k/train/05972",
+      "gsm8k/train/05842",
+      "gsm8k/train/04032",
+      "gsm8k/train/00641",
+      "gsm8k/train/04792",
+      "gsm8k/train/04681",
+      "gsm8k/train/04217",
+      "gsm8k/train/01243",
+      "gsm8k/train/05753",
+      "gsm8k/train/06681",
+      "gsm8k/train/07398",
+      "gsm8k/train/01699",
+      "gsm8k/train/00960",
+      "gsm8k/train/07468",
+      "gsm8k/train/00687",
+      "gsm8k/train/04613",
+      "gsm8k/train/01690",
+      "gsm8k/train/05416",
+      "gsm8k/train/00743",
+      "gsm8k/train/04514",
+      "gsm8k/train/02196",
+      "gsm8k/train/03662",
+      "gsm8k/train/06938",
+      "gsm8k/train/06456",
+      "gsm8k/train/01577",
+      "gsm8k/train/04937",
+      "gsm8k/train/07078",
+      "gsm8k/train/07122",
+      "gsm8k/train/01115",
+      "gsm8k/train/05773",
+      "gsm8k/train/07416",
+      "gsm8k/train/01482",
+      "gsm8k/train/03324",
+      "gsm8k/train/01065",
+      "gsm8k/train/07292",
+      "gsm8k/train/04255",
+      "gsm8k/train/05409",
+      "gsm8k/train/05722",
+      "gsm8k/train/00475",
+      "gsm8k/train/00084",
+      "gsm8k/train/00470",
+      "gsm8k/train/01541",
+      "gsm8k/train/06644",
+      "gsm8k/train/02700",
+      "gsm8k/train/02320",
+      "gsm8k/train/00434",
+      "gsm8k/train/02690",
+      "gsm8k/train/07364",
+      "gsm8k/train/06933",
+      "gsm8k/train/05417",
+      "gsm8k/train/06413",
+      "gsm8k/train/07188",
+      "gsm8k/train/06996",
+      "gsm8k/train/00216",
+      "gsm8k/train/07311",
+      "gsm8k/train/04019",
+      "gsm8k/train/02980",
+      "gsm8k/train/04449",
+      "gsm8k/train/00717",
+      "gsm8k/train/06441",
+      "gsm8k/train/04370",
+      "gsm8k/train/00299",
+      "gsm8k/train/00979",
+      "gsm8k/train/06225",
+      "gsm8k/train/01674",
+      "gsm8k/train/01333",
+      "gsm8k/train/06147",
+      "gsm8k/train/06843",
+      "gsm8k/train/03952",
+      "gsm8k/train/05086",
+      "gsm8k/train/02006",
+      "gsm8k/train/02583",
+      "gsm8k/train/06765",
+      "gsm8k/train/02616",
+      "gsm8k/train/04879",
+      "gsm8k/train/03959",
+      "gsm8k/train/03051",
+      "gsm8k/train/03469",
+      "gsm8k/train/07166",
+      "gsm8k/train/03389",
+      "gsm8k/train/00076",
+      "gsm8k/train/02301",
+      "gsm8k/train/03363",
+      "gsm8k/train/05094",
+      "gsm8k/train/02192",
+      "gsm8k/train/03306",
+      "gsm8k/train/04277",
+      "gsm8k/train/03937",
+      "gsm8k/train/06450",
+      "gsm8k/train/06042",
+      "gsm8k/train/03109",
+      "gsm8k/train/02809",
+      "gsm8k/train/01089",
+      "gsm8k/train/05613",
+      "gsm8k/train/01624",
+      "gsm8k/train/02366",
+      "gsm8k/train/01506",
+      "gsm8k/train/00881",
+      "gsm8k/train/06096",
+      "gsm8k/train/03926",
+      "gsm8k/train/02251",
+      "gsm8k/train/00830",
+      "gsm8k/train/06349",
+      "gsm8k/train/01554",
+      "gsm8k/train/04992",
+      "gsm8k/train/02163",
+      "gsm8k/train/00497",
+      "gsm8k/train/05894",
+      "gsm8k/train/06030",
+      "gsm8k/train/01258",
+      "gsm8k/train/03869",
+      "gsm8k/train/04854",
+      "gsm8k/train/04014",
+      "gsm8k/train/05974",
+      "gsm8k/train/04047",
+      "gsm8k/train/03678",
+      "gsm8k/train/03931",
+      "gsm8k/train/04784",
+      "gsm8k/train/04125",
+      "gsm8k/train/06024",
+      "gsm8k/train/04929",
+      "gsm8k/train/03902",
+      "gsm8k/train/04485",
+      "gsm8k/train/05772",
+      "gsm8k/train/04394",
+      "gsm8k/train/06635",
+      "gsm8k/train/02004",
+      "gsm8k/train/03730",
+      "gsm8k/train/04380",
+      "gsm8k/train/00283",
+      "gsm8k/train/02281",
+      "gsm8k/train/03348",
+      "gsm8k/train/00447",
+      "gsm8k/train/02699",
+      "gsm8k/train/07281",
+      "gsm8k/train/06680",
+      "gsm8k/train/01234",
+      "gsm8k/train/02455",
+      "gsm8k/train/00684",
+      "gsm8k/train/05702",
+      "gsm8k/train/06267",
+      "gsm8k/train/03560",
+      "gsm8k/train/00009",
+      "gsm8k/train/06624",
+      "gsm8k/train/00346",
+      "gsm8k/train/03252",
+      "gsm8k/train/01609",
+      "gsm8k/train/06219",
+      "gsm8k/train/02128",
+      "gsm8k/train/06239",
+      "gsm8k/train/04548",
+      "gsm8k/train/06178",
+      "gsm8k/train/01954",
+      "gsm8k/train/02071",
+      "gsm8k/train/03964",
+      "gsm8k/train/06767",
+      "gsm8k/train/01961",
+      "gsm8k/train/06589",
+      "gsm8k/train/05812",
+      "gsm8k/train/07011",
+      "gsm8k/train/05595",
+      "gsm8k/train/04480",
+      "gsm8k/train/01587",
+      "gsm8k/train/02935",
+      "gsm8k/train/01809",
+      "gsm8k/train/03461",
+      "gsm8k/train/00226",
+      "gsm8k/train/06803",
+      "gsm8k/train/02995",
+      "gsm8k/train/05258",
+      "gsm8k/train/07366",
+      "gsm8k/train/00819",
+      "gsm8k/train/02243",
+      "gsm8k/train/03476",
+      "gsm8k/train/03540",
+      "gsm8k/train/01370",
+      "gsm8k/train/00810",
+      "gsm8k/train/01366",
+      "gsm8k/train/06790",
+      "gsm8k/train/07417",
+      "gsm8k/train/06846",
+      "gsm8k/train/01034",
+      "gsm8k/train/02427",
+      "gsm8k/train/02044",
+      "gsm8k/train/06921",
+      "gsm8k/train/02774",
+      "gsm8k/train/04130",
+      "gsm8k/train/06778",
+      "gsm8k/train/04652",
+      "gsm8k/train/02492",
+      "gsm8k/train/03995",
+      "gsm8k/train/06090",
+      "gsm8k/train/04615",
+      "gsm8k/train/02300",
+      "gsm8k/train/00044",
+      "gsm8k/train/04151",
+      "gsm8k/train/05428",
+      "gsm8k/train/01960",
+      "gsm8k/train/01571",
+      "gsm8k/train/00389",
+      "gsm8k/train/03547",
+      "gsm8k/train/06912",
+      "gsm8k/train/01108",
+      "gsm8k/train/04069",
+      "gsm8k/train/01286",
+      "gsm8k/train/02527",
+      "gsm8k/train/00336",
+      "gsm8k/train/03185",
+      "gsm8k/train/07350",
+      "gsm8k/train/02103",
+      "gsm8k/train/05334",
+      "gsm8k/train/03010",
+      "gsm8k/train/00206",
+      "gsm8k/train/01415",
+      "gsm8k/train/03289",
+      "gsm8k/train/05033",
+      "gsm8k/train/06772",
+      "gsm8k/train/01188",
+      "gsm8k/train/00891",
+      "gsm8k/train/01922",
+      "gsm8k/train/04738",
+      "gsm8k/train/06125",
+      "gsm8k/train/02554",
+      "gsm8k/train/05010",
+      "gsm8k/train/04247",
+      "gsm8k/train/03242",
+      "gsm8k/train/05652",
+      "gsm8k/train/02429",
+      "gsm8k/train/01801",
+      "gsm8k/train/05324",
+      "gsm8k/train/03155",
+      "gsm8k/train/06462",
+      "gsm8k/train/00578",
+      "gsm8k/train/00074",
+      "gsm8k/train/03123",
+      "gsm8k/train/06493",
+      "gsm8k/train/06235",
+      "gsm8k/train/06040",
+      "gsm8k/train/05374",
+      "gsm8k/train/06059",
+      "gsm8k/train/00046",
+      "gsm8k/train/00619",
+      "gsm8k/train/00201",
+      "gsm8k/train/00833",
+      "gsm8k/train/04471",
+      "gsm8k/train/05918",
+      "gsm8k/train/03579",
+      "gsm8k/train/02941",
+      "gsm8k/train/07237",
+      "gsm8k/train/00359",
+      "gsm8k/train/03295",
+      "gsm8k/train/01211",
+      "gsm8k/train/02617",
+      "gsm8k/train/06775",
+      "gsm8k/train/05945",
+      "gsm8k/train/04586",
+      "gsm8k/train/06277",
+      "gsm8k/train/03827",
+      "gsm8k/train/05834",
+      "gsm8k/train/04003",
+      "gsm8k/train/03497",
+      "gsm8k/train/04555",
+      "gsm8k/train/02697",
+      "gsm8k/train/06829",
+      "gsm8k/train/03361",
+      "gsm8k/train/00380",
+      "gsm8k/train/02500",
+      "gsm8k/train/02923",
+      "gsm8k/train/03025",
+      "gsm8k/train/01444",
+      "gsm8k/train/04165",
+      "gsm8k/train/01021",
+      "gsm8k/train/01077",
+      "gsm8k/train/06899",
+      "gsm8k/train/04769",
+      "gsm8k/train/05861",
+      "gsm8k/train/01424",
+      "gsm8k/train/02253",
+      "gsm8k/train/00183",
+      "gsm8k/train/00407",
+      "gsm8k/train/06111",
+      "gsm8k/train/02242",
+      "gsm8k/train/04354",
+      "gsm8k/train/07080",
+      "gsm8k/train/05112",
+      "gsm8k/train/06139",
+      "gsm8k/train/02689",
+      "gsm8k/train/06013",
+      "gsm8k/train/02129",
+      "gsm8k/train/01445",
+      "gsm8k/train/01800",
+      "gsm8k/train/05042",
+      "gsm8k/train/05612",
+      "gsm8k/train/03694",
+      "gsm8k/train/05212",
+      "gsm8k/train/05756",
+      "gsm8k/train/03462",
+      "gsm8k/train/04072",
+      "gsm8k/train/02354",
+      "gsm8k/train/05100",
+      "gsm8k/train/01280",
+      "gsm8k/train/03403",
+      "gsm8k/train/02942",
+      "gsm8k/train/01017",
+      "gsm8k/train/02221",
+      "gsm8k/train/00538",
+      "gsm8k/train/02708",
+      "gsm8k/train/00604",
+      "gsm8k/train/04281",
+      "gsm8k/train/02132",
+      "gsm8k/train/02066",
+      "gsm8k/train/06712",
+      "gsm8k/train/07023",
+      "gsm8k/train/06914",
+      "gsm8k/train/06380",
+      "gsm8k/train/03009",
+      "gsm8k/train/05758",
+      "gsm8k/train/01693",
+      "gsm8k/train/04299",
+      "gsm8k/train/02092",
+      "gsm8k/train/02876",
+      "gsm8k/train/00609",
+      "gsm8k/train/04146",
+      "gsm8k/train/03116",
+      "gsm8k/train/05449",
+      "gsm8k/train/05349",
+      "gsm8k/train/05938",
+      "gsm8k/train/02594",
+      "gsm8k/train/02805",
+      "gsm8k/train/01818",
+      "gsm8k/train/03994",
+      "gsm8k/train/07414",
+      "gsm8k/train/06874",
+      "gsm8k/train/03453",
+      "gsm8k/train/01310",
+      "gsm8k/train/03412",
+      "gsm8k/train/07204",
+      "gsm8k/train/06176",
+      "gsm8k/train/06927",
+      "gsm8k/train/06855",
+      "gsm8k/train/05474",
+      "gsm8k/train/03618",
+      "gsm8k/train/02882",
+      "gsm8k/train/00968",
+      "gsm8k/train/00419",
+      "gsm8k/train/06903",
+      "gsm8k/train/05697",
+      "gsm8k/train/00958",
+      "gsm8k/train/02841",
+      "gsm8k/train/00910",
+      "gsm8k/train/06415",
+      "gsm8k/train/05854",
+      "gsm8k/train/01492",
+      "gsm8k/train/00260",
+      "gsm8k/train/06864",
+      "gsm8k/train/05359",
+      "gsm8k/train/04345",
+      "gsm8k/train/00504",
+      "gsm8k/train/04186",
+      "gsm8k/train/05509",
+      "gsm8k/train/05327",
+      "gsm8k/train/04837",
+      "gsm8k/train/03847",
+      "gsm8k/train/05224",
+      "gsm8k/train/02576",
+      "gsm8k/train/05667",
+      "gsm8k/train/04825",
+      "gsm8k/train/03326",
+      "gsm8k/train/00751",
+      "gsm8k/train/02120",
+      "gsm8k/train/00083",
+      "gsm8k/train/03549",
+      "gsm8k/train/01588",
+      "gsm8k/train/05171",
+      "gsm8k/train/01939",
+      "gsm8k/train/05134",
+      "gsm8k/train/07005",
+      "gsm8k/train/00532",
+      "gsm8k/train/06435",
+      "gsm8k/train/01544",
+      "gsm8k/train/01187",
+      "gsm8k/train/01902",
+      "gsm8k/train/05402",
+      "gsm8k/train/04213",
+      "gsm8k/train/05070",
+      "gsm8k/train/03297",
+      "gsm8k/train/04086",
+      "gsm8k/train/00353",
+      "gsm8k/train/07372",
+      "gsm8k/train/06986",
+      "gsm8k/train/02901",
+      "gsm8k/train/03173",
+      "gsm8k/train/03140",
+      "gsm8k/train/01880",
+      "gsm8k/train/04673",
+      "gsm8k/train/03769",
+      "gsm8k/train/01996",
+      "gsm8k/train/05263",
+      "gsm8k/train/06940",
+      "gsm8k/train/05908",
+      "gsm8k/train/07465",
+      "gsm8k/train/03784",
+      "gsm8k/train/00536",
+      "gsm8k/train/01107",
+      "gsm8k/train/00805",
+      "gsm8k/train/02373",
+      "gsm8k/train/05743",
+      "gsm8k/train/01028",
+      "gsm8k/train/05321",
+      "gsm8k/train/03342",
+      "gsm8k/train/02605",
+      "gsm8k/train/06553",
+      "gsm8k/train/03061",
+      "gsm8k/train/07073",
+      "gsm8k/train/04838",
+      "gsm8k/train/04298",
+      "gsm8k/train/00739",
+      "gsm8k/train/01330",
+      "gsm8k/train/01422",
+      "gsm8k/train/04362",
+      "gsm8k/train/07149",
+      "gsm8k/train/06163",
+      "gsm8k/train/03434",
+      "gsm8k/train/01251",
+      "gsm8k/train/04338",
+      "gsm8k/train/04685",
+      "gsm8k/train/01382",
+      "gsm8k/train/06368",
+      "gsm8k/train/04558",
+      "gsm8k/train/05885",
+      "gsm8k/train/00100",
+      "gsm8k/train/00403",
+      "gsm8k/train/04662",
+      "gsm8k/train/04372",
+      "gsm8k/train/02206",
+      "gsm8k/train/04145",
+      "gsm8k/train/01920",
+      "gsm8k/train/05343",
+      "gsm8k/train/02658",
+      "gsm8k/train/01971",
+      "gsm8k/train/07322",
+      "gsm8k/train/03956",
+      "gsm8k/train/03005",
+      "gsm8k/train/01548",
+      "gsm8k/train/00991",
+      "gsm8k/train/05088",
+      "gsm8k/train/06194",
+      "gsm8k/train/03849",
+      "gsm8k/train/07259",
+      "gsm8k/train/04742",
+      "gsm8k/train/06798",
+      "gsm8k/train/06566",
+      "gsm8k/train/01784",
+      "gsm8k/train/00286",
+      "gsm8k/train/02400",
+      "gsm8k/train/01877",
+      "gsm8k/train/01488",
+      "gsm8k/train/04127",
+      "gsm8k/train/02299",
+      "gsm8k/train/00252",
+      "gsm8k/train/04744",
+      "gsm8k/train/02211",
+      "gsm8k/train/02950",
+      "gsm8k/train/04938"
+    ],
+    "guard": [
+      "math/train/number_theory/00255",
+      "math/train/precalculus/00074",
+      "math/train/intermediate_algebra/00843",
+      "math/train/algebra/01739",
+      "math/train/number_theory/00822",
+      "math/train/intermediate_algebra/00156",
+      "math/train/prealgebra/00147",
+      "math/train/algebra/00964",
+      "math/train/algebra/00980",
+      "math/train/algebra/00299",
+      "math/train/intermediate_algebra/00925",
+      "math/train/number_theory/00073",
+      "math/train/intermediate_algebra/01012",
+      "math/train/algebra/01344",
+      "math/train/precalculus/00217",
+      "math/train/intermediate_algebra/00803",
+      "math/train/counting_and_probability/00548",
+      "math/train/counting_and_probability/00048",
+      "math/train/precalculus/00708",
+      "math/train/counting_and_probability/00118",
+      "math/train/geometry/00097",
+      "math/train/algebra/00796",
+      "math/train/algebra/00603",
+      "math/train/intermediate_algebra/00848",
+      "math/train/algebra/00107",
+      "math/train/geometry/00531",
+      "math/train/algebra/01160",
+      "math/train/counting_and_probability/00201",
+      "math/train/prealgebra/00243",
+      "math/train/geometry/00241",
+      "math/train/intermediate_algebra/01044",
+      "math/train/counting_and_probability/00115",
+      "math/train/intermediate_algebra/00230",
+      "math/train/intermediate_algebra/01143",
+      "math/train/algebra/01634",
+      "math/train/algebra/01092",
+      "math/train/prealgebra/00809",
+      "math/train/algebra/01710",
+      "math/train/algebra/01553",
+      "math/train/number_theory/00320",
+      "math/train/precalculus/00575",
+      "math/train/prealgebra/00226",
+      "math/train/algebra/01252",
+      "math/train/number_theory/00868",
+      "math/train/precalculus/00182",
+      "math/train/prealgebra/01073",
+      "math/train/intermediate_algebra/00526",
+      "math/train/counting_and_probability/00008",
+      "math/train/algebra/01651",
+      "math/train/algebra/01148",
+      "math/train/algebra/01568",
+      "math/train/precalculus/00524",
+      "math/train/counting_and_probability/00617",
+      "math/train/intermediate_algebra/00880",
+      "math/train/algebra/00532",
+      "math/train/prealgebra/00439",
+      "math/train/precalculus/00138",
+      "math/train/geometry/00237",
+      "math/train/number_theory/00721",
+      "math/train/counting_and_probability/00519",
+      "math/train/number_theory/00000",
+      "math/train/intermediate_algebra/00543",
+      "math/train/algebra/00874",
+      "math/train/algebra/00929",
+      "math/train/geometry/00639",
+      "math/train/precalculus/00336",
+      "math/train/prealgebra/00109",
+      "math/train/precalculus/00347",
+      "math/train/number_theory/00646",
+      "math/train/algebra/00875",
+      "math/train/algebra/00258",
+      "math/train/prealgebra/01059",
+      "math/train/geometry/00363",
+      "math/train/intermediate_algebra/01285",
+      "math/train/prealgebra/00124",
+      "math/train/intermediate_algebra/01222",
+      "math/train/prealgebra/00169",
+      "math/train/geometry/00608",
+      "math/train/geometry/00260",
+      "math/train/number_theory/00331",
+      "math/train/algebra/00757",
+      "math/train/geometry/00663",
+      "math/train/algebra/00262",
+      "math/train/intermediate_algebra/01090",
+      "math/train/intermediate_algebra/00581",
+      "math/train/precalculus/00108",
+      "math/train/geometry/00689",
+      "math/train/algebra/01549",
+      "math/train/algebra/00932",
+      "math/train/algebra/01220",
+      "math/train/geometry/00319",
+      "math/train/intermediate_algebra/01175",
+      "math/train/intermediate_algebra/00673",
+      "math/train/number_theory/00116",
+      "math/train/counting_and_probability/00640",
+      "math/train/geometry/00301",
+      "math/train/algebra/01723",
+      "math/train/algebra/00849",
+      "math/train/intermediate_algebra/00865",
+      "math/train/number_theory/00126",
+      "math/train/prealgebra/00633",
+      "math/train/precalculus/00454",
+      "math/train/algebra/00783",
+      "math/train/number_theory/00760",
+      "math/train/intermediate_algebra/00852",
+      "math/train/number_theory/00465",
+      "math/train/algebra/00506",
+      "math/train/intermediate_algebra/00058",
+      "math/train/counting_and_probability/00490",
+      "math/train/number_theory/00414",
+      "math/train/precalculus/00603",
+      "math/train/intermediate_algebra/00154",
+      "math/train/prealgebra/00515",
+      "math/train/counting_and_probability/00044",
+      "math/train/geometry/00334",
+      "math/train/number_theory/00648",
+      "math/train/algebra/01469",
+      "math/train/intermediate_algebra/00921",
+      "math/train/algebra/01217",
+      "math/train/precalculus/00732",
+      "math/train/intermediate_algebra/00215",
+      "math/train/algebra/01265",
+      "math/train/geometry/00570",
+      "math/train/algebra/00120",
+      "math/train/counting_and_probability/00415",
+      "math/train/precalculus/00178",
+      "math/train/intermediate_algebra/00585",
+      "math/train/algebra/01224",
+      "math/train/intermediate_algebra/01287",
+      "math/train/intermediate_algebra/01157",
+      "math/train/precalculus/00540",
+      "math/train/geometry/00853",
+      "math/train/number_theory/00040",
+      "math/train/precalculus/00073",
+      "math/train/intermediate_algebra/00339",
+      "math/train/precalculus/00453",
+      "math/train/algebra/00390",
+      "math/train/geometry/00651",
+      "math/train/intermediate_algebra/00506",
+      "math/train/prealgebra/00752",
+      "math/train/counting_and_probability/00572",
+      "math/train/intermediate_algebra/01126",
+      "math/train/precalculus/00192",
+      "math/train/counting_and_probability/00287",
+      "math/train/prealgebra/00273",
+      "math/train/algebra/01492",
+      "math/train/intermediate_algebra/00325",
+      "math/train/prealgebra/01161",
+      "math/train/number_theory/00170",
+      "math/train/prealgebra/00939",
+      "math/train/counting_and_probability/00770",
+      "math/train/intermediate_algebra/00046",
+      "math/train/number_theory/00563",
+      "math/train/prealgebra/00214",
+      "math/train/number_theory/00248",
+      "math/train/geometry/00037",
+      "math/train/algebra/00601",
+      "math/train/algebra/01479",
+      "math/train/counting_and_probability/00310",
+      "math/train/intermediate_algebra/01115",
+      "math/train/algebra/01198",
+      "math/train/precalculus/00143",
+      "math/train/number_theory/00782",
+      "math/train/geometry/00110",
+      "math/train/counting_and_probability/00007",
+      "math/train/geometry/00741",
+      "math/train/algebra/00186",
+      "math/train/prealgebra/00815",
+      "math/train/prealgebra/00058",
+      "math/train/prealgebra/00151",
+      "math/train/algebra/01200",
+      "math/train/algebra/00754",
+      "math/train/intermediate_algebra/00440",
+      "math/train/geometry/00815",
+      "math/train/intermediate_algebra/00479",
+      "math/train/algebra/00115",
+      "math/train/prealgebra/00485",
+      "math/train/prealgebra/00444",
+      "math/train/geometry/00476",
+      "math/train/intermediate_algebra/00157",
+      "math/train/algebra/01118",
+      "math/train/algebra/01348",
+      "math/train/geometry/00791",
+      "math/train/prealgebra/00156",
+      "math/train/number_theory/00436",
+      "math/train/prealgebra/01140",
+      "math/train/number_theory/00273",
+      "math/train/geometry/00347",
+      "math/train/algebra/00429",
+      "math/train/number_theory/00600",
+      "math/train/prealgebra/00670",
+      "math/train/algebra/01498",
+      "math/train/number_theory/00175",
+      "math/train/intermediate_algebra/00028",
+      "math/train/intermediate_algebra/00413",
+      "math/train/intermediate_algebra/00291",
+      "math/train/intermediate_algebra/00329",
+      "math/train/counting_and_probability/00069",
+      "math/train/precalculus/00404",
+      "math/train/algebra/00187"
+    ]
+  }
+}

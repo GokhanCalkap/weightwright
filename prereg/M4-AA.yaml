@@ -1,0 +1,101 @@
+# Pre-registration for the M4 A/A noise run (Phase A). Committed before the run (PLAN §13).
+# Changing this file after the run makes the run's recorded prereg hash differ from the file; that is flagged.
+id: M4-AA
+version: 1
+date: 2026-11-07
+model: qwen3.5-0.8b            # Qwen/Qwen3.5-0.8B @ 2fc06364715b967f1860aea9cf38778875588b17, BF16
+engines:
+  generation: vllm 0.33.0 (uv.lock), language_model_only, CUDA graphs on, max_num_seqs 128, a fresh engine
+    process per evaluation (5 evaluations)
+
+question: >
+  How much do accuracy numbers move when nothing about the model changes? The base model answers the same items
+  twice with different seeds (A, B). The run measures the per-answer flip rate p_d and the per-item variance that
+  set the sample sizes and the decision thresholds of E2-mini (PLAN §8.2, docs/RESEARCH.md §12.3). It also checks
+  that the harness reproduces the published thinking-off GSM8K number of weightspace, and how reproducible one
+  seed is across engine processes.
+
+splits:   # experiments/e2mini_data.py; the fixed E2-mini data plan, hash order with fixed seeds
+  gsm8k-train:
+    calibration: held out of the E2-mini development pool; used only for noise measurements
+    n: 500
+    sha256: 697800a0a15e2217fac8fd592ca9f2fe4073021fcdae4a8b1c03f7d94197196f
+    seed: E2-mini-calibration
+    dev: {n: 6973, sha256: 698cd9c53cc551ecfb39744cdf2e10d603be01aff91ff5d30792347cc917d16f}
+  gsm8k-test:
+    test: {n: 1319, sha256: 1d3cf21ffc9a2ebcf6875d17f21fe444691075c9751d35944584b300ff0b22f7}
+    note: sealed; NOT opened by this run
+  math-train:
+    guard: fixed E2-mini guard set; items with an empty reference answer are excluded first
+    n: 200
+    sha256: b1d8816161b84f105983fe12b4b946f59e3104ab6f7b144e88ab57b0eca0d42d
+    seed: E2-mini-guard
+
+calibration:   # domain pack gsm8k-nothink (weightwright/domains/pack.py)
+  prompt: question + "\nPlease reason step by step, and put your final answer within \\boxed{}." (weightspace exp8)
+  thinking: false
+  sampling: {temperature: 0.7, top_p: 0.8, top_k: 20, presence_penalty: 1.5}   # weightspace exp8 thinking off
+  max_tokens: 8192
+  loop_mode: shadow        # full answers; the loop detector only records where it would fire
+  grader: math-verify on the last \boxed{} (after </think> if present), as in exp8
+
+guard:   # domain pack math-guard-nothink
+  thinking: false
+  sampling: {temperature: 0.7, top_p: 0.8, top_k: 20, presence_penalty: 1.5}
+  max_tokens: 8192
+  loop_mode: shadow
+
+seeds:
+  rule: seed_of(item_id, seed_index) = int(sha256(f"{item_id}:{seed_index}")[:8], 16)
+  calibration: {a: [0, 1, 2, 3], b: [4, 5, 6, 7], replay: [0, 1, 2, 3]}
+  guard: {a: [0, 1], b: [4, 5]}
+  why_guard_k2: >
+    a development smoke run (not evidence, run 20261106T224521Z-m4-smoke-5360dc) showed MATH answers with thinking
+    off average about 3,300 tokens (28 % cut at 8,192) against about 1,200 for GSM8K. Two samples per run keep the
+    guard A/A near 20 minutes; A and B pooled still give four samples per item for the variance estimate.
+
+evaluations: [calib_a, calib_b, calib_replay, guard_a, guard_b]   # in this order; 7,600 answers in total
+
+metrics:
+  item_score: mean over an item's samples; every SE is over items (PLAN §6.4)
+  primary:
+    - flip_rate p_d: share of answer pairs (A vs B, matched by item and sample slot) whose grade differs
+    - sd_diff: sd over items of the per-item difference B - A (4 samples each)
+    - mean_pq: unbiased mean within-item variance E[p(1-p)] from A and B pooled (8 samples per item)
+    - minimum detectable gain (80 % power, two-sided alpha 0.05) for n = 1319 and n = 300 with 4 samples
+      (measured sd_diff), and the projected table for n in {64, 128, 256, 512, 1000, 300, 1319} and
+      k in {1, 2, 4, 8} (from mean_pq; an A/A lower bound, since a real edit adds the spread of its effects)
+  secondary:
+    - base accuracy, cut share, loop_end share, length and answer-format statistics, per evaluation
+    - gain breakdown of the A/A difference (finished answers / cut changed / both cut), PLAN §3.7
+    - replay: share of identical texts and grade flips with the same seeds in a fresh engine process
+    - guard: the same A/A numbers for the 200 guard items, 2 samples per run
+    - loop detector in shadow mode: fired, true stops, false stops, missed loops (pooled with M2 data later)
+
+harness_checks:   # not pass/fail of the run; a failed check is investigated before E2-mini (milestone M5)
+  calibration_aa_ci_includes_zero: the 95 % CI of the calibration A/A difference includes 0
+  guard_aa_ci_includes_zero: the 95 % CI of the guard A/A difference includes 0
+  note: each check fails by chance 5 % of the time; a failure means "investigate", not "the harness is wrong"
+
+reference:   # weightspace exp8 thinking-off baseline, docs/RESEARCH.md §10.2
+  accuracy: 0.566
+  se: 0.0313
+  se_basis: >
+    assumption: 250 GSM8K test items with one sample each (the exp8 replication used the first 250 problems);
+    sqrt(0.566 * 0.434 / 250) = 0.0313. If weightspace used more samples its SE is smaller.
+  compared_with: our calibration accuracy, A and B pooled (8 samples per item)
+  consistent_if_abs_z_le: 2
+  caveat: >
+    different items (GSM8K train calibration slice here, the first 250 GSM8K test items there). The check is
+    informational; an inconsistent result triggers a review of prompt, chat template and sampling before M5.
+
+uses_of_the_result:
+  - The E2-mini pre-registration (M5) takes p_d, sd_diff and mean_pq from this run to set validation sizes and to
+    state the minimum detectable effect on the 1,319-item sealed test. The PLAN §8.2 estimate (3–4 points) is
+    replaced by the measured number.
+  - The guard A/A sets the noise level for the E2-mini guard regression rule.
+  - The sealed test is not touched. Its own two base runs happen at E2-mini campaign end (PLAN §8.2).
+
+estimated_time: >
+  about 70 minutes on the RTX 5070 Ti Laptop (estimate from the smoke run: GSM8K about 1,200 tokens per answer,
+  MATH about 3,300; about 2,000-2,500 generated tokens/s; about 45 s engine start per evaluation)

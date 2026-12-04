@@ -1,0 +1,143 @@
+# Pre-registration for the M6 Llama pilot (Phase A). Committed before the run (PLAN §3).
+# Changing this file after the run makes the run's recorded prereg hash differ from the file; that is flagged.
+id: M6-llama
+version: 2
+date: 2026-11-09
+changes_from_v1: >
+  v1 (commit bac6d02) was never run. The owner asked whether the run gives a clear answer; a simulation with this
+  code showed that eight samples per item instead of four make the stage 2 screen much sharper (a repair with share
+  sum 1.3 is detected in 97 % of simulated pilots instead of 77 %). Only seed_indices changed (and the simulated
+  figures below); items, thresholds, merges and seeds of the bootstrap are unchanged.
+owner_request: >
+  After the M6 pilot found no trade-off in the Qwen3.5-4B coding fine-tunes (stop_no_clear_tradeoff, RESEARCH §19.3),
+  the owner asked for ready-made material in ANY domain whose published numbers already show a gain in one place and
+  damage in another, so that one day on the local GPU shows whether weight editing can repair a fine-tune at all.
+  Research in session 12 (RESEARCH §20) chose the MergeBench math expert of Llama-3.2-3B-Instruct; the owner chose to
+  test only the math expert.
+
+question: >
+  (1) On our graders, does the MergeBench math expert gain on GSM8K and lose on IFEval relative to its base, clearly
+  and by a usable amount? (2) If so, does a simple weight merge with the base (WiSE-FT, LiNeS) keep most of the GSM8K
+  gain and recover most of the IFEval loss, better than the straight line between the two models?
+
+published_claim: >
+  FeatCal (arXiv 2605.13030, Appendix M, Table 14; third-party measurement, setup not described): base GSM8K 72.6,
+  IFEval 67.3; math expert GSM8K 80.6 (+8.0), IFEval 53.0 (-14.3); MATH-500 47.8 -> 46.4, HumanEval+ 49.4 -> 48.2,
+  MBPP+ 56.6 -> 55.3, ARC-C 73.1 -> 71.1. Not our result; this run re-measures.
+
+base: llama-3.2-3b-instruct           # unsloth/Llama-3.2-3B-Instruct @ 006f5dcd; both weight shards have Meta's
+                                      # SHA-256 (meta-llama/Llama-3.2-3B-Instruct @ 0cb88a4f, gated), registry pins
+fine_tune: mergebench-llama-3.2-3b-math   # MergeBench/Llama-3.2-3B-Instruct_math @ 5983110e: SFT, 2 epochs,
+                                      # DART-Math; embedding padded to 128,320 rows (base 128,256), same tokenizer
+engines:
+  generation: >
+    vllm 0.33.0 (uv.lock), suite engine (weightwright/bench/tasks.py SUITE_ENGINE; prefix caching off,
+    2 GiB KV, max 32 sequences), gpu_memory_utilization from CUDA's free memory before each evaluation; one fresh
+    engine process per (model, task)
+  load_check: >
+    the dev smoke (ww exp m6-llama-smoke) must load base, fine-tune and one merge and answer before this
+    run starts; its run id is written into RESEARCH §20
+chat_template: >
+  both models ship the same template (tokenizer_config.json chat_template identical, checked
+  2026-11-09); the run refuses to start unless every model builds byte-identical prompts (check_prompts); the
+  template's date is fixed (date_string "26 Jul 2024"); the BOS token the template writes is dropped because vLLM
+  adds one (strip_template_bos); merges copy the base's files
+
+target: gsm8k        # the fine-tune's domain: gain = FT - base
+guard: ifeval        # damage: loss = base - FT (prompt-level strict accuracy)
+secondary: [mmlu-pro, humanevalplus]   # reported, never used in a decision
+mode: llama32-instruct    # no thinking mode; Meta's generation_config sampling; max_tokens 4096
+sampling: {temperature: 0.6, top_p: 0.9}
+item_seed: m6-llama-v1
+n_items:
+  gsm8k: 660           # TEST split, half A: first 660 of 1,319 in hash order (seed m6-llama-v1:gsm8k); see below
+  ifeval: null         # the 270 dev prompts (the sealed 271 are not opened)
+  mmlu-pro: 300        # first 300 of the 1,000 dev items in hash order (seed m6-llama-v1:mmlu-pro)
+  humanevalplus: null  # 164
+gsm8k_test_use: >
+  Our GSM8K dev part is 500 TRAIN items, but DART-Math (the fine-tune's training data) was generated from the GSM8K
+  and MATH train questions, so a gain there could be memorization. This run opens the test split (logged as
+  sealed_split_opened with this reason) and uses half A only; half B (659 items) stays unused and is reserved as the
+  final test of later work on this material (for example an editor arm). The test split was planned as E4's sealed
+  GSM8K guard on Qwen3.5-4B; E4 on that material is paused after the M6 pilot.
+item_ids_sha256:        # sha256_ids of the selected ids; the run refuses to start if any differs
+  gsm8k: fbe6acfe604a681a1a3bd2f33ed70c2030d7b973f36342cf07485d0308965c01
+  ifeval: 19c6cf29f23d58079d739ebfe17c63e2e4b5f84c79e99095e16d4d4e4296842a
+  mmlu-pro: 6f8fe75d87da2aa5bc58fc0fa2a130d5a0ab45633fb94359897074e1da35f12a
+  humanevalplus: acf071739dc13901bc4f3985150b0a2914aaf636d316c4dfc18af53e06d12dcb
+seed_indices: [0, 1, 2, 3, 4, 5, 6, 7]   # eight samples per item; seed_of(item_id, i)
+graders: >
+  suite graders as of this commit (GSM8K: last \boxed{} + math-verify; IFEval prompt-level strict, vendored
+  Google grader; MMLU-Pro zero-shot extraction; HumanEval+ EvalPlus v0.3.1 in its pinned container), RESEARCH §17.
+  A GSM8K answer without \boxed{} is wrong; its share is reported per model (the fine-tune was trained on another
+  answer format).
+
+metrics:
+  item_score: mean correctness over the item's eight samples
+  task_accuracy: mean item score over the task's items
+  gain: GSM8K accuracy of the fine-tune minus the base's
+  loss: IFEval accuracy of the base minus the fine-tune's
+bootstrap: {draws: 10000, seed: 20261109}   # paired: the same resampled items for every model, drawn per task
+
+gate:
+  gain_min: 0.04
+  loss_min: 0.05
+  ci: 0.95
+  rule: >
+    A side is "clear" if the lower end of its 95 % paired bootstrap interval is > 0, and "passes" if it is clear and
+    its observed value is at least its minimum (gain 0.04, loss 0.05). The fine-tune qualifies if both sides pass
+    (stage 2 runs). If not: stop_small_tradeoff if both sides are clear, else stop_no_clear_tradeoff.
+  why_these_numbers: >
+    The published gap is +8.0 / -14.3 points. Below about 4 / 5 points the shares in stage 2 would be too noisy to
+    judge, so a smaller trade-off stops the run. Simulated with this code (scripts/m6_llama_oc.py 100: SYNTHETIC data,
+    NOT measured; latent item difficulty N(0, 2) on the logit scale, eight samples per item, 100 pilots per row,
+    2,000 bootstrap draws): a true trade-off of 0 always stops (no_clear); 3 / 3 points stops in 99 % of pilots
+    (72 % as small_tradeoff); 5 / 7 points passes the gate in about 88 %; the published 8 / 14.3 passes in 100 %.
+
+merges:                  # stage 2, only if the fine-tune qualifies; weightwright/merge, base layout, padded rows dropped
+  - {key: wise-ft-0.3, method: wise-ft, params: {alpha: 0.3}}
+  - {key: wise-ft-0.5, method: wise-ft, params: {alpha: 0.5}}
+  - {key: wise-ft-0.7, method: wise-ft, params: {alpha: 0.7}}
+  - {key: lines-0.3, method: lines, params: {gamma: 0.3}}   # LiNeS single-task form: alpha 0.3, beta 0.7
+  - {key: lines-0.5, method: lines, params: {gamma: 0.5}}   # alpha 0.5, beta 0.5
+hope:
+  share_min: 0.5
+  sum_lower_level: 0.99   # 1 - 0.05/5: one-sided lower bound, five merges
+  no_repair_upper_below: 1.25
+  rule: >
+    For each merge M: kept = (M - base) / (FT - base) on GSM8K, recovered = (M - FT) / (base - FT) on IFEval. The
+    straight line between base and FT gives kept + recovered = 1. Verdict "hope" if some merge has kept >= 0.5,
+    recovered >= 0.5 and the 1 % bootstrap quantile of kept + recovered > 1. Verdict "no_repair_by_simple_merges" if
+    every merge's 99 % quantile of kept + recovered is < 1.25. Otherwise "undetermined". Bootstrap draws in which the
+    fine-tune's gain or loss is <= 0 have no share; they count below every value for the lower quantile and above
+    every value for the upper one, and their number is reported.
+  screen_note: >
+    As in the M6 pilot (RESEARCH §19.1), stage 2 is a one-sided screen. Simulated at the published gap (same script,
+    SYNTHETIC, NOT measured): merges exactly on the line (kept = recovered = 0.5) give hope 8 %, no_repair 20 %,
+    undetermined 72 %; kept = recovered = 0.65 (sum 1.3) give hope 97 %; 0.8 (sum 1.6) give hope 100 %. So "hope"
+    means clearly better-than-line repair; "undetermined" is the expected null result, and about 8 % of pilots whose
+    merges sit exactly on the line still read "hope" (the false-positive rate of this screen).
+    v1 with four samples: on the line 6 / 3 / 91 %, sum 1.3 hope 77 %.
+
+outcomes:                # meaning and pre-committed next step; the run report quotes the line it reached
+  stop_no_clear_tradeoff: >
+    On our graders the math expert does not show both a GSM8K gain and an IFEval loss clearly above zero; the
+    published trade-off does not hold here (possible causes: answer format, sampling, grader differences; the
+    no-answer share is in the diagnostics). Next: talk with the owner; candidates are our own controlled fine-tune
+    or another published pair (RESEARCH §20).
+  stop_small_tradeoff: >
+    A trade-off exists on our graders but is smaller than the gate; the merges were not judged. Next: with the
+    owner, either a larger run on this material (half B of the GSM8K test and more samples) or other material.
+  hope: >
+    A simple merge keeps at least half of the gain and recovers at least half of the damage, clearly better than the
+    straight line: weight-space repair works on this material. Next: prereg the full repair comparison on this
+    material (stronger baselines such as DG-Hard, a matched automatic search, and the editor arm), with half B of
+    the GSM8K test and the IFEval sealed half as the final test.
+  no_repair_by_simple_merges: >
+    All five merges stay close to the straight line or below it: simple merges do not repair this fine-tune.
+    Next: try the stronger methods (DG-Hard, sparsified deltas, the editor's component map) on the dev items before
+    any claim; report the null result.
+  undetermined: >
+    The merges are not clearly better than the line, and not clearly limited either (the expected null result of a
+    one-sided screen). Next: look at the accuracy table and the shares with the owner; a larger run or stronger
+    methods decide.

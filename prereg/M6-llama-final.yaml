@@ -1,0 +1,161 @@
+# Pre-registration for the M6 Llama final (Phase A): the closing of the Llama-3.2-3B math material after editor
+# round 1. Committed before the run (PLAN §3). Changing this file after the run makes the run's recorded prereg
+# hash differ from the file; that is flagged.
+id: M6-llama-final
+version: 1
+date: 2026-11-10
+source: >
+  The scope (models, items, sample counts), the criteria P1-P3, the outcome classes and the secondary list are the
+  editor's closing plan, sections 2B and 3 (C:\WWCampaigns\m6-llama-repair-1\CLOSING_PLAN.md, written by the editor
+  claude-fable-5-2 on 2026-11-10 before any run on the held-out items). The build session wrote this file and the
+  runner from that plan without changing its content. The owner approved the closing as gate 1 of a three-gate
+  path (decision made in the editor session, recorded in the plan's section 1 and in CLAUDE.md).
+
+question: >
+  On items that no run has used for selection: does the editor's candidate 1 (base + the task vector in the MLPs of
+  blocks 12-23) repair the fine-tune's instruction-following damage better than WiSE-FT 0.5 (P1), stay at the
+  base's level on IFEval (P2), and keep the GSM8K strict gain (above the base, and not clearly below WiSE-FT 0.3)
+  (P3)?
+
+what_this_cannot_show: >
+  (1) That reasoning beats a search: there is no automatic-search arm with the same budget and no DG-Hard arm; the
+  control recipe below is one pre-specified simple rule, not a search. (2) A gain in skill: most of the strict
+  GSM8K gain on this material is the habit of writing the answer in \boxed{} (RESEARCH §20.6, §20.10); the lenient
+  grader is reported next to the strict one. (3) Anything about other models or tasks. Candidate 1 was chosen on
+  the dev items (GSM8K half A, IFEval dev half) among two candidates, after forward-only probes on the same dev
+  items; the held-out items below were not used in that choice.
+
+base: llama-3.2-3b-instruct
+fine_tune: mergebench-llama-3.2-3b-math
+pilot_run: 20261109T143739Z-m6-llama-ffca5d     # source of the two merges below; verified before use
+merges: [wise-ft-0.3, wise-ft-0.5]              # the pilot's own model folders, re-hashed against its records
+candidate:
+  name: mlp12-23-full
+  dev_run: 20261110T073602Z-m6-llama-candidate-99c4a0
+  merge_record_sha256: a3534a5380c9e4bbd2fc39e6a15cea62ffd4fcf7bbca6342b81cc9bb02d7f189
+  weights_sha256:
+    model-00001-of-00004.safetensors: 0398628d4ea1a46ab013995a3239041f65242bbc3c4e9d095fcdf21d5028eded
+    model-00002-of-00004.safetensors: c627cc3bdfb9e403c18a28a468499d0457e7c8e34ef13e39066f33465cdd9796
+    model-00003-of-00004.safetensors: b05fb3e716278c409ebe696963421afc161a0a6db2b540f9eeed3f9ffe3b0b64
+    model-00004-of-00004.safetensors: b58c15e7fa84dc1496f9c82e9d7e071865e5fd1d5a8c172f08b99a884246a01c
+  what: >
+    scales spec, default 0.0, one rule: alpha 1.0 for keys matching "mlp\." in blocks 12-23 (36 tensors); the model
+    folder built in the editor round (<data_dir>/merges/repair/m6-llama-repair-1/mlp12-23-full) is used as it is;
+    the run refuses to start if its record or weight hashes differ from the ones above
+control:
+  name: wise05-blocks12-27
+  spec:
+    default: 0.5
+    rules:
+      - layers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        alpha: 0.0
+        note: "map1: instruction-following damage, no boxing"
+      - match: 'mlp\.'
+        layers: [24, 25, 26, 27]
+        alpha: 0.0
+        note: "map1: instruction-following cost, less boxing"
+  what: >
+    The editor's pre-specified comparator ("WiSE-FT, but only where the map says it is safe"): WiSE-FT 0.5 with
+    blocks 0-11 and the MLPs of blocks 24-27 left at the base. Built by the runner (or by its dev smoke) from this
+    spec with `scales`, padded vocabulary rows dropped as for every merge here. It has never answered any item
+    before this run and does not use the candidate budget. It is not the matched automatic search.
+model_order:        # evaluation order, so the primary comparison exists first; no decision depends on the order
+  - cand-mlp12-23-full
+  - llama-3.2-3b-instruct
+  - wise-ft-0.5
+  - wise-ft-0.3
+  - ctrl-wise05-blocks12-27
+  - mergebench-llama-3.2-3b-math
+
+engines:
+  generation: >
+    as in the pilot (prereg/M6-llama.yaml): vllm 0.33.0 (uv.lock), suite engine (prefix caching off, 2 GiB KV,
+    max 32 sequences), gpu_memory_utilization from CUDA's free memory before each evaluation, one fresh engine
+    process per (model, task)
+  load_check: >
+    the dev smoke `ww exp m6-llama-final-smoke` (16 dev items per task, candidate 1 and the base, the final's
+    sample counts; all six models found, verified and the control built) must pass before this run; its run id is
+    written into RESEARCH §20.11
+chat_template: >
+  as in the pilot: the run refuses to start unless all six models build byte-identical prompts; fixed date
+  ("26 Jul 2024"); the template's BOS is dropped because vLLM adds one
+
+tasks: [gsm8k, ifeval]
+mode: llama32-instruct      # no thinking mode; Meta's generation_config sampling; max_tokens 4096 (as in the pilot)
+sampling: {temperature: 0.6, top_p: 0.9}
+item_seed: m6-llama-v1
+items:
+  gsm8k: >
+    GSM8K test split, half B: the 659 items after the pilot's first 660 in hash order (seed m6-llama-v1:gsm8k).
+    Half A was the dev set of the pilot and of the editor round. No run has selected a half-B item before.
+  ifeval: >
+    the IFEval sealed half (271 prompts, weightwright/bench/splits/ifeval.json). No run has opened it before; the
+    dev half (270) was the dev set of the pilot and of the editor round.
+item_ids_sha256:        # sha256_ids of the selected ids; the run refuses to start if any differs
+  gsm8k: 78061001028a9d9eb1277db0c9a3ee903bd142c004c489ef8d61372a0c524f9f
+  ifeval: 37b81ade60bcefb90a1ad0715f25184f245cba4d419dc429fc5c4d3ed5db46af
+samples: {gsm8k: 8, ifeval: 16}   # per item; seeds seed_of(item_id, i), i = 0..7 and 0..15
+why_16_on_ifeval: >
+  The plan doubles the samples on IFEval because, by the editor's and the build session's reading of the dev runs
+  (a dev analysis, not a pre-registered result), most of the paired interval there came from sampling noise at
+  eight samples. The pilot and the dev runs used eight on both tasks.
+graders: >
+  as in the pilot: GSM8K strict = the last \boxed{} + math-verify (an answer without \boxed{} is wrong); IFEval
+  prompt-level strict (vendored Google grader). Reported next to them, never in a criterion: GSM8K lenient (the
+  boxed answer if present, else the last number in the text).
+
+metrics:
+  item_score: mean correctness over the item's samples
+  task_accuracy: mean item score over the task's items
+bootstrap: {draws: 10000, seed: 20261110}
+bootstrap_rule: >
+  Paired over items as in the pilot: for each metric the same resampled items for every model; percentile
+  intervals. One generator draws the resamples in the order gsm8k, gsm8k-lenient, ifeval.
+
+criteria:
+  ci: 0.95
+  p2_lower_min: -0.03
+  p3_wise03_lower_min: -0.02
+  P1: >
+    damage repaired: IFEval, candidate 1 minus WiSE-FT 0.5 is above zero and its 95 % interval excludes zero
+  P2: >
+    at the base's level: IFEval, candidate 1 minus base: the lower end of the 95 % interval is at or above -3.0
+    points
+  P3: >
+    gain kept: GSM8K strict, candidate 1 minus base is above zero with a 95 % interval that excludes zero, AND
+    candidate 1 minus WiSE-FT 0.3 has the lower end of its 95 % interval at or above -2.0 points
+  outcome_rule: >
+    positive if P1, P2 and P3 hold; negative if P1 fails or the first half of P3 fails; mixed otherwise.
+secondary: >
+  Reported, no decision: the owner's original aim as point values (GSM8K strict at least WiSE-FT 0.5's and IFEval
+  at least the base's); candidate 1 against WiSE-FT 0.5 on GSM8K strict and lenient; gain kept, loss recovered and
+  their sum for candidate 1 and both WiSE-FT models; boxed share and accuracy when boxed for every model; loop and
+  cut shares; candidate 1 against the control recipe on both tasks; the instruction-type table for IFEval.
+editor_expectations: >
+  Written by the editor before the run (CLOSING_PLAN.md section 3), kept here so the result can be held against
+  them: P1, P2 and P3 hold; candidate 1 below WiSE-FT 0.5 on GSM8K strict by roughly 1 point; the control recipe a
+  little worse than candidate 1 on GSM8K boxing and about equal on IFEval; candidate 1's held-out numbers may be
+  0.5-1 point below its dev numbers (81.4 / 68.0), because dev selected it; the owner's aim is not expected to be
+  reached.
+
+run_rules: >
+  The held-out items are used once: the runner refuses to start after a finished final. A run that stops (engine
+  failure, memory, a kill) is left open and the same command continues it: finished evaluations are reused, a
+  half-finished generation continues with the answers already written, the job files and seeds stay identical; a
+  resume is logged with the tool's commit. Nothing is selected or changed after the first result.
+
+outcomes:                # meaning and pre-committed next step; the run report quotes the line it reached
+  positive: >
+    P1, P2 and P3 hold on the held-out items: candidate 1 repairs the instruction-following damage clearly better
+    than WiSE-FT 0.5, is at the base's level on IFEval and keeps the GSM8K strict gain. This is one material and a
+    gain that is mostly an answer format; it is not a comparison with an automatic search. Next (the owner's
+    three-gate path): the owner reviews the closing; gate 2 (the same workflow on a small model whose fine-tune
+    gain is a real skill) is decided at that review and is started by nobody before.
+  negative: >
+    P1 fails, or candidate 1 is not clearly above the base on GSM8K strict: the dev result did not hold on the
+    held-out items. Next (the owner's three-gate path): stop on this material; the owner reviews the closing; no
+    further edits are selected here.
+  mixed: >
+    Candidate 1 repairs the damage relative to WiSE-FT 0.5 and is clearly above the base on GSM8K strict, but P2
+    or the second half of P3 fails (below the base's level on IFEval by more than the margin, or clearly below
+    WiSE-FT 0.3 on GSM8K strict). Next: the owner decides at the review of the closing.

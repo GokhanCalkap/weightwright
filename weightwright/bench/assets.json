@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "checked": "2026-11-08",
+  "check_source": "downloaded and hashed with sha256sum on 2026-11-08 (M6.2); GitHub gives no digest for release assets",
+  "assets": {
+    "nltk-punkt-tab": {
+      "url": "https://raw.githubusercontent.com/nltk/nltk_data/4f15a3d89eefe9748ec1c05be495d91289197155/packages/tokenizers/punkt_tab.zip",
+      "size": 4319076,
+      "sha256": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "licence": "Apache-2.0 (nltk/nltk_data repository LICENSE); sha256 also listed in nltk_data index.xml",
+      "unpack": {"kind": "zip", "into": "nltk_data/tokenizers"},
+      "use": "sentence and word tokenization in the IFEval grader (nltk 3.10.4 PunktTokenizer)"
+    },
+    "humanevalplus": {
+      "url": "https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus.jsonl.gz",
+      "size": 925932,
+      "sha256": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+      "licence": "Apache-2.0 (evalplus); HumanEval problems MIT (openai/human-eval)",
+      "unpack": {"kind": "gunzip", "into": "evalplus/HumanEvalPlus-v0.1.10.jsonl",
+                 "sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f"},
+      "use": "HumanEval+ (164 problems): prompts, entry points and the tests evalplus runs"
+    },
+    "mbppplus": {
+      "url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "size": 336032,
+      "sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "licence": "Apache-2.0 (evalplus); MBPP problems CC-BY-4.0 (HF card google-research-datasets/mbpp)",
+      "unpack": {"kind": "gunzip", "into": "evalplus/MbppPlus-v0.2.0.jsonl",
+                 "sha256": "b54e762755248ca411b523c917fa9f93c07b5ff2966bf60b3917b853926a3dad"},
+      "use": "MBPP+ (378 problems): prompts, entry points and the tests evalplus runs"
+    }
+  }
+}

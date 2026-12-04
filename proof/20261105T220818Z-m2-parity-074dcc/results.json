@@ -1,0 +1,154 @@
+{
+  "experiment": "M2.parity",
+  "item_ids": [
+    "math/train/prealgebra/00305",
+    "math/train/geometry/00130",
+    "math/train/precalculus/00154",
+    "math/train/intermediate_algebra/00179",
+    "math/train/algebra/00209",
+    "math/train/number_theory/00142",
+    "math/train/counting_and_probability/00630",
+    "math/train/algebra/00212",
+    "math/train/prealgebra/00722",
+    "math/train/prealgebra/00961",
+    "math/train/algebra/01067",
+    "math/train/intermediate_algebra/00949",
+    "math/train/intermediate_algebra/00911",
+    "math/train/counting_and_probability/00338",
+    "math/train/algebra/00124",
+    "math/train/counting_and_probability/00497"
+  ],
+  "metrics": {
+    "kl_top20_approx_mean": 0.0005246637463784898,
+    "max_abs_dlogprob": 0.3808879852294922,
+    "mean_abs_dlogprob": 0.0167484998250131,
+    "mean_signed_dlogprob": -0.0008222151972477399,
+    "p99_abs_dlogprob": 0.14061975479125977,
+    "per_item": {
+      "math/train/algebra/00124": {
+        "mean_abs_dlogprob": 0.0221733129498914,
+        "tokens": 177,
+        "top1_agreement": 0.9830508474576272
+      },
+      "math/train/algebra/00209": {
+        "mean_abs_dlogprob": 0.0204452805416319,
+        "tokens": 45,
+        "top1_agreement": 1.0
+      },
+      "math/train/algebra/00212": {
+        "mean_abs_dlogprob": 0.014250569765589012,
+        "tokens": 169,
+        "top1_agreement": 1.0
+      },
+      "math/train/algebra/01067": {
+        "mean_abs_dlogprob": 0.016100062341860077,
+        "tokens": 63,
+        "top1_agreement": 1.0
+      },
+      "math/train/counting_and_probability/00338": {
+        "mean_abs_dlogprob": 0.01968260447656353,
+        "tokens": 327,
+        "top1_agreement": 0.981651376146789
+      },
+      "math/train/counting_and_probability/00497": {
+        "mean_abs_dlogprob": 0.03542206863355767,
+        "tokens": 42,
+        "top1_agreement": 1.0
+      },
+      "math/train/counting_and_probability/00630": {
+        "mean_abs_dlogprob": 0.020180361653822674,
+        "tokens": 102,
+        "top1_agreement": 0.9901960784313726
+      },
+      "math/train/geometry/00130": {
+        "mean_abs_dlogprob": 0.011848359520911162,
+        "tokens": 429,
+        "top1_agreement": 0.9953379953379954
+      },
+      "math/train/intermediate_algebra/00179": {
+        "mean_abs_dlogprob": 0.013200955613268188,
+        "tokens": 626,
+        "top1_agreement": 0.9936102236421726
+      },
+      "math/train/intermediate_algebra/00911": {
+        "mean_abs_dlogprob": 0.015407328160855676,
+        "tokens": 84,
+        "top1_agreement": 1.0
+      },
+      "math/train/intermediate_algebra/00949": {
+        "mean_abs_dlogprob": 0.016826034676582884,
+        "tokens": 730,
+        "top1_agreement": 0.9863013698630136
+      },
+      "math/train/number_theory/00142": {
+        "mean_abs_dlogprob": 0.02742779261631046,
+        "tokens": 145,
+        "top1_agreement": 0.9586206896551724
+      },
+      "math/train/prealgebra/00305": {
+        "mean_abs_dlogprob": 0.02261475143531601,
+        "tokens": 66,
+        "top1_agreement": 0.9696969696969697
+      },
+      "math/train/prealgebra/00722": {
+        "mean_abs_dlogprob": 0.017775031306078184,
+        "tokens": 182,
+        "top1_agreement": 1.0
+      },
+      "math/train/prealgebra/00961": {
+        "mean_abs_dlogprob": 0.01682335529113483,
+        "tokens": 153,
+        "top1_agreement": 0.9738562091503268
+      },
+      "math/train/precalculus/00154": {
+        "mean_abs_dlogprob": 0.016138609154587293,
+        "tokens": 840,
+        "top1_agreement": 0.9892857142857143
+      }
+    },
+    "tokens": 4180,
+    "top1_agreement": 0.988755980861244
+  },
+  "timing": {
+    "torch_scoring_s": 3.72,
+    "vllm": {
+      "engine_init_s": 57.86,
+      "items": 16,
+      "scoring_s": 4.63,
+      "task": "prompt_logprobs",
+      "tokens_scored": 4180
+    }
+  },
+  "torch_load_report": {
+    "class": "Qwen3_5ForCausalLM",
+    "kernels": {
+      "causal_conv1d_fn": "torch fallback (transformers)",
+      "causal_conv1d_update": "torch fallback (transformers)",
+      "hub_kernels_package": "not installed",
+      "torch_chunk_gated_delta_rule": "fla.ops.gated_delta_rule.chunk.chunk_gated_delta_rule",
+      "torch_recurrent_gated_delta_rule": "fla.ops.gated_delta_rule.fused_recurrent.fused_recurrent_gated_delta_rule"
+    },
+    "not_loaded_from_checkpoint": {
+      "missing": [],
+      "vision_and_mtp_tensors": 0
+    },
+    "param_dtypes": {
+      "torch.bfloat16": 320
+    },
+    "parameters": 752393024,
+    "tied_lm_head": true
+  },
+  "verdict": {
+    "checks": {
+      "abs_mean_signed_dlogprob": true,
+      "mean_abs_dlogprob": true,
+      "top1_agreement": true
+    },
+    "passed": true,
+    "thresholds": {
+      "abs_mean_signed_dlogprob": "<= 0.02",
+      "mean_abs_dlogprob": "<= 0.05",
+      "top1_agreement": ">= 0.97"
+    }
+  }
+}

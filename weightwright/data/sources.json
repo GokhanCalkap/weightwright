@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "checked": "2026-11-08",
+  "check_source": "Hugging Face API and GitHub API; M1 (2026-11-05) for GSM8K/MATH, M6.2 (2026-11-08) for IFEval, MMLU-Pro, LiveCodeBench; SVAMP 2026-11-10",
+  "datasets": {
+    "gsm8k-train": {
+      "repo_id": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "licence": "mit",
+      "licence_source": "Hugging Face dataset card (license: mit)",
+      "upstream": "https://github.com/openai/grade-school-math",
+      "format": "gsm8k",
+      "split": "train",
+      "intended_use": "development pool (discovery, validation, reference solutions)",
+      "files": [
+        {
+          "path": "main/train-00000-of-00001.parquet",
+          "size": 2306545,
+          "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+        }
+      ]
+    },
+    "gsm8k-test": {
+      "repo_id": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "licence": "mit",
+      "licence_source": "Hugging Face dataset card (license: mit)",
+      "upstream": "https://github.com/openai/grade-school-math",
+      "format": "gsm8k",
+      "split": "test",
+      "intended_use": "sealed test pool",
+      "files": [
+        {
+          "path": "main/test-00000-of-00001.parquet",
+          "size": 419088,
+          "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+        }
+      ]
+    },
+    "math-train": {
+      "repo_id": "EleutherAI/hendrycks_math",
+      "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3",
+      "licence": "mit",
+      "licence_source": "Hugging Face dataset card (license: mit); upstream hendrycks/math is MIT (GitHub API)",
+      "upstream": "https://github.com/hendrycks/math",
+      "format": "hendrycks_math",
+      "split": "train",
+      "intended_use": "development pool (discovery, validation, reference solutions). Disjoint from MATH-500, which is drawn from the MATH test split.",
+      "files": [
+        {
+          "path": "algebra/train-00000-of-00001.parquet",
+          "size": 505186,
+          "sha256": "73347f5b55869f21ff094361025dbd12d291e971aa4d72142eacee10438e449f"
+        },
+        {
+          "path": "counting_and_probability/train-00000-of-00001.parquet",
+          "size": 329354,
+          "sha256": "d37ae017930df41678edee50dcde18c17fb06afaff9eb505c1b95f1002bfcb31"
+        },
+        {
+          "path": "geometry/train-00000-of-00001.parquet",
+          "size": 549388,
+          "sha256": "9dbf5e5b55499e696e0ba72da9d85d4f0be3acbf7eaa6cb014b0fc78bb63784f"
+        },
+        {
+          "path": "intermediate_algebra/train-00000-of-00001.parquet",
+          "size": 575154,
+          "sha256": "0c87f3798ebdfb915b1f9b6fc13c1a8d064c3cb91631ccbe85b83ed5d71150f6"
+        },
+        {
+          "path": "number_theory/train-00000-of-00001.parquet",
+          "size": 308653,
+          "sha256": "81c08649149b39811f2d1d7ddf5dfccf6c4c8044a2e169cfb24db09160c941f4"
+        },
+        {
+          "path": "prealgebra/train-00000-of-00001.parquet",
+          "size": 383626,
+          "sha256": "765b526fb5c0b8385cb7be2c16bf4f6f28cf71f2bc15c826abfbb5fa7f8616cc"
+        },
+        {
+          "path": "precalculus/train-00000-of-00001.parquet",
+          "size": 353745,
+          "sha256": "28bb1ff95525c8d32521509bef91de76339659f5467a381e6e8deea204538f0e"
+        }
+      ]
+    },
+    "math500": {
+      "repo_id": "HuggingFaceH4/MATH-500",
+      "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+      "licence": "mit",
+      "licence_source": "inherited: the HF card has no licence field; the 500 problems come from MATH (hendrycks/math, MIT) through openai/prm800k (MIT), both read via the GitHub API",
+      "upstream": "https://github.com/openai/prm800k",
+      "format": "math500",
+      "split": "test",
+      "intended_use": "sealed test pool",
+      "files": [
+        {
+          "path": "test.jsonl",
+          "size": 446564,
+          "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+        }
+      ]
+    },
+    "svamp": {
+      "repo_id": "ChilleD/SVAMP",
+      "revision": "5e0bf1e5e7c0e9c4bc39180d224f41f3f801b7ef",
+      "licence": "mit",
+      "licence_source": "Hugging Face dataset card (license: mit); upstream arkilpatel/SVAMP is MIT (GitHub API), checked 2026-11-10",
+      "upstream": "https://github.com/arkilpatel/SVAMP",
+      "format": "svamp",
+      "split": "train+test",
+      "intended_use": "development only: generation probe on problems outside the evaluation sets (M6 repair). 1,000 one- and two-step arithmetic word problems varied from ASDiv-A and MAWPS seeds; not a source of DART-Math, not derived from GSM8K.",
+      "files": [
+        {
+          "path": "data/train-00000-of-00001.parquet",
+          "size": 111457,
+          "sha256": "c910f362fb2e863642414e9957d7712c82261f266ebe8d5681f5519a4a28248a"
+        },
+        {
+          "path": "data/test-00000-of-00001.parquet",
+          "size": 54769,
+          "sha256": "9e77ea83fd48aa4a7840fd5f15efaf1cb6eacffda414dd87d5a952012b5ac1fe"
+        }
+      ]
+    },
+    "ifeval": {
+      "repo_id": "google/IFEval",
+      "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+      "licence": "apache-2.0",
+      "licence_source": "Hugging Face dataset card (license: apache-2.0), read 2026-11-08",
+      "upstream": "https://github.com/google-research/google-research/tree/master/instruction_following_eval",
+      "format": "ifeval",
+      "split": "train",
+      "intended_use": "general guard (instruction following, 541 prompts). The HF copy differs from Google's input_data.jsonl only in key 2785 (HF prompt says 'at least one placeholder', kwargs require 3); lm-eval uses the HF copy.",
+      "files": [
+        {
+          "path": "ifeval_input_data.jsonl",
+          "size": 207111,
+          "sha256": "6a85310ca8ce15eff755aa08a3a4ff931c7e273e7515ebb3c492ea85fd8288f2"
+        }
+      ]
+    },
+    "mmlu-pro-test": {
+      "repo_id": "TIGER-Lab/MMLU-Pro",
+      "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+      "licence": "mit",
+      "licence_source": "Hugging Face dataset card (license: mit), read 2026-11-08",
+      "upstream": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+      "format": "mmlu_pro",
+      "split": "test",
+      "intended_use": "general guard pool (12,032 questions, 14 categories); stratified dev and sealed subsets by hash. Data files identical to commit 24ac2da (2026-01-19, leading-space fix in options).",
+      "files": [
+        {
+          "path": "data/test-00000-of-00001.parquet",
+          "size": 4144185,
+          "sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8"
+        }
+      ]
+    },
+    "mmlu-pro-validation": {
+      "repo_id": "TIGER-Lab/MMLU-Pro",
+      "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+      "licence": "mit",
+      "licence_source": "Hugging Face dataset card (license: mit), read 2026-11-08",
+      "upstream": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+      "format": "mmlu_pro",
+      "split": "validation",
+      "intended_use": "few-shot examples (5 per category); not scored. Data files identical to commit 24ac2da (2026-01-19, leading-space fix in options).",
+      "files": [
+        {
+          "path": "data/validation-00000-of-00001.parquet",
+          "size": 42857,
+          "sha256": "139423c23722e480c807ac4a191409a710cfce4eba744c1d641cf88e730e2078"
+        }
+      ]
+    },
+    "livecodebench": {
+      "repo_id": "livecodebench/code_generation_lite",
+      "revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+      "licence": "mit",
+      "licence_source": "GitHub LiveCodeBench/LiveCodeBench LICENSE (MIT) and the dataset loader script (license='MIT License'); the HF card field says only 'cc' (no variant) - mismatch noted 2026-11-08, see docs/DEPENDENCIES.md",
+      "upstream": "https://github.com/LiveCodeBench/LiveCodeBench",
+      "format": "livecodebench",
+      "split": "test",
+      "intended_use": "coding pool: releases v1-v5 (880 problems) split by hash into dev and sealed halves; v6 (175) sealed. No release is newer than Qwen3.5, so scores are only compared before/after, never reported as unseen.",
+      "files": [
+        {
+          "path": "test.jsonl",
+          "size": 1252609773,
+          "sha256": "2bd02b38beb48e8c46b5b9987095d999ff38cd8efc255ea5d58974317c48f63f",
+          "release": "v1"
+        },
+        {
+          "path": "test2.jsonl",
+          "size": 713377060,
+          "sha256": "095df7c5daf15f882c51a9deb84085cff1e073495a5dbcf95015a564d485f3a3",
+          "release": "v2"
+        },
+        {
+          "path": "test3.jsonl",
+          "size": 623360766,
+          "sha256": "28ed26cc83363ce3f1fe2d5fad9f8393077beb1907b167a31bd3b32f80801b79",
+          "release": "v3"
+        },
+        {
+          "path": "test4.jsonl",
+          "size": 1204644685,
+          "sha256": "d711138ddaebfcf5f8ec6a4283ee677298c0f5c5d374a235af92aaf0584510da",
+          "release": "v4"
+        },
+        {
+          "path": "test5.jsonl",
+          "size": 557699297,
+          "sha256": "7f77571c2a6df0c2a72a3277650309f67e01e0008e18117e624633df53f81214",
+          "release": "v5"
+        },
+        {
+          "path": "test6.jsonl",
+          "size": 134303240,
+          "sha256": "bb4c364f71921c4495a6ad15abe1a927350b720009f4933e2e71f8af0f6fd1f5",
+          "release": "v6"
+        }
+      ]
+    }
+  }
+}

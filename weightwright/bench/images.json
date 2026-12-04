@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "checked": "2026-11-08",
+  "check_source": "Docker Hub API (hub.docker.com/v2/repositories/<repo>/tags/<tag>), read 2026-11-08 in M6.2",
+  "images": {
+    "python-grader": {
+      "image": "python@sha256:05a994d2344eb364cc186910f4fc8786a38215f39f00d0acc25bff33a08f4177",
+      "tag": "python:3.12-slim (linux/amd64 manifest, updated 2026-11-05)",
+      "licence": "PSF-2.0 (CPython) on Debian; official Docker image",
+      "use": "LiveCodeBench grading with our port of the lcb_runner test harness (weightwright/bench/lcb_grader.py); stdlib only"
+    },
+    "evalplus": {
+      "image": "ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740",
+      "tag": "ganler/evalplus:v0.3.1 (= latest, 2024-10-20, linux/amd64)",
+      "licence": "Apache-2.0 (evalplus/evalplus)",
+      "use": "HumanEval+ and MBPP+ grading with upstream evalplus.evaluate on our pinned release files"
+    }
+  }
+}

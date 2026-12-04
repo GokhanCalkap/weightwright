@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "note": "List prices in USD per million tokens. Used only for the cost menu of the gated Claude teacher. Refresh from the provider documentation before use; the tool warns when this table is older than max_age_days.",
+  "currency": "USD",
+  "unit": "per_million_tokens",
+  "max_age_days": 60,
+  "providers": {
+    "anthropic": {
+      "as_of": "2026-10-06",
+      "source": "Claude API skill price table, cached 2026-10-06 (docs/RESEARCH.md §10.8)",
+      "batch_discount": 0.5,
+      "models": {
+        "claude-haiku-5-5": {"input": 0.10, "output": 0.50},
+        "claude-sonnet-5-5": {"input": 2.0, "output": 10.0},
+        "claude-opus-5-5": {"input": 4.0, "output": 20.0},
+        "claude-fable-5-1": {"input": 10.0, "output": 50.0}
+      }
+    }
+  }
+}
