@@ -175,7 +175,8 @@ class VariantWeights:
         self.n_layers = self.base.num_layers
         self.shapes = {k: self.base.tensors[k].shape for k in self.keys}
         self.chunk_elems = chunk_elems
-        params = dict(model.named_parameters())
+        params = dict(model.named_parameters(remove_duplicate=False))
+        embed = model.get_input_embeddings().weight
         self.param: dict[str, Any] = {}
         for k in self.keys:
             name = self.base.tensors[k].name
@@ -186,7 +187,10 @@ class VariantWeights:
                 raise WwError(f"the loaded model has no parameter for checkpoint tensor {name}")
             if tuple(p.shape) != tuple(self.shapes[k]):
                 raise WwError(f"{name}: model shape {tuple(p.shape)} != checkpoint {self.shapes[k]}")
+            if k == "head:weight" and p is embed:  # stored twice, tied in the model: the embedding decides
+                continue
             self.param[k] = p
+        self.keys = [k for k in self.keys if k in self.param]
         covered = {id(p) for p in self.param.values()}
         left = [n for n, p in params.items() if id(p) not in covered]
         if left:
@@ -258,13 +262,19 @@ def batches(seqs: list[Seq], token_budget: int) -> list[list[int]]:
 
 
 def score(
-    model: Any, seqs: list[Seq], *, token_budget: int = TOKEN_BUDGET, pos_chunk: int = 256
+    model: Any,
+    seqs: list[Seq],
+    *,
+    token_budget: int = TOKEN_BUDGET,
+    pos_chunk: int = 256,
+    head: Callable[[Any], Any] | None = None,
 ) -> list[dict]:
-    """Per text: mean NLL of the scored tokens, NLL of the end-of-turn token, mean watch probability."""
+    """Per text: mean NLL of the scored tokens, NLL of the end-of-turn token, mean watch probability. ``head`` maps
+    hidden states to logits (default: the model's output embeddings)."""
     import torch
 
     device = next(model.parameters()).device
-    body, head = model.base_model, model.get_output_embeddings()
+    body, head = model.base_model, head or model.get_output_embeddings()
     out: list[dict | None] = [None] * len(seqs)
     with torch.inference_mode():
         for batch in batches(seqs, token_budget):
@@ -289,14 +299,14 @@ def score(
                     lp_parts.append(logp.gather(-1, targets[c : c + pos_chunk, None])[:, 0])
                     if watch is not None:
                         w_parts.append(logp[:, watch].exp().sum(-1))
-                lp = torch.cat(lp_parts).double()
+                lp = torch.cat(lp_parts).cpu().double()
                 n_t = s.end - s.start
                 has_watch = watch is not None and n_t > 0
                 out[i] = {
                     "n_tokens": n_t,
                     "nll": float(-lp[:n_t].mean()) if n_t else None,
                     "eot_nll": float(-lp[n_t]) if s.eot is not None else None,
-                    "watch": float(torch.cat(w_parts)[:n_t].double().mean()) if has_watch else None,
+                    "watch": float(torch.cat(w_parts)[:n_t].cpu().double().mean()) if has_watch else None,
                 }
             del hidden
     return out  # type: ignore[return-value]

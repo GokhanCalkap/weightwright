@@ -179,6 +179,11 @@ def ram_total_bytes() -> int | None:
         stat.dwLength = ctypes.sizeof(MemoryStatus)
         if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stat)):  # type: ignore[attr-defined]
             return int(stat.ullTotalPhys)
+    if sys.platform == "darwin":
+        try:
+            return os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
+        except (OSError, ValueError):
+            return None
     return None
 
 

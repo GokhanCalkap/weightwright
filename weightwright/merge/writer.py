@@ -27,6 +27,10 @@ from weightwright.provenance.events import utc_now
 from weightwright.provenance.hashing import sha256_file
 
 RECORD = ".ww-merge.json"
+# Weights in other formats would keep the base's values next to the merged ones, so they are not copied.
+OTHER_WEIGHTS = {".bin", ".pt", ".pth", ".gguf", ".h5", ".msgpack", ".onnx"}
+# Logs and scores of the base's own training do not describe the merged model.
+TRAINING_LOGS = {"trainer_state.json", "all_results.json", "eval_results.json", "train_results.json"}
 
 
 def _merge_tensor(method: Method, key: str, wb, wf, n_layers: int, chunk_elems: int):
@@ -62,7 +66,10 @@ def merge_checkpoints(
     max_shard_bytes: int = 2 * 1024**3,
     chunk_elems: int = 1 << 24,
     progress: Callable[[int, int, str], None] | None = None,
+    finish: Callable[[Path, dict], None] | None = None,
 ) -> dict:
+    """``finish(folder, record)``: called on the complete folder just before it gets its final name, instead of
+    writing ``.ww-merge.json``; it may add files and writes its own record."""
     import torch
     from safetensors.torch import save_file
 
@@ -96,6 +103,8 @@ def merge_checkpoints(
             if (
                 f.is_file()
                 and f.suffix != ".safetensors"
+                and f.suffix not in OTHER_WEIGHTS
+                and f.name not in TRAINING_LOGS
                 and f.name != INDEX
                 and not f.name.startswith(".ww-")
             ):
@@ -106,6 +115,7 @@ def merge_checkpoints(
         shard_files: list[str] = []
         weight_map: dict[str, str] = {}
         total_bytes = 0
+        changed: list[str] = []  # tensors whose stored values differ from the base's
         counts = {"merged": 0, "merged_unchanged": 0, "carried_from_base": 0}
 
         def flush():
@@ -132,6 +142,8 @@ def merge_checkpoints(
                 counts["merged"] += 1
                 if torch.equal(new, wb):
                     counts["merged_unchanged"] += 1
+                else:
+                    changed.append(info.key)
             else:
                 new = wb
                 counts["carried_from_base"] += 1
@@ -169,6 +181,7 @@ def merge_checkpoints(
             "allow_extra_vocab_rows": allow_extra_vocab_rows,
             "plan": plan.summary(),
             "counts": counts,
+            "changed": sorted(changed),
             "coverage": coverage,
             "lambda_by_key": lambdas,  # 1-D tensors follow ``one_d`` when it is not "merge"
             "fine_by_key": fine,  # spectral split / row scales applied on top of λ (singular values, row counts)
@@ -178,7 +191,10 @@ def merge_checkpoints(
             "seconds": round(time.monotonic() - t0, 1),
             "tool": tool_info(),
         }
-        (tmp / RECORD).write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        if finish is None:
+            (tmp / RECORD).write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        else:
+            finish(tmp, record)
         base.close()
         ft.close()
         tmp.rename(out_dir)

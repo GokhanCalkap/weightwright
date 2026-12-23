@@ -65,7 +65,7 @@ class PairPlan:
             raise WwError(
                 "the checkpoints cannot be merged: " + "; ".join(problems),
                 fix="check that the fine-tune descends from this base; to drop fine-tune-only tensors on purpose, "
-                "pass allow_drop_ft_only; for padded vocabulary rows, allow_extra_vocab_rows",
+                "pass --allow-drop-ft-only; for padded vocabulary rows, --allow-extra-vocab-rows",
             )
 
     def summary(self) -> dict:
