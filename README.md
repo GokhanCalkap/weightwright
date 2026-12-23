@@ -205,7 +205,7 @@ the authors. The plain merge is WiSE-FT (Wortsman et al., 2022). Code reused fro
 Apache-2.0 ([`LICENSE`](LICENSE)). An edited model stays under the licences of both its parents. To cite this work, see
 [`CITATION.cff`](CITATION.cff).
 
-[Kadir Gökhan Çalkap](https://calkaplabs.com/kadir-gokhan-calkap) is an independent AI researcher and the founder of
+[Gökhan Çalkap](https://calkaplabs.com/gokhan-calkap) is an independent AI researcher and the founder of
 Calkap Labs, an independent AI research lab. Contact: support@calkaplabs.com.
 
 More: [changes](CHANGELOG.md), [contributing](CONTRIBUTING.md), [the research code](docs/DEVELOPMENT.md),

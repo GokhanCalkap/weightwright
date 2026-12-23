@@ -138,7 +138,7 @@ them, with Meta, with Anthropic or with the MergeBench authors.
 
 ## Author
 
-[Kadir Gökhan Çalkap](https://calkaplabs.com/kadir-gokhan-calkap) is an independent AI researcher and the founder of
+[Gökhan Çalkap](https://calkaplabs.com/gokhan-calkap) is an independent AI researcher and the founder of
 Calkap Labs, an independent AI research lab. Contact: support@calkaplabs.com.
 
 ## Licence

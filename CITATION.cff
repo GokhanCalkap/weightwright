@@ -4,9 +4,9 @@ title: "Weightwright: a weight-space programming toolkit with a pre-registered e
 type: software
 authors:
   - family-names: "Çalkap"
-    given-names: "Kadir Gökhan"
+    given-names: "Gökhan"
     email: "support@calkaplabs.com"
-    website: "https://calkaplabs.com/kadir-gokhan-calkap"
+    website: "https://calkaplabs.com/gokhan-calkap"
 abstract: >-
   Weightwright is a toolkit for changing the weights of a language model after training, without training: it
   compares a fine-tune with its base, recombines their weights, and lets an LLM editor choose where to edit by
