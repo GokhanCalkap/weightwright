@@ -13,16 +13,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.11", "3.13"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - name: Install
-        run: uv sync --frozen
+      - name: Install (CPU build of PyTorch)
+        run: |
+          uv venv --python ${{ matrix.python }}
+          uv pip install --torch-backend cpu -e . --group dev
       - name: Lint
         run: |
-          uv run --frozen ruff check .
-          uv run --frozen ruff format --check .
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
       - name: Test
-        run: uv run --frozen pytest -q
+        run: uv run --no-sync pytest -q
