@@ -16,6 +16,7 @@ build/
 # Directory rules are anchored to the repo root so that package folders
 # such as weightwright/models/ are not ignored.
 *.safetensors
+!/weightwright/tool/demo_pair.safetensors
 *.gguf
 *.bin
 *.pt

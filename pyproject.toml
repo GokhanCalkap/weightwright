@@ -1,7 +1,7 @@
 [project]
 name = "weightwright"
-version = "0.0.1.dev0"
-description = "A weight-space programming toolkit: repair fine-tunes by editing weights without training, with an LLM editor and a verifiable evidence trail."
+version = "0.1.0"
+description = "Repair a fine-tuned language model by editing its weights, without training it again."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
@@ -21,8 +21,9 @@ keywords = [
     "reproducibility",
 ]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
     "Operating System :: POSIX :: Linux",
     "Operating System :: Microsoft :: Windows",
     "Programming Language :: Python :: 3",
@@ -37,19 +38,24 @@ dependencies = [
     "nltk==3.10.4",
     "pyarrow>=26.0.1",
     "pyyaml>=6.0.3",
+    "safetensors>=0.8.0",
+    "torch>=2.8.0",
+    "transformers>=5.18.0,<5.21",
 ]
 
 [project.urls]
 Repository = "https://github.com/GokhanCalkap/weightwright"
+Changelog = "https://github.com/GokhanCalkap/weightwright/blob/main/CHANGELOG.md"
 Results = "https://github.com/GokhanCalkap/weightwright/blob/main/docs/RESULTS.md"
 
 [project.scripts]
+weightwright = "weightwright.tool.cli:main"
 ww = "weightwright.cli:main"
 
 [project.optional-dependencies]
+claude = ["anthropic>=1.0"]
 gpu = [
     "flash-linear-attention>=0.6.0 ; sys_platform == 'linux'",
-    "transformers>=5.16.1,<5.21 ; sys_platform == 'linux'",
     "vllm>=0.33.0 ; sys_platform == 'linux'",
 ]
 
@@ -89,7 +95,4 @@ markers = [
 dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.4",
-    "safetensors>=0.8.0 ; sys_platform == 'win32'",
-    "torch==2.14.0 ; sys_platform == 'win32'",
-    "transformers>=5.16.1,<5.21 ; sys_platform == 'win32'",
 ]
