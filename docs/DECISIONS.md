@@ -77,7 +77,7 @@ version, so the numbering has gaps. Decisions that were later replaced are marke
 
 | # | Topic | Decision |
 |---|---|---|
-| D56 | Release on its own | The repository is released on its own, as a toolkit with one documented case study, at the claim of D47. An earlier plan to release it together with other projects and after a re-test elsewhere was dropped. Nothing new was measured for the release. |
+| D56 | Release on its own | The repository is released on its own, as a toolkit with one documented case study, at the claim of D47. An earlier plan to re-test the result elsewhere before the release was dropped. Nothing new was measured for the release. |
 
 ## Open questions
 

@@ -6,7 +6,7 @@ readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11"
-authors = [{ name = "Kadir Gökhan Çalkap", email = "gokhan@calkaplabs.com" }]
+authors = [{ name = "Kadir Gökhan Çalkap", email = "support@calkaplabs.com" }]
 keywords = [
     "weight-space-programming",
     "model-editing",

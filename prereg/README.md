@@ -4,6 +4,11 @@ Each file here fixed the question, items, samples, arms and decision rule of one
 that run started. A Phase A command refuses to run unless its pre-registration is committed and unchanged, and the
 run records the file's SHA-256 and commit (`prereg.json` in the run folder; copies in `proof/<run_id>/`).
 
+**What an outside reader can and cannot check.** The files here can be checked against the SHA-256 that each run
+recorded. The recorded commit IDs belong to the development repository, which is not public; this repository starts
+with a single release commit. The order in time (committed first, run second) therefore cannot be confirmed from this
+repository alone.
+
 The files are kept exactly as they were committed, so their hashes still match the runs. Their wording is that of
 the working notes at the time: they mention the project's operator ("the owner"), working sessions, the editor's working
 folder and internal planning documents that are not part of this repository. They are records, not documentation; the current

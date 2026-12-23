@@ -24,6 +24,9 @@ ww verify RUN_ID         # checks the full run in the data directory
 ww proof add RUN_ID      # copy a finished, verified Phase A run here
 ```
 
+The commit IDs in `index.json` and `prereg.json` belong to the development repository, which is not public. They cannot
+be looked up here (see [`prereg/README.md`](../prereg/README.md)).
+
 ## Files withheld from the public copy
 
 Some run files record absolute paths of the machine they ran on (the Python interpreter, the model folders in the

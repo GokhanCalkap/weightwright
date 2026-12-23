@@ -232,7 +232,7 @@ block scale.
 
 **GGUF support** [secondary]
 - A community card says the hybrid Gated DeltaNet needs a very recent llama.cpp: https://huggingface.co/AaryanK/Qwen3.5-0.8B-GGUF
-- A secondary blog claims 0.8B is more prone to thinking loops than the larger sizes. This is unverified. https://tinyweights.dev/posts/qwen3-5-tiny-multimodal-thinking-model/
+- A secondary blog claims 0.8B is more prone to thinking loops than the larger sizes. This is unverified. `tinyweights.dev/posts/qwen3-5-tiny-multimodal-thinking-model/` (site offline on 2026-12-23)
 
 ## 10. Model, engine and terms research (2026-11-05)
 

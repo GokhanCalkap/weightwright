@@ -82,7 +82,7 @@ Candidate minus each model, points, paired 95 % bootstrap intervals over items:
   candidate, so the map carries most of the result and the exact choice of tensors little.
 - **A kept skill.** On both math fine-tunes most of the strict GSM8K gain is the habit of writing the answer in
   `\boxed{}`. With the lenient grader the fine-tune's gain is 4.3 points on Llama's held-out items (the candidate
-  keeps 3.4, WiSE-FT 0.5 4.0) and 5.7 (+3.7 … +7.7) on Gemma (WiSE-FT 0.5 keeps 3.8); point values where no
+  keeps 3.4, about 79 % of it, WiSE-FT 0.5 4.0) and 5.7 (+3.7 … +7.7) on Gemma (WiSE-FT 0.5 keeps 3.8); point values where no
   interval is given.
 - **A second material.** Gate 2, block 1 (§21) measured three more MergeBench fine-tunes. Neither coding
   fine-tune shows a coding gain on HumanEval+ and MBPP+ (Llama +1.5 (−1.8 … +4.8), Gemma −0.6 (−4.5 … +3.3); 271
@@ -110,7 +110,8 @@ number. The editor is one model (`claude-fable-5-2`) in one round with two candi
 | `20261108T021026Z-m6-pilot-29710b` | `M6-pilot` v2 | `stop_no_clear_tradeoff` (Qwen3.5-4B coding fine-tunes) |
 
 Check them with `ww proof verify`. The editor's round (transcript, notes, probe maps, candidates) is stored as
-run `20261110T210457Z-m6-llama-repair-record-7efa91`.
+run `20261110T210457Z-m6-llama-repair-record-7efa91`. That record is not part of this repository, so how the editor
+reached its choice cannot be checked from the public files.
 
 The earlier finished experiments (engine parity, the planted-defect test, the evaluation noise run, the editor
 pilots on GSM8K and the first M6 pilot) are described in [`RESULTS_EARLIER.md`](RESULTS_EARLIER.md).
