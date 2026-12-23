@@ -23,7 +23,8 @@ tags:
 A training-free weight edit of a math fine-tune of Llama-3.2-3B-Instruct. The fine-tune gained on GSM8K and lost
 instruction following. This model keeps the fine-tune's change in 36 tensors (the MLPs of blocks 12–23) and takes
 the base model's weights everywhere else. In one pre-registered test on held-out items it kept the fine-tune's
-GSM8K gain and recovered 94 % of the instruction-following loss.
+GSM8K gain under a strict grader and recovered 94 % of the instruction-following loss. Most of that GSM8K gain is
+answer format (writing the answer in `\boxed{}`), not math skill.
 
 This is a research artifact that documents one measured result. It is not a general-purpose improvement over
 Llama-3.2-3B-Instruct; read "What is not shown" before using it.
@@ -35,7 +36,7 @@ Llama-3.2-3B-Instruct; read "What is not shown" before using it.
 | Base | `meta-llama/Llama-3.2-3B-Instruct` (weights taken from the mirror `unsloth/Llama-3.2-3B-Instruct` @ `006f5dcd`, whose two weight files have the same SHA-256 as Meta's) |
 | Fine-tune | [`MergeBench/Llama-3.2-3B-Instruct_math`](https://huggingface.co/MergeBench/Llama-3.2-3B-Instruct_math) @ `5983110e` (fine-tuned by the MergeBench authors on DART-Math, two epochs, according to its config) |
 | Edit | `θ = θ_base + λ · (θ_fine-tune − θ_base)` per tensor, with λ = 1 for `mlp.gate_proj`, `mlp.up_proj`, `mlp.down_proj` of blocks 12–23 (36 tensors) and λ = 0 for the other 218 |
-| Training | none; no gradient step, no data |
+| Training | none; no gradient step. Development items were used only to choose where to edit |
 
 The embedding is the base's (128,256 rows; the fine-tune's 64 padded rows are dropped), so the tokenizer and chat
 template are those of Llama-3.2-3B-Instruct. `recipe.json` in this repository holds the rule, the revisions and
@@ -86,7 +87,8 @@ This model minus each other model, in points, with paired 95 % bootstrap interva
 ## What is not shown
 
 - **A math skill.** Most of the strict GSM8K gain is the habit of writing the answer in `\boxed{}`. With the
-  lenient grader the fine-tune is 4.3 points above the base on these items and this model 3.4 (point values).
+  lenient grader the fine-tune is 4.3 points above the base on these items (9.7 strict) and this model 3.4
+  (+2.1 … +4.8; 11.4 strict).
 - **That an LLM is needed to find the edit.** No automatic-search arm and no other training-free method (for
   example DG-Hard) was run. A simple rule written from the same probe map (the control recipe above) is close to
   this model, so the map carries most of the result.
@@ -125,6 +127,19 @@ the pre-registrations and the run records are public: <https://github.com/Gokhan
 comparison behind this card is the pre-registration `prereg/M6-llama-final.yaml` and the run
 `proof/20261110T133041Z-m6-llama-final-e4b98e/`; `ww proof verify` re-checks the hashes of every run. The full
 statement, with its limits, is `docs/RESULTS.md` there. `recipe.json` is enough to rebuild and check the weights.
+
+Not public: the raw answers, the editor's transcript, and the development repository whose commit IDs the run records
+name. The file hashes can be checked from the public copy; the order in time of pre-registration and run cannot.
+
+The idea of weight-space programming comes from
+["Sparks of Weight-Space Programming"](https://rikiyat.github.io/blog/weight-space-programming/) by Rikiya Takehi,
+Jayden Teoh, Alex Zhang and Omar Khattab (MIT CSAIL, 2026). This model is independent work and is not affiliated with
+them, with Meta, with Anthropic or with the MergeBench authors.
+
+## Author
+
+[Kadir Gökhan Çalkap](https://calkaplabs.com/kadir-gokhan-calkap) is an independent AI researcher and the founder of
+Calkap Labs, an independent AI research lab. Contact: support@calkaplabs.com.
 
 ## Licence
 
