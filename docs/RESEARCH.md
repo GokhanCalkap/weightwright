@@ -149,7 +149,7 @@ Reasoning-driven weight editing has so far been shown to **remove a failure mode
 
 - **Oozeer et al., "Activation Space Interventions Can Be Transferred Between LLMs"** (arXiv 2503.04429, v4 2025-09) [partial] https://arxiv.org/abs/2503.04429
   - Method: an autoencoder or affine map between residual streams.
-  - Transferred steering (backdoor removal, refusal) is "comparable to native" in most cases.
+  - Transferred steering is "comparable to native" in most cases.
   - Llama 3B → 8B: 54 % mapped vs 56 % native.
   - Works within a family and with similar vocabularies. It "struggles when the vocabulary spaces are distinct".
   - Every reported pair maps smaller → larger.
@@ -170,9 +170,9 @@ Reasoning-driven weight editing has so far been shown to **remove a failure mode
 
 ## 5. Turning a direction into a weight edit (no gradients)
 
-- **Directional ablation / weight orthogonalization ("abliteration")**
+- **Directional ablation / weight orthogonalization**
   - `W' = W − r rᵀ W` on matrices that write to the residual stream. It is equivalent to ablating the direction at runtime.
-  - Arditi et al. 2024, "Refusal in LLMs is mediated by a single direction"; Affine Concept Editing, arXiv 2411.09003 [abstract].
+  - Arditi et al. 2024, arXiv 2406.11717; Affine Concept Editing, arXiv 2411.09003 [abstract].
   - This is essentially what the paper's Qwen edit did.
 - **Steer2Edit** (Sun, Yan, Wang, Weng, UCSD; arXiv 2602.09870 v3 2026-11-04) [partial] https://arxiv.org/abs/2602.09870
   - Converts a diff-in-means steering vector into rank-1 edits `ΔW_i = λ_i v̂_i k̂_iᵀ` on individual attention-head `o_proj`s and MLP-neuron `down_proj` columns.

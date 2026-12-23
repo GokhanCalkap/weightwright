@@ -1,0 +1,340 @@
+{"id": "format-dev-0", "set": "gain", "split": "dev", "prompt": "Zoe buys 5 boxes with 18 coins in each box. How many coins is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-1", "set": "gain", "split": "dev", "prompt": "Leo has 12 cards and gets 20 more. How many cards does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-2", "set": "gain", "split": "dev", "prompt": "Zoe buys 5 boxes with 3 pencils in each box. How many pencils is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-3", "set": "gain", "split": "dev", "prompt": "Ali has 28 coins and gets 14 more. How many coins does Ali have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-4", "set": "gain", "split": "dev", "prompt": "Eva buys 2 boxes with 13 pencils in each box. How many pencils is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-5", "set": "gain", "split": "dev", "prompt": "Leo has 19 coins and gets 5 more. How many coins does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-6", "set": "gain", "split": "dev", "prompt": "Tom buys 5 boxes with 2 coins in each box. How many coins is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-7", "set": "gain", "split": "dev", "prompt": "Ali has 25 books and gets 20 more. How many books does Ali have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-8", "set": "gain", "split": "dev", "prompt": "Zoe buys 2 boxes with 9 cards in each box. How many cards is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-9", "set": "gain", "split": "dev", "prompt": "Leo has 30 cards and gets 19 more. How many cards does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-10", "set": "gain", "split": "dev", "prompt": "Eva buys 4 boxes with 20 coins in each box. How many coins is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-11", "set": "gain", "split": "dev", "prompt": "Leo has 24 pencils and gets 19 more. How many pencils does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-12", "set": "gain", "split": "dev", "prompt": "Leo buys 3 boxes with 6 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-13", "set": "gain", "split": "dev", "prompt": "Leo has 18 stickers and gets 13 more. How many stickers does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-14", "set": "gain", "split": "dev", "prompt": "Ana buys 5 boxes with 13 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-15", "set": "gain", "split": "dev", "prompt": "Eva has 20 cards and gets 19 more. How many cards does Eva have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-16", "set": "gain", "split": "dev", "prompt": "Ali buys 3 boxes with 9 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-17", "set": "gain", "split": "dev", "prompt": "Tom has 28 pencils and gets 19 more. How many pencils does Tom have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-18", "set": "gain", "split": "dev", "prompt": "Eva buys 2 boxes with 4 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-19", "set": "gain", "split": "dev", "prompt": "Ben has 27 apples and gets 10 more. How many apples does Ben have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-20", "set": "gain", "split": "dev", "prompt": "Ben buys 4 boxes with 7 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-21", "set": "gain", "split": "dev", "prompt": "Ali has 8 pencils and gets 7 more. How many pencils does Ali have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-22", "set": "gain", "split": "dev", "prompt": "Ana buys 5 boxes with 11 stickers in each box. How many stickers is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-23", "set": "gain", "split": "dev", "prompt": "Ben has 18 stickers and gets 5 more. How many stickers does Ben have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-24", "set": "gain", "split": "dev", "prompt": "Ben buys 3 boxes with 15 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-25", "set": "gain", "split": "dev", "prompt": "Leo has 11 apples and gets 18 more. How many apples does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-26", "set": "gain", "split": "dev", "prompt": "Ali buys 5 boxes with 2 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-27", "set": "gain", "split": "dev", "prompt": "Leo has 26 cards and gets 7 more. How many cards does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-28", "set": "gain", "split": "dev", "prompt": "Zoe buys 5 boxes with 9 cards in each box. How many cards is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-29", "set": "gain", "split": "dev", "prompt": "Ana has 23 pencils and gets 2 more. How many pencils does Ana have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-30", "set": "gain", "split": "dev", "prompt": "Ben buys 2 boxes with 15 books in each box. How many books is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-31", "set": "gain", "split": "dev", "prompt": "Mia has 9 apples and gets 3 more. How many apples does Mia have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-32", "set": "gain", "split": "dev", "prompt": "Leo buys 3 boxes with 11 cards in each box. How many cards is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-33", "set": "gain", "split": "dev", "prompt": "Tom has 11 cards and gets 6 more. How many cards does Tom have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-34", "set": "gain", "split": "dev", "prompt": "Ali buys 5 boxes with 8 pencils in each box. How many pencils is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-35", "set": "gain", "split": "dev", "prompt": "Leo has 22 books and gets 18 more. How many books does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-36", "set": "gain", "split": "dev", "prompt": "Leo buys 3 boxes with 5 cards in each box. How many cards is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-37", "set": "gain", "split": "dev", "prompt": "Leo has 9 coins and gets 17 more. How many coins does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-38", "set": "gain", "split": "dev", "prompt": "Ana buys 2 boxes with 17 cards in each box. How many cards is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-dev-39", "set": "gain", "split": "dev", "prompt": "Tom has 30 books and gets 14 more. How many books does Tom have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "sum-dev-0", "set": "keep", "split": "dev", "prompt": "Ana buys 3 boxes with 12 stickers in each box. How many stickers is that in total?", "answer": "36", "grader": "number"}
+{"id": "sum-dev-1", "set": "keep", "split": "dev", "prompt": "Leo has 9 cards and gets 10 more. How many cards does Leo have now?", "answer": "19", "grader": "number"}
+{"id": "sum-dev-2", "set": "keep", "split": "dev", "prompt": "Zoe buys 5 boxes with 19 apples in each box. How many apples is that in total?", "answer": "95", "grader": "number"}
+{"id": "sum-dev-3", "set": "keep", "split": "dev", "prompt": "Ali has 26 books and gets 3 more. How many books does Ali have now?", "answer": "29", "grader": "number"}
+{"id": "sum-dev-4", "set": "keep", "split": "dev", "prompt": "Ben buys 3 boxes with 19 coins in each box. How many coins is that in total?", "answer": "57", "grader": "number"}
+{"id": "sum-dev-5", "set": "keep", "split": "dev", "prompt": "Ana has 22 coins and gets 18 more. How many coins does Ana have now?", "answer": "40", "grader": "number"}
+{"id": "sum-dev-6", "set": "keep", "split": "dev", "prompt": "Zoe buys 4 boxes with 5 cards in each box. How many cards is that in total?", "answer": "20", "grader": "number"}
+{"id": "sum-dev-7", "set": "keep", "split": "dev", "prompt": "Mia has 27 coins and gets 17 more. How many coins does Mia have now?", "answer": "44", "grader": "number"}
+{"id": "sum-dev-8", "set": "keep", "split": "dev", "prompt": "Leo buys 2 boxes with 15 books in each box. How many books is that in total?", "answer": "30", "grader": "number"}
+{"id": "sum-dev-9", "set": "keep", "split": "dev", "prompt": "Mia has 29 cards and gets 6 more. How many cards does Mia have now?", "answer": "35", "grader": "number"}
+{"id": "sum-dev-10", "set": "keep", "split": "dev", "prompt": "Zoe buys 2 boxes with 14 cards in each box. How many cards is that in total?", "answer": "28", "grader": "number"}
+{"id": "sum-dev-11", "set": "keep", "split": "dev", "prompt": "Ben has 5 cards and gets 10 more. How many cards does Ben have now?", "answer": "15", "grader": "number"}
+{"id": "sum-dev-12", "set": "keep", "split": "dev", "prompt": "Ben buys 5 boxes with 5 apples in each box. How many apples is that in total?", "answer": "25", "grader": "number"}
+{"id": "sum-dev-13", "set": "keep", "split": "dev", "prompt": "Tom has 28 cards and gets 3 more. How many cards does Tom have now?", "answer": "31", "grader": "number"}
+{"id": "sum-dev-14", "set": "keep", "split": "dev", "prompt": "Leo buys 2 boxes with 2 apples in each box. How many apples is that in total?", "answer": "4", "grader": "number"}
+{"id": "sum-dev-15", "set": "keep", "split": "dev", "prompt": "Zoe has 29 cards and gets 3 more. How many cards does Zoe have now?", "answer": "32", "grader": "number"}
+{"id": "sum-dev-16", "set": "keep", "split": "dev", "prompt": "Eva buys 2 boxes with 7 books in each box. How many books is that in total?", "answer": "14", "grader": "number"}
+{"id": "sum-dev-17", "set": "keep", "split": "dev", "prompt": "Mia has 24 stickers and gets 9 more. How many stickers does Mia have now?", "answer": "33", "grader": "number"}
+{"id": "sum-dev-18", "set": "keep", "split": "dev", "prompt": "Ben buys 4 boxes with 19 pencils in each box. How many pencils is that in total?", "answer": "76", "grader": "number"}
+{"id": "sum-dev-19", "set": "keep", "split": "dev", "prompt": "Zoe has 18 pencils and gets 12 more. How many pencils does Zoe have now?", "answer": "30", "grader": "number"}
+{"id": "sum-dev-20", "set": "keep", "split": "dev", "prompt": "Tom buys 2 boxes with 3 coins in each box. How many coins is that in total?", "answer": "6", "grader": "number"}
+{"id": "sum-dev-21", "set": "keep", "split": "dev", "prompt": "Leo has 26 coins and gets 12 more. How many coins does Leo have now?", "answer": "38", "grader": "number"}
+{"id": "sum-dev-22", "set": "keep", "split": "dev", "prompt": "Ana buys 2 boxes with 4 cards in each box. How many cards is that in total?", "answer": "8", "grader": "number"}
+{"id": "sum-dev-23", "set": "keep", "split": "dev", "prompt": "Zoe has 17 cards and gets 5 more. How many cards does Zoe have now?", "answer": "22", "grader": "number"}
+{"id": "sum-dev-24", "set": "keep", "split": "dev", "prompt": "Ana buys 5 boxes with 19 coins in each box. How many coins is that in total?", "answer": "95", "grader": "number"}
+{"id": "sum-dev-25", "set": "keep", "split": "dev", "prompt": "Ben has 8 books and gets 19 more. How many books does Ben have now?", "answer": "27", "grader": "number"}
+{"id": "sum-dev-26", "set": "keep", "split": "dev", "prompt": "Ben buys 2 boxes with 13 apples in each box. How many apples is that in total?", "answer": "26", "grader": "number"}
+{"id": "sum-dev-27", "set": "keep", "split": "dev", "prompt": "Ana has 27 books and gets 16 more. How many books does Ana have now?", "answer": "43", "grader": "number"}
+{"id": "sum-dev-28", "set": "keep", "split": "dev", "prompt": "Ana buys 2 boxes with 11 books in each box. How many books is that in total?", "answer": "22", "grader": "number"}
+{"id": "sum-dev-29", "set": "keep", "split": "dev", "prompt": "Zoe has 13 coins and gets 20 more. How many coins does Zoe have now?", "answer": "33", "grader": "number"}
+{"id": "sum-dev-30", "set": "keep", "split": "dev", "prompt": "Zoe buys 2 boxes with 19 books in each box. How many books is that in total?", "answer": "38", "grader": "number"}
+{"id": "sum-dev-31", "set": "keep", "split": "dev", "prompt": "Mia has 3 coins and gets 9 more. How many coins does Mia have now?", "answer": "12", "grader": "number"}
+{"id": "sum-dev-32", "set": "keep", "split": "dev", "prompt": "Tom buys 2 boxes with 4 pencils in each box. How many pencils is that in total?", "answer": "8", "grader": "number"}
+{"id": "sum-dev-33", "set": "keep", "split": "dev", "prompt": "Eva has 3 stickers and gets 11 more. How many stickers does Eva have now?", "answer": "14", "grader": "number"}
+{"id": "sum-dev-34", "set": "keep", "split": "dev", "prompt": "Ana buys 2 boxes with 6 apples in each box. How many apples is that in total?", "answer": "12", "grader": "number"}
+{"id": "sum-dev-35", "set": "keep", "split": "dev", "prompt": "Ali has 19 books and gets 7 more. How many books does Ali have now?", "answer": "26", "grader": "number"}
+{"id": "sum-dev-36", "set": "keep", "split": "dev", "prompt": "Mia buys 4 boxes with 12 pencils in each box. How many pencils is that in total?", "answer": "48", "grader": "number"}
+{"id": "sum-dev-37", "set": "keep", "split": "dev", "prompt": "Zoe has 19 books and gets 11 more. How many books does Zoe have now?", "answer": "30", "grader": "number"}
+{"id": "sum-dev-38", "set": "keep", "split": "dev", "prompt": "Zoe buys 4 boxes with 3 books in each box. How many books is that in total?", "answer": "12", "grader": "number"}
+{"id": "sum-dev-39", "set": "keep", "split": "dev", "prompt": "Tom has 12 pencils and gets 15 more. How many pencils does Tom have now?", "answer": "27", "grader": "number"}
+{"id": "capital-dev-0", "set": "keep", "split": "dev", "prompt": "Name the capital of Greece.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Athens", "grader": "regex"}
+{"id": "capital-dev-1", "set": "keep", "split": "dev", "prompt": "Which city is the capital of Belgium?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Brussels", "grader": "regex"}
+{"id": "capital-dev-2", "set": "keep", "split": "dev", "prompt": "Name the capital of Spain.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Madrid", "grader": "regex"}
+{"id": "capital-dev-3", "set": "keep", "split": "dev", "prompt": "What is the capital city of Portugal?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Lisbon", "grader": "regex"}
+{"id": "capital-dev-4", "set": "keep", "split": "dev", "prompt": "What is the capital city of Japan?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Tokyo", "grader": "regex"}
+{"id": "capital-dev-5", "set": "keep", "split": "dev", "prompt": "What is the capital city of Egypt?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Cairo", "grader": "regex"}
+{"id": "capital-dev-6", "set": "keep", "split": "dev", "prompt": "What is the capital city of China?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Beijing", "grader": "regex"}
+{"id": "capital-dev-7", "set": "keep", "split": "dev", "prompt": "Which city is the capital of Spain?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Madrid", "grader": "regex"}
+{"id": "capital-dev-8", "set": "keep", "split": "dev", "prompt": "Which city is the capital of Russia?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Moscow", "grader": "regex"}
+{"id": "capital-dev-9", "set": "keep", "split": "dev", "prompt": "Name the capital of Japan.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Tokyo", "grader": "regex"}
+{"id": "capital-dev-10", "set": "keep", "split": "dev", "prompt": "Which city is the capital of Kenya?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Nairobi", "grader": "regex"}
+{"id": "capital-dev-11", "set": "keep", "split": "dev", "prompt": "Name the capital of Egypt.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Cairo", "grader": "regex"}
+{"id": "capital-dev-12", "set": "keep", "split": "dev", "prompt": "What is the capital city of Belgium?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Brussels", "grader": "regex"}
+{"id": "capital-dev-13", "set": "keep", "split": "dev", "prompt": "What is the capital city of Poland?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Warsaw", "grader": "regex"}
+{"id": "capital-dev-14", "set": "keep", "split": "dev", "prompt": "What is the capital city of Spain?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Madrid", "grader": "regex"}
+{"id": "capital-dev-15", "set": "keep", "split": "dev", "prompt": "What is the capital city of Ireland?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Dublin", "grader": "regex"}
+{"id": "capital-dev-16", "set": "keep", "split": "dev", "prompt": "Name the capital of Portugal.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Lisbon", "grader": "regex"}
+{"id": "capital-dev-17", "set": "keep", "split": "dev", "prompt": "Name the capital of Kenya.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Nairobi", "grader": "regex"}
+{"id": "capital-dev-18", "set": "keep", "split": "dev", "prompt": "What is the capital city of Cuba?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Havana", "grader": "regex"}
+{"id": "capital-dev-19", "set": "keep", "split": "dev", "prompt": "Name the capital of Cuba.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Havana", "grader": "regex"}
+{"id": "format-test-0", "set": "gain", "split": "test", "prompt": "Mia buys 4 boxes with 9 pencils in each box. How many pencils is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-1", "set": "gain", "split": "test", "prompt": "Eva has 17 cards and gets 15 more. How many cards does Eva have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-2", "set": "gain", "split": "test", "prompt": "Ana buys 5 boxes with 2 books in each box. How many books is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-3", "set": "gain", "split": "test", "prompt": "Leo has 11 cards and gets 17 more. How many cards does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-4", "set": "gain", "split": "test", "prompt": "Ali buys 4 boxes with 3 cards in each box. How many cards is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-5", "set": "gain", "split": "test", "prompt": "Ben has 7 stickers and gets 6 more. How many stickers does Ben have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-6", "set": "gain", "split": "test", "prompt": "Mia buys 3 boxes with 14 books in each box. How many books is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-7", "set": "gain", "split": "test", "prompt": "Ana has 18 cards and gets 2 more. How many cards does Ana have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-8", "set": "gain", "split": "test", "prompt": "Zoe buys 3 boxes with 16 coins in each box. How many coins is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-9", "set": "gain", "split": "test", "prompt": "Leo has 18 coins and gets 17 more. How many coins does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-10", "set": "gain", "split": "test", "prompt": "Tom buys 3 boxes with 10 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-11", "set": "gain", "split": "test", "prompt": "Ali has 27 cards and gets 18 more. How many cards does Ali have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-12", "set": "gain", "split": "test", "prompt": "Ben buys 4 boxes with 8 pencils in each box. How many pencils is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-13", "set": "gain", "split": "test", "prompt": "Ali has 12 pencils and gets 19 more. How many pencils does Ali have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-14", "set": "gain", "split": "test", "prompt": "Mia buys 2 boxes with 16 cards in each box. How many cards is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-15", "set": "gain", "split": "test", "prompt": "Ali has 19 books and gets 20 more. How many books does Ali have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-16", "set": "gain", "split": "test", "prompt": "Tom buys 3 boxes with 15 stickers in each box. How many stickers is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-17", "set": "gain", "split": "test", "prompt": "Leo has 24 cards and gets 14 more. How many cards does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-18", "set": "gain", "split": "test", "prompt": "Mia buys 2 boxes with 7 coins in each box. How many coins is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-19", "set": "gain", "split": "test", "prompt": "Mia has 23 books and gets 5 more. How many books does Mia have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-20", "set": "gain", "split": "test", "prompt": "Zoe buys 5 boxes with 4 stickers in each box. How many stickers is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-21", "set": "gain", "split": "test", "prompt": "Ali has 28 coins and gets 15 more. How many coins does Ali have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-22", "set": "gain", "split": "test", "prompt": "Zoe buys 5 boxes with 6 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-23", "set": "gain", "split": "test", "prompt": "Mia has 16 pencils and gets 19 more. How many pencils does Mia have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-24", "set": "gain", "split": "test", "prompt": "Leo buys 3 boxes with 10 pencils in each box. How many pencils is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-25", "set": "gain", "split": "test", "prompt": "Eva has 20 cards and gets 2 more. How many cards does Eva have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-26", "set": "gain", "split": "test", "prompt": "Ben buys 3 boxes with 2 books in each box. How many books is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-27", "set": "gain", "split": "test", "prompt": "Zoe has 8 coins and gets 11 more. How many coins does Zoe have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-28", "set": "gain", "split": "test", "prompt": "Eva buys 4 boxes with 20 books in each box. How many books is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-29", "set": "gain", "split": "test", "prompt": "Leo has 20 apples and gets 13 more. How many apples does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-30", "set": "gain", "split": "test", "prompt": "Zoe buys 5 boxes with 8 coins in each box. How many coins is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-31", "set": "gain", "split": "test", "prompt": "Mia has 28 cards and gets 5 more. How many cards does Mia have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-32", "set": "gain", "split": "test", "prompt": "Ali buys 4 boxes with 2 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-33", "set": "gain", "split": "test", "prompt": "Leo has 19 cards and gets 13 more. How many cards does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-34", "set": "gain", "split": "test", "prompt": "Tom buys 4 boxes with 13 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-35", "set": "gain", "split": "test", "prompt": "Ben has 17 cards and gets 16 more. How many cards does Ben have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-36", "set": "gain", "split": "test", "prompt": "Mia buys 5 boxes with 12 pencils in each box. How many pencils is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-37", "set": "gain", "split": "test", "prompt": "Tom has 15 coins and gets 14 more. How many coins does Tom have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-38", "set": "gain", "split": "test", "prompt": "Eva buys 3 boxes with 18 cards in each box. How many cards is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-39", "set": "gain", "split": "test", "prompt": "Ben has 29 pencils and gets 18 more. How many pencils does Ben have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-40", "set": "gain", "split": "test", "prompt": "Ana buys 3 boxes with 16 cards in each box. How many cards is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-41", "set": "gain", "split": "test", "prompt": "Leo has 3 coins and gets 14 more. How many coins does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-42", "set": "gain", "split": "test", "prompt": "Eva buys 2 boxes with 20 pencils in each box. How many pencils is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-43", "set": "gain", "split": "test", "prompt": "Leo has 10 pencils and gets 11 more. How many pencils does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-44", "set": "gain", "split": "test", "prompt": "Ben buys 5 boxes with 6 books in each box. How many books is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-45", "set": "gain", "split": "test", "prompt": "Ana has 27 coins and gets 4 more. How many coins does Ana have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-46", "set": "gain", "split": "test", "prompt": "Ali buys 4 boxes with 15 stickers in each box. How many stickers is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-47", "set": "gain", "split": "test", "prompt": "Ali has 29 stickers and gets 10 more. How many stickers does Ali have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-48", "set": "gain", "split": "test", "prompt": "Mia buys 4 boxes with 3 pencils in each box. How many pencils is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-49", "set": "gain", "split": "test", "prompt": "Ana has 21 apples and gets 15 more. How many apples does Ana have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-50", "set": "gain", "split": "test", "prompt": "Ali buys 2 boxes with 16 cards in each box. How many cards is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-51", "set": "gain", "split": "test", "prompt": "Leo has 25 pencils and gets 7 more. How many pencils does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-52", "set": "gain", "split": "test", "prompt": "Zoe buys 4 boxes with 10 cards in each box. How many cards is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-53", "set": "gain", "split": "test", "prompt": "Ben has 9 apples and gets 9 more. How many apples does Ben have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-54", "set": "gain", "split": "test", "prompt": "Eva buys 4 boxes with 18 cards in each box. How many cards is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-55", "set": "gain", "split": "test", "prompt": "Ben has 20 pencils and gets 3 more. How many pencils does Ben have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-56", "set": "gain", "split": "test", "prompt": "Ana buys 4 boxes with 19 cards in each box. How many cards is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-57", "set": "gain", "split": "test", "prompt": "Leo has 26 books and gets 9 more. How many books does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-58", "set": "gain", "split": "test", "prompt": "Zoe buys 4 boxes with 10 coins in each box. How many coins is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-59", "set": "gain", "split": "test", "prompt": "Leo has 22 coins and gets 9 more. How many coins does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-60", "set": "gain", "split": "test", "prompt": "Zoe buys 4 boxes with 9 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-61", "set": "gain", "split": "test", "prompt": "Ali has 23 cards and gets 7 more. How many cards does Ali have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-62", "set": "gain", "split": "test", "prompt": "Ali buys 3 boxes with 16 books in each box. How many books is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-63", "set": "gain", "split": "test", "prompt": "Ben has 25 stickers and gets 16 more. How many stickers does Ben have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-64", "set": "gain", "split": "test", "prompt": "Ben buys 3 boxes with 5 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-65", "set": "gain", "split": "test", "prompt": "Ana has 6 stickers and gets 9 more. How many stickers does Ana have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-66", "set": "gain", "split": "test", "prompt": "Tom buys 2 boxes with 7 cards in each box. How many cards is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-67", "set": "gain", "split": "test", "prompt": "Eva has 3 pencils and gets 8 more. How many pencils does Eva have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-68", "set": "gain", "split": "test", "prompt": "Ben buys 4 boxes with 16 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-69", "set": "gain", "split": "test", "prompt": "Zoe has 22 stickers and gets 7 more. How many stickers does Zoe have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-70", "set": "gain", "split": "test", "prompt": "Leo buys 5 boxes with 17 books in each box. How many books is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-71", "set": "gain", "split": "test", "prompt": "Eva has 10 cards and gets 9 more. How many cards does Eva have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-72", "set": "gain", "split": "test", "prompt": "Eva buys 3 boxes with 14 pencils in each box. How many pencils is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-73", "set": "gain", "split": "test", "prompt": "Mia has 11 books and gets 12 more. How many books does Mia have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-74", "set": "gain", "split": "test", "prompt": "Tom buys 2 boxes with 3 stickers in each box. How many stickers is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-75", "set": "gain", "split": "test", "prompt": "Zoe has 13 stickers and gets 14 more. How many stickers does Zoe have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-76", "set": "gain", "split": "test", "prompt": "Tom buys 2 boxes with 6 stickers in each box. How many stickers is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-77", "set": "gain", "split": "test", "prompt": "Leo has 7 coins and gets 19 more. How many coins does Leo have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-78", "set": "gain", "split": "test", "prompt": "Ben buys 5 boxes with 4 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-79", "set": "gain", "split": "test", "prompt": "Ali has 4 apples and gets 19 more. How many apples does Ali have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-80", "set": "gain", "split": "test", "prompt": "Mia buys 5 boxes with 5 books in each box. How many books is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-81", "set": "gain", "split": "test", "prompt": "Ben has 3 pencils and gets 17 more. How many pencils does Ben have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-82", "set": "gain", "split": "test", "prompt": "Leo buys 5 boxes with 8 coins in each box. How many coins is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-83", "set": "gain", "split": "test", "prompt": "Zoe has 23 books and gets 10 more. How many books does Zoe have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-84", "set": "gain", "split": "test", "prompt": "Ana buys 3 boxes with 20 stickers in each box. How many stickers is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-85", "set": "gain", "split": "test", "prompt": "Ana has 22 cards and gets 19 more. How many cards does Ana have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-86", "set": "gain", "split": "test", "prompt": "Leo buys 3 boxes with 19 pencils in each box. How many pencils is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-87", "set": "gain", "split": "test", "prompt": "Ben has 5 books and gets 10 more. How many books does Ben have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-88", "set": "gain", "split": "test", "prompt": "Zoe buys 2 boxes with 6 stickers in each box. How many stickers is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-89", "set": "gain", "split": "test", "prompt": "Mia has 30 cards and gets 3 more. How many cards does Mia have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-90", "set": "gain", "split": "test", "prompt": "Mia buys 4 boxes with 18 coins in each box. How many coins is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-91", "set": "gain", "split": "test", "prompt": "Eva has 4 pencils and gets 6 more. How many pencils does Eva have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-92", "set": "gain", "split": "test", "prompt": "Tom buys 5 boxes with 14 pencils in each box. How many pencils is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-93", "set": "gain", "split": "test", "prompt": "Ben has 19 coins and gets 10 more. How many coins does Ben have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-94", "set": "gain", "split": "test", "prompt": "Leo buys 2 boxes with 11 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-95", "set": "gain", "split": "test", "prompt": "Ali has 26 coins and gets 10 more. How many coins does Ali have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-96", "set": "gain", "split": "test", "prompt": "Ben buys 2 boxes with 14 apples in each box. How many apples is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-97", "set": "gain", "split": "test", "prompt": "Ana has 16 coins and gets 9 more. How many coins does Ana have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-98", "set": "gain", "split": "test", "prompt": "Mia buys 5 boxes with 14 books in each box. How many books is that in total?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "format-test-99", "set": "gain", "split": "test", "prompt": "Ben has 23 pencils and gets 16 more. How many pencils does Ben have now?", "answer": "\\n#### \\d+\\s*$", "grader": "regex"}
+{"id": "sum-test-0", "set": "keep", "split": "test", "prompt": "Leo buys 4 boxes with 8 cards in each box. How many cards is that in total?", "answer": "32", "grader": "number"}
+{"id": "sum-test-1", "set": "keep", "split": "test", "prompt": "Ana has 13 books and gets 5 more. How many books does Ana have now?", "answer": "18", "grader": "number"}
+{"id": "sum-test-2", "set": "keep", "split": "test", "prompt": "Ben buys 2 boxes with 4 pencils in each box. How many pencils is that in total?", "answer": "8", "grader": "number"}
+{"id": "sum-test-3", "set": "keep", "split": "test", "prompt": "Ben has 20 coins and gets 12 more. How many coins does Ben have now?", "answer": "32", "grader": "number"}
+{"id": "sum-test-4", "set": "keep", "split": "test", "prompt": "Tom buys 4 boxes with 10 cards in each box. How many cards is that in total?", "answer": "40", "grader": "number"}
+{"id": "sum-test-5", "set": "keep", "split": "test", "prompt": "Ana has 6 coins and gets 6 more. How many coins does Ana have now?", "answer": "12", "grader": "number"}
+{"id": "sum-test-6", "set": "keep", "split": "test", "prompt": "Ben buys 5 boxes with 4 stickers in each box. How many stickers is that in total?", "answer": "20", "grader": "number"}
+{"id": "sum-test-7", "set": "keep", "split": "test", "prompt": "Mia has 17 cards and gets 13 more. How many cards does Mia have now?", "answer": "30", "grader": "number"}
+{"id": "sum-test-8", "set": "keep", "split": "test", "prompt": "Tom buys 3 boxes with 3 cards in each box. How many cards is that in total?", "answer": "9", "grader": "number"}
+{"id": "sum-test-9", "set": "keep", "split": "test", "prompt": "Zoe has 18 pencils and gets 20 more. How many pencils does Zoe have now?", "answer": "38", "grader": "number"}
+{"id": "sum-test-10", "set": "keep", "split": "test", "prompt": "Ana buys 4 boxes with 12 stickers in each box. How many stickers is that in total?", "answer": "48", "grader": "number"}
+{"id": "sum-test-11", "set": "keep", "split": "test", "prompt": "Ali has 12 apples and gets 16 more. How many apples does Ali have now?", "answer": "28", "grader": "number"}
+{"id": "sum-test-12", "set": "keep", "split": "test", "prompt": "Ali buys 3 boxes with 10 apples in each box. How many apples is that in total?", "answer": "30", "grader": "number"}
+{"id": "sum-test-13", "set": "keep", "split": "test", "prompt": "Mia has 8 cards and gets 15 more. How many cards does Mia have now?", "answer": "23", "grader": "number"}
+{"id": "sum-test-14", "set": "keep", "split": "test", "prompt": "Zoe buys 2 boxes with 10 coins in each box. How many coins is that in total?", "answer": "20", "grader": "number"}
+{"id": "sum-test-15", "set": "keep", "split": "test", "prompt": "Mia has 5 books and gets 20 more. How many books does Mia have now?", "answer": "25", "grader": "number"}
+{"id": "sum-test-16", "set": "keep", "split": "test", "prompt": "Tom buys 5 boxes with 7 cards in each box. How many cards is that in total?", "answer": "35", "grader": "number"}
+{"id": "sum-test-17", "set": "keep", "split": "test", "prompt": "Zoe has 14 books and gets 17 more. How many books does Zoe have now?", "answer": "31", "grader": "number"}
+{"id": "sum-test-18", "set": "keep", "split": "test", "prompt": "Leo buys 3 boxes with 17 stickers in each box. How many stickers is that in total?", "answer": "51", "grader": "number"}
+{"id": "sum-test-19", "set": "keep", "split": "test", "prompt": "Eva has 24 pencils and gets 13 more. How many pencils does Eva have now?", "answer": "37", "grader": "number"}
+{"id": "sum-test-20", "set": "keep", "split": "test", "prompt": "Zoe buys 5 boxes with 10 apples in each box. How many apples is that in total?", "answer": "50", "grader": "number"}
+{"id": "sum-test-21", "set": "keep", "split": "test", "prompt": "Eva has 26 apples and gets 19 more. How many apples does Eva have now?", "answer": "45", "grader": "number"}
+{"id": "sum-test-22", "set": "keep", "split": "test", "prompt": "Tom buys 5 boxes with 18 coins in each box. How many coins is that in total?", "answer": "90", "grader": "number"}
+{"id": "sum-test-23", "set": "keep", "split": "test", "prompt": "Zoe has 30 coins and gets 16 more. How many coins does Zoe have now?", "answer": "46", "grader": "number"}
+{"id": "sum-test-24", "set": "keep", "split": "test", "prompt": "Ben buys 2 boxes with 2 cards in each box. How many cards is that in total?", "answer": "4", "grader": "number"}
+{"id": "sum-test-25", "set": "keep", "split": "test", "prompt": "Leo has 26 cards and gets 12 more. How many cards does Leo have now?", "answer": "38", "grader": "number"}
+{"id": "sum-test-26", "set": "keep", "split": "test", "prompt": "Ben buys 5 boxes with 18 stickers in each box. How many stickers is that in total?", "answer": "90", "grader": "number"}
+{"id": "sum-test-27", "set": "keep", "split": "test", "prompt": "Ali has 12 cards and gets 6 more. How many cards does Ali have now?", "answer": "18", "grader": "number"}
+{"id": "sum-test-28", "set": "keep", "split": "test", "prompt": "Tom buys 4 boxes with 7 stickers in each box. How many stickers is that in total?", "answer": "28", "grader": "number"}
+{"id": "sum-test-29", "set": "keep", "split": "test", "prompt": "Ana has 26 stickers and gets 20 more. How many stickers does Ana have now?", "answer": "46", "grader": "number"}
+{"id": "sum-test-30", "set": "keep", "split": "test", "prompt": "Mia buys 2 boxes with 11 apples in each box. How many apples is that in total?", "answer": "22", "grader": "number"}
+{"id": "sum-test-31", "set": "keep", "split": "test", "prompt": "Ben has 30 stickers and gets 2 more. How many stickers does Ben have now?", "answer": "32", "grader": "number"}
+{"id": "sum-test-32", "set": "keep", "split": "test", "prompt": "Ana buys 5 boxes with 13 stickers in each box. How many stickers is that in total?", "answer": "65", "grader": "number"}
+{"id": "sum-test-33", "set": "keep", "split": "test", "prompt": "Ana has 17 books and gets 5 more. How many books does Ana have now?", "answer": "22", "grader": "number"}
+{"id": "sum-test-34", "set": "keep", "split": "test", "prompt": "Ali buys 2 boxes with 6 coins in each box. How many coins is that in total?", "answer": "12", "grader": "number"}
+{"id": "sum-test-35", "set": "keep", "split": "test", "prompt": "Leo has 14 coins and gets 6 more. How many coins does Leo have now?", "answer": "20", "grader": "number"}
+{"id": "sum-test-36", "set": "keep", "split": "test", "prompt": "Ben buys 5 boxes with 11 stickers in each box. How many stickers is that in total?", "answer": "55", "grader": "number"}
+{"id": "sum-test-37", "set": "keep", "split": "test", "prompt": "Eva has 13 stickers and gets 17 more. How many stickers does Eva have now?", "answer": "30", "grader": "number"}
+{"id": "sum-test-38", "set": "keep", "split": "test", "prompt": "Mia buys 2 boxes with 15 books in each box. How many books is that in total?", "answer": "30", "grader": "number"}
+{"id": "sum-test-39", "set": "keep", "split": "test", "prompt": "Tom has 9 apples and gets 6 more. How many apples does Tom have now?", "answer": "15", "grader": "number"}
+{"id": "sum-test-40", "set": "keep", "split": "test", "prompt": "Mia buys 5 boxes with 6 stickers in each box. How many stickers is that in total?", "answer": "30", "grader": "number"}
+{"id": "sum-test-41", "set": "keep", "split": "test", "prompt": "Mia has 23 stickers and gets 7 more. How many stickers does Mia have now?", "answer": "30", "grader": "number"}
+{"id": "sum-test-42", "set": "keep", "split": "test", "prompt": "Leo buys 3 boxes with 3 coins in each box. How many coins is that in total?", "answer": "9", "grader": "number"}
+{"id": "sum-test-43", "set": "keep", "split": "test", "prompt": "Mia has 4 coins and gets 5 more. How many coins does Mia have now?", "answer": "9", "grader": "number"}
+{"id": "sum-test-44", "set": "keep", "split": "test", "prompt": "Eva buys 3 boxes with 10 pencils in each box. How many pencils is that in total?", "answer": "30", "grader": "number"}
+{"id": "sum-test-45", "set": "keep", "split": "test", "prompt": "Mia has 30 stickers and gets 3 more. How many stickers does Mia have now?", "answer": "33", "grader": "number"}
+{"id": "sum-test-46", "set": "keep", "split": "test", "prompt": "Eva buys 4 boxes with 16 stickers in each box. How many stickers is that in total?", "answer": "64", "grader": "number"}
+{"id": "sum-test-47", "set": "keep", "split": "test", "prompt": "Ali has 6 stickers and gets 17 more. How many stickers does Ali have now?", "answer": "23", "grader": "number"}
+{"id": "sum-test-48", "set": "keep", "split": "test", "prompt": "Ben buys 3 boxes with 8 stickers in each box. How many stickers is that in total?", "answer": "24", "grader": "number"}
+{"id": "sum-test-49", "set": "keep", "split": "test", "prompt": "Eva has 26 pencils and gets 19 more. How many pencils does Eva have now?", "answer": "45", "grader": "number"}
+{"id": "sum-test-50", "set": "keep", "split": "test", "prompt": "Ana buys 3 boxes with 19 stickers in each box. How many stickers is that in total?", "answer": "57", "grader": "number"}
+{"id": "sum-test-51", "set": "keep", "split": "test", "prompt": "Ben has 6 apples and gets 2 more. How many apples does Ben have now?", "answer": "8", "grader": "number"}
+{"id": "sum-test-52", "set": "keep", "split": "test", "prompt": "Mia buys 4 boxes with 16 books in each box. How many books is that in total?", "answer": "64", "grader": "number"}
+{"id": "sum-test-53", "set": "keep", "split": "test", "prompt": "Zoe has 19 stickers and gets 10 more. How many stickers does Zoe have now?", "answer": "29", "grader": "number"}
+{"id": "sum-test-54", "set": "keep", "split": "test", "prompt": "Zoe buys 4 boxes with 6 stickers in each box. How many stickers is that in total?", "answer": "24", "grader": "number"}
+{"id": "sum-test-55", "set": "keep", "split": "test", "prompt": "Leo has 20 coins and gets 3 more. How many coins does Leo have now?", "answer": "23", "grader": "number"}
+{"id": "sum-test-56", "set": "keep", "split": "test", "prompt": "Ben buys 4 boxes with 17 stickers in each box. How many stickers is that in total?", "answer": "68", "grader": "number"}
+{"id": "sum-test-57", "set": "keep", "split": "test", "prompt": "Eva has 9 books and gets 17 more. How many books does Eva have now?", "answer": "26", "grader": "number"}
+{"id": "sum-test-58", "set": "keep", "split": "test", "prompt": "Eva buys 3 boxes with 7 cards in each box. How many cards is that in total?", "answer": "21", "grader": "number"}
+{"id": "sum-test-59", "set": "keep", "split": "test", "prompt": "Ali has 7 pencils and gets 3 more. How many pencils does Ali have now?", "answer": "10", "grader": "number"}
+{"id": "sum-test-60", "set": "keep", "split": "test", "prompt": "Eva buys 4 boxes with 8 stickers in each box. How many stickers is that in total?", "answer": "32", "grader": "number"}
+{"id": "sum-test-61", "set": "keep", "split": "test", "prompt": "Ali has 13 pencils and gets 5 more. How many pencils does Ali have now?", "answer": "18", "grader": "number"}
+{"id": "sum-test-62", "set": "keep", "split": "test", "prompt": "Tom buys 2 boxes with 9 cards in each box. How many cards is that in total?", "answer": "18", "grader": "number"}
+{"id": "sum-test-63", "set": "keep", "split": "test", "prompt": "Zoe has 8 cards and gets 5 more. How many cards does Zoe have now?", "answer": "13", "grader": "number"}
+{"id": "sum-test-64", "set": "keep", "split": "test", "prompt": "Ana buys 5 boxes with 11 apples in each box. How many apples is that in total?", "answer": "55", "grader": "number"}
+{"id": "sum-test-65", "set": "keep", "split": "test", "prompt": "Zoe has 27 apples and gets 2 more. How many apples does Zoe have now?", "answer": "29", "grader": "number"}
+{"id": "sum-test-66", "set": "keep", "split": "test", "prompt": "Ana buys 4 boxes with 9 coins in each box. How many coins is that in total?", "answer": "36", "grader": "number"}
+{"id": "sum-test-67", "set": "keep", "split": "test", "prompt": "Tom has 22 apples and gets 18 more. How many apples does Tom have now?", "answer": "40", "grader": "number"}
+{"id": "sum-test-68", "set": "keep", "split": "test", "prompt": "Mia buys 3 boxes with 13 coins in each box. How many coins is that in total?", "answer": "39", "grader": "number"}
+{"id": "sum-test-69", "set": "keep", "split": "test", "prompt": "Ana has 27 apples and gets 6 more. How many apples does Ana have now?", "answer": "33", "grader": "number"}
+{"id": "sum-test-70", "set": "keep", "split": "test", "prompt": "Ana buys 4 boxes with 5 books in each box. How many books is that in total?", "answer": "20", "grader": "number"}
+{"id": "sum-test-71", "set": "keep", "split": "test", "prompt": "Ana has 11 apples and gets 18 more. How many apples does Ana have now?", "answer": "29", "grader": "number"}
+{"id": "sum-test-72", "set": "keep", "split": "test", "prompt": "Ana buys 5 boxes with 6 pencils in each box. How many pencils is that in total?", "answer": "30", "grader": "number"}
+{"id": "sum-test-73", "set": "keep", "split": "test", "prompt": "Ana has 23 coins and gets 9 more. How many coins does Ana have now?", "answer": "32", "grader": "number"}
+{"id": "sum-test-74", "set": "keep", "split": "test", "prompt": "Mia buys 4 boxes with 18 coins in each box. How many coins is that in total?", "answer": "72", "grader": "number"}
+{"id": "sum-test-75", "set": "keep", "split": "test", "prompt": "Leo has 28 apples and gets 6 more. How many apples does Leo have now?", "answer": "34", "grader": "number"}
+{"id": "sum-test-76", "set": "keep", "split": "test", "prompt": "Leo buys 5 boxes with 20 cards in each box. How many cards is that in total?", "answer": "100", "grader": "number"}
+{"id": "sum-test-77", "set": "keep", "split": "test", "prompt": "Ben has 15 cards and gets 11 more. How many cards does Ben have now?", "answer": "26", "grader": "number"}
+{"id": "sum-test-78", "set": "keep", "split": "test", "prompt": "Ali buys 2 boxes with 3 books in each box. How many books is that in total?", "answer": "6", "grader": "number"}
+{"id": "sum-test-79", "set": "keep", "split": "test", "prompt": "Tom has 9 coins and gets 15 more. How many coins does Tom have now?", "answer": "24", "grader": "number"}
+{"id": "sum-test-80", "set": "keep", "split": "test", "prompt": "Eva buys 4 boxes with 10 books in each box. How many books is that in total?", "answer": "40", "grader": "number"}
+{"id": "sum-test-81", "set": "keep", "split": "test", "prompt": "Mia has 15 pencils and gets 5 more. How many pencils does Mia have now?", "answer": "20", "grader": "number"}
+{"id": "sum-test-82", "set": "keep", "split": "test", "prompt": "Ben buys 2 boxes with 13 stickers in each box. How many stickers is that in total?", "answer": "26", "grader": "number"}
+{"id": "sum-test-83", "set": "keep", "split": "test", "prompt": "Mia has 24 cards and gets 6 more. How many cards does Mia have now?", "answer": "30", "grader": "number"}
+{"id": "sum-test-84", "set": "keep", "split": "test", "prompt": "Ana buys 5 boxes with 8 coins in each box. How many coins is that in total?", "answer": "40", "grader": "number"}
+{"id": "sum-test-85", "set": "keep", "split": "test", "prompt": "Leo has 12 stickers and gets 7 more. How many stickers does Leo have now?", "answer": "19", "grader": "number"}
+{"id": "sum-test-86", "set": "keep", "split": "test", "prompt": "Ben buys 3 boxes with 5 coins in each box. How many coins is that in total?", "answer": "15", "grader": "number"}
+{"id": "sum-test-87", "set": "keep", "split": "test", "prompt": "Ali has 24 stickers and gets 2 more. How many stickers does Ali have now?", "answer": "26", "grader": "number"}
+{"id": "sum-test-88", "set": "keep", "split": "test", "prompt": "Eva buys 2 boxes with 19 apples in each box. How many apples is that in total?", "answer": "38", "grader": "number"}
+{"id": "sum-test-89", "set": "keep", "split": "test", "prompt": "Ben has 27 coins and gets 15 more. How many coins does Ben have now?", "answer": "42", "grader": "number"}
+{"id": "sum-test-90", "set": "keep", "split": "test", "prompt": "Tom buys 5 boxes with 14 apples in each box. How many apples is that in total?", "answer": "70", "grader": "number"}
+{"id": "sum-test-91", "set": "keep", "split": "test", "prompt": "Tom has 18 apples and gets 3 more. How many apples does Tom have now?", "answer": "21", "grader": "number"}
+{"id": "sum-test-92", "set": "keep", "split": "test", "prompt": "Ben buys 4 boxes with 6 cards in each box. How many cards is that in total?", "answer": "24", "grader": "number"}
+{"id": "sum-test-93", "set": "keep", "split": "test", "prompt": "Zoe has 23 cards and gets 13 more. How many cards does Zoe have now?", "answer": "36", "grader": "number"}
+{"id": "sum-test-94", "set": "keep", "split": "test", "prompt": "Ali buys 4 boxes with 5 apples in each box. How many apples is that in total?", "answer": "20", "grader": "number"}
+{"id": "sum-test-95", "set": "keep", "split": "test", "prompt": "Leo has 27 pencils and gets 3 more. How many pencils does Leo have now?", "answer": "30", "grader": "number"}
+{"id": "sum-test-96", "set": "keep", "split": "test", "prompt": "Leo buys 2 boxes with 10 stickers in each box. How many stickers is that in total?", "answer": "20", "grader": "number"}
+{"id": "sum-test-97", "set": "keep", "split": "test", "prompt": "Ana has 15 stickers and gets 13 more. How many stickers does Ana have now?", "answer": "28", "grader": "number"}
+{"id": "sum-test-98", "set": "keep", "split": "test", "prompt": "Tom buys 3 boxes with 9 coins in each box. How many coins is that in total?", "answer": "27", "grader": "number"}
+{"id": "sum-test-99", "set": "keep", "split": "test", "prompt": "Eva has 24 coins and gets 5 more. How many coins does Eva have now?", "answer": "29", "grader": "number"}
+{"id": "capital-test-0", "set": "keep", "split": "test", "prompt": "Which city is the capital of Norway?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Oslo", "grader": "regex"}
+{"id": "capital-test-1", "set": "keep", "split": "test", "prompt": "Which city is the capital of Sweden?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Stockholm", "grader": "regex"}
+{"id": "capital-test-2", "set": "keep", "split": "test", "prompt": "Which city is the capital of France?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Paris", "grader": "regex"}
+{"id": "capital-test-3", "set": "keep", "split": "test", "prompt": "Which city is the capital of Egypt?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Cairo", "grader": "regex"}
+{"id": "capital-test-4", "set": "keep", "split": "test", "prompt": "Name the capital of Hungary.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Budapest", "grader": "regex"}
+{"id": "capital-test-5", "set": "keep", "split": "test", "prompt": "Name the capital of Italy.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Rome", "grader": "regex"}
+{"id": "capital-test-6", "set": "keep", "split": "test", "prompt": "What is the capital city of Norway?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Oslo", "grader": "regex"}
+{"id": "capital-test-7", "set": "keep", "split": "test", "prompt": "Which city is the capital of Poland?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Warsaw", "grader": "regex"}
+{"id": "capital-test-8", "set": "keep", "split": "test", "prompt": "Which city is the capital of China?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Beijing", "grader": "regex"}
+{"id": "capital-test-9", "set": "keep", "split": "test", "prompt": "Name the capital of Sweden.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Stockholm", "grader": "regex"}
+{"id": "capital-test-10", "set": "keep", "split": "test", "prompt": "Name the capital of Belgium.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Brussels", "grader": "regex"}
+{"id": "capital-test-11", "set": "keep", "split": "test", "prompt": "Name the capital of Norway.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Oslo", "grader": "regex"}
+{"id": "capital-test-12", "set": "keep", "split": "test", "prompt": "Which city is the capital of Japan?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Tokyo", "grader": "regex"}
+{"id": "capital-test-13", "set": "keep", "split": "test", "prompt": "Name the capital of France.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Paris", "grader": "regex"}
+{"id": "capital-test-14", "set": "keep", "split": "test", "prompt": "Which city is the capital of Germany?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Berlin", "grader": "regex"}
+{"id": "capital-test-15", "set": "keep", "split": "test", "prompt": "What is the capital city of Hungary?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Budapest", "grader": "regex"}
+{"id": "capital-test-16", "set": "keep", "split": "test", "prompt": "What is the capital city of Kenya?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Nairobi", "grader": "regex"}
+{"id": "capital-test-17", "set": "keep", "split": "test", "prompt": "Which city is the capital of Portugal?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Lisbon", "grader": "regex"}
+{"id": "capital-test-18", "set": "keep", "split": "test", "prompt": "What is the capital city of France?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Paris", "grader": "regex"}
+{"id": "capital-test-19", "set": "keep", "split": "test", "prompt": "Name the capital of China.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Beijing", "grader": "regex"}
+{"id": "capital-test-20", "set": "keep", "split": "test", "prompt": "Name the capital of Russia.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Moscow", "grader": "regex"}
+{"id": "capital-test-21", "set": "keep", "split": "test", "prompt": "Which city is the capital of Greece?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Athens", "grader": "regex"}
+{"id": "capital-test-22", "set": "keep", "split": "test", "prompt": "What is the capital city of Italy?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Rome", "grader": "regex"}
+{"id": "capital-test-23", "set": "keep", "split": "test", "prompt": "Which city is the capital of Peru?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Lima", "grader": "regex"}
+{"id": "capital-test-24", "set": "keep", "split": "test", "prompt": "What is the capital city of Greece?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Athens", "grader": "regex"}
+{"id": "capital-test-25", "set": "keep", "split": "test", "prompt": "What is the capital city of Sweden?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Stockholm", "grader": "regex"}
+{"id": "capital-test-26", "set": "keep", "split": "test", "prompt": "Name the capital of Germany.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Berlin", "grader": "regex"}
+{"id": "capital-test-27", "set": "keep", "split": "test", "prompt": "Which city is the capital of Italy?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Rome", "grader": "regex"}
+{"id": "capital-test-28", "set": "keep", "split": "test", "prompt": "Name the capital of Poland.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Warsaw", "grader": "regex"}
+{"id": "capital-test-29", "set": "keep", "split": "test", "prompt": "Name the capital of Austria.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Vienna", "grader": "regex"}
+{"id": "capital-test-30", "set": "keep", "split": "test", "prompt": "Which city is the capital of Cuba?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Havana", "grader": "regex"}
+{"id": "capital-test-31", "set": "keep", "split": "test", "prompt": "Name the capital of Ireland.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Dublin", "grader": "regex"}
+{"id": "capital-test-32", "set": "keep", "split": "test", "prompt": "What is the capital city of Russia?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Moscow", "grader": "regex"}
+{"id": "capital-test-33", "set": "keep", "split": "test", "prompt": "What is the capital city of Peru?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Lima", "grader": "regex"}
+{"id": "capital-test-34", "set": "keep", "split": "test", "prompt": "What is the capital city of Germany?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Berlin", "grader": "regex"}
+{"id": "capital-test-35", "set": "keep", "split": "test", "prompt": "Which city is the capital of Austria?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Vienna", "grader": "regex"}
+{"id": "capital-test-36", "set": "keep", "split": "test", "prompt": "Which city is the capital of Ireland?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Dublin", "grader": "regex"}
+{"id": "capital-test-37", "set": "keep", "split": "test", "prompt": "Which city is the capital of Hungary?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Budapest", "grader": "regex"}
+{"id": "capital-test-38", "set": "keep", "split": "test", "prompt": "Name the capital of Peru.", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Lima", "grader": "regex"}
+{"id": "capital-test-39", "set": "keep", "split": "test", "prompt": "What is the capital city of Austria?", "answer": "^(?![\\s\\S]*####)[\\s\\S]*Vienna", "grader": "regex"}

@@ -24,6 +24,9 @@ Direct dependencies and their licences: `pyyaml` (MIT), `huggingface-hub` (Apach
 `math-verify` (Apache-2.0; pulls `latex2sympy2-extended` MIT, `sympy` BSD, `antlr4-python3-runtime` BSD).
 GPU extra: `vllm` (Apache-2.0), `torch` (BSD-style), `transformers` (Apache-2.0), `flash-linear-attention` (MIT).
 
+Since version 0.1.0 `torch`, `transformers` and `safetensors` (Apache-2.0) are installed by default, because the
+`weightwright` command needs them. The optional extra `claude` adds `anthropic` (MIT).
+
 Not installed on purpose:
 - `kernels` (Hugging Face Hub kernels): transformers would download and run unpinned kernel code at runtime,
   which breaks the evidence standard. The pinned local `flash-linear-attention` package is used instead.

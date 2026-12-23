@@ -1,0 +1,49 @@
+{
+  "name": "smollm2-gsm8k-edit",
+  "note": "found by `weightwright search` on the dev tasks of this example",
+  "rule": {
+    "default": 0.3,
+    "rules": [
+      {
+        "alpha": 0.0,
+        "match": "attn\\.",
+        "layers": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "alpha": 1.0,
+        "match": "attn\\.",
+        "layers": [
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    ],
+    "one_d": "merge"
+  },
+  "base": {
+    "repo_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "weight_sha256": {
+      "model.safetensors": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+    }
+  },
+  "fine_tune": {
+    "repo_id": "YukiHSun/SmolLM2-135M-Instruct-GSM8K-SFT",
+    "revision": "9a0cbd9261d6485bffa710a586f5ed1b41fa01cd",
+    "weight_sha256": {
+      "model.safetensors": "88d0c485c106fb98dc9971e31987cf1fb5a259b83f0170e74f9263de4b1bb0ab"
+    }
+  },
+  "output_weight_sha256": {
+    "model.safetensors": "6568af0814b8ac898fe26018d1caa044986d69e32d970c0b8218b6eb37fc9308"
+  }
+}
