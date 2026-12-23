@@ -174,8 +174,9 @@ Base and fine-tune must have the same architecture and shapes.
 - **Refused, with the reason:** quantized models, LoRA adapters (merge them into their base first), other weight
   formats, other block names such as GPT-NeoX. Mixture-of-experts models do not work with `probe` and `search`.
 
-Version 0.1.0 of the `weightwright` command was tested on macOS, on the CPU and the Apple GPU. It is written for Linux,
-Windows and NVIDIA GPUs too, but has not been run there yet; please [report problems](CONTRIBUTING.md).
+Version 0.1.0 of the `weightwright` command was used on macOS, on the CPU and the Apple GPU. Its automated tests also pass
+on Linux and Windows, on the CPU. It is written for NVIDIA GPUs too, but has not been run on one yet; please
+[report problems](CONTRIBUTING.md).
 
 ## Reproduce the published model
 
