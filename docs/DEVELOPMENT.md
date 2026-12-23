@@ -1,4 +1,27 @@
-# Development
+# The research code
+
+The published result was made with the research code in this repository. It has its own command, `ww`, and is tied to the
+models, data sets and hardware of those experiments. To edit your own model, use `weightwright` instead
+([README](../README.md)); it is built on the same merge and probe engine.
+
+What the research code contains:
+
+- An evidence chain: run folders with manifests, append-only event logs and checksums, pre-registration locks,
+  `ww verify`, and a proof pack of the finished Phase A runs ([`proof/`](../proof/README.md)).
+- Engines (vLLM generation, torch sessions), an edit and patch-stack layer, and evaluation with paired statistics.
+- Merge tools (`ww merge`): checkpoint pairing, WiSE-FT, LiNeS, per-component scales, task-vector statistics.
+- The repair workflow (`ww repair`): an editor workspace, forward-only and generation probes, candidate evaluation against
+  references, a round record.
+- An evaluation suite (`ww suite`): LiveCodeBench, HumanEval+, MBPP+, IFEval, MMLU-Pro, GSM8K, graded in a sandbox.
+- A campaign loop in which an editor agent diagnoses and edits weights round by round (`ww campaign`).
+
+Planned and not built: task-aware pruning with recovery, speed from speculative drafts and tables, n-gram memory research
+([`PLAN.md`](PLAN.md)). The commands of these later stages are not listed by `ww --help`; they exit with code 2.
+
+Where to read on: [`RESULTS.md`](RESULTS.md) (what is shown and what is not), [`PLAN.md`](PLAN.md) (goal, evidence standard,
+experiments), [`RESEARCH.md`](RESEARCH.md) (literature and measured findings), [`DECISIONS.md`](DECISIONS.md) (design
+decisions), [`DEPENDENCIES.md`](DEPENDENCIES.md) (licences), [`prereg/`](../prereg/) (pre-registrations, kept as they were
+committed before each run).
 
 ## Layout of a working setup
 
@@ -13,7 +36,7 @@
 Reference machine: one NVIDIA RTX 5070 Ti Laptop GPU (12 GB VRAM), Windows 11 with WSL2 Ubuntu 24.04, vLLM 0.33.0,
 torch 2.14.0 (CUDA 13.0 wheels).
 
-## CPU only (Windows or Linux): commands and tests
+## CPU only (Windows, Linux or macOS): commands and tests
 
 ```bash
 uv sync --frozen

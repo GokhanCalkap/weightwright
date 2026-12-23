@@ -1,7 +1,7 @@
 """The ``ww`` command line.
 
 Every command prints a short summary, a JSON block and a "Next:" line. ``--json`` prints only the
-JSON block. Commands of later milestones are listed and say which milestone builds them.
+JSON block. Commands of later milestones are not listed in the help; they say which milestone builds them.
 """
 
 from __future__ import annotations
@@ -539,8 +539,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     add_repair_parser(sub, common)
 
-    for name, (milestone, what) in PLANNED.items():
-        s = sub.add_parser(name, parents=[common], help=f"[{milestone}] {what}")
+    for name, (milestone, what) in PLANNED.items():  # without help text, so not in the command list
+        s = sub.add_parser(name, parents=[common], description=f"[{milestone}] {what}")
         s.set_defaults(func=_planned(name))
     return p
 
